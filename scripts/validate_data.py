@@ -262,6 +262,64 @@ def validate() -> int:
 
         print(f"[OK] Checked writing.json: {len(seen_sids)} trainable sentences, {len(models)} models, 0 banned clichés.")
 
+    # Politics 4-dataset validation
+    pol_dir = ROOT / "data" / "politics"
+    if pol_dir.exists():
+        pm = json.loads((pol_dir / "methods.json").read_text(encoding="utf-8"))
+        pq = json.loads((pol_dir / "quiz.json").read_text(encoding="utf-8"))
+        pk = json.loads((pol_dir / "knowledge.json").read_text(encoding="utf-8"))
+        pca = json.loads((pol_dir / "current_affairs.json").read_text(encoding="utf-8"))
+
+        m_items = pm.get("items", [])
+        qj_items = pm.get("quickJudge", [])
+        if len(m_items) < 70:
+            errors.append(f"politics/methods.json: expected >=70 items, got {len(m_items)}")
+        for it in m_items:
+            if not it.get("paragraphs"):
+                errors.append(f"politics/methods.json[{it.get('id')}]: empty paragraphs")
+        if len(qj_items) < 30:
+            errors.append(f"politics/methods.json: expected >=30 quickJudge cards, got {len(qj_items)}")
+
+        p_qs = pq.get("questions", [])
+        if len(p_qs) != 133:
+            errors.append(f"politics/quiz.json: expected 133 questions, got {len(p_qs)}")
+        for it in p_qs:
+            qid = it.get("id", "unknown")
+            stem = str(it.get("stem", "")).strip()
+            opts = it.get("options", [])
+            ans = str(it.get("answer", "")).strip()
+            if not stem or stem.startswith("年"):
+                errors.append(f"politics/quiz.json[{qid}]: malformed stem '{stem[:30]}'")
+            if len(opts) != 4 or [o.get("key") for o in opts] != ["A", "B", "C", "D"]:
+                errors.append(f"politics/quiz.json[{qid}]: invalid options keys")
+            for o in opts:
+                if not str(o.get("text", "")).strip():
+                    errors.append(f"politics/quiz.json[{qid}]: empty option {o.get('key')}")
+            if not ans or not set(ans).issubset({"A", "B", "C", "D"}):
+                errors.append(f"politics/quiz.json[{qid}]: invalid answer '{ans}'")
+            if not str(it.get("explanation", "")).strip():
+                errors.append(f"politics/quiz.json[{qid}]: empty explanation")
+
+        k_items = pk.get("items", [])
+        if len(k_items) != 100:
+            errors.append(f"politics/knowledge.json: expected 100 items, got {len(k_items)}")
+        for it in k_items:
+            if not it.get("facts"):
+                errors.append(f"politics/knowledge.json[{it.get('id')}]: empty facts")
+        if len(pk.get("pairDrills", [])) < 4:
+            errors.append("politics/knowledge.json: expected >=4 pairDrills")
+
+        ca_topics = pca.get("topics", [])
+        ca_items_cnt = sum(len(t.get("items", [])) for t in ca_topics)
+        if len(ca_topics) != 25 or ca_items_cnt < 250:
+            errors.append(f"politics/current_affairs.json: unexpected topics={len(ca_topics)}, items={ca_items_cnt}")
+
+        print(
+            f"[OK] Checked politics/: {len(m_items)} methods + {len(qj_items)} quickJudge, "
+            f"{len(p_qs)} quiz, {len(k_items)} knowledge + {len(pk.get('pairDrills', []))} pairs, "
+            f"{len(ca_topics)} CA topics ({ca_items_cnt} items)."
+        )
+
     if errors:
         print(f"\n[FAIL] Found {len(errors)} validation error(s):")
         for e in errors:

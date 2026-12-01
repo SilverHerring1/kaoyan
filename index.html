@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>研习台 · Kaoyan Studio | 英语一 · 845 自动控制原理 · 考研数学一</title>
-  <meta name="description" content="研习台（Kaoyan Studio）：零后端纯静态考研三科冲刺学习工作台——英语一词库/速背/外刊精析、浙江大学 845 自动控制原理（全 12 单元 · SymPy 验算）、考研数学一张宇六书体系。">
+  <title>研习台 · Kaoyan Studio | 英语一 · 845 自控 · 考研数学一 · 考研政治</title>
+  <meta name="description" content="研习台（Kaoyan Studio）：零后端纯静态考研四科冲刺学习工作台——英语一词库/外刊/脱模写作、浙大 845 自控（全 12 单元）、考研数学一（全 42 单元）、考研政治（墓碑词排雷/133遴选题/100考点/肖重点时政）。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -67,6 +67,14 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16M7 4l10 16"/>
                 </svg>
                 <span>考研数学一</span>
+              </a>
+            </li>
+            <li>
+              <a href="#politics" class="subject-link" data-subject="politics">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+                <span>考研政治</span>
               </a>
             </li>
           </ul>
@@ -395,11 +403,14 @@
 
     <!-- ==================== 科目 3：考研数学一 ==================== -->
     <div id="subject-math1" class="stem-subject-view" hidden></div>
+
+    <!-- ==================== 科目 4：考研政治 ==================== -->
+    <div id="subject-politics" class="politics-subject-view" hidden></div>
   </main>
 
   <footer class="site-footer no-print">
     <div class="container footer-inner">
-      <p>开源自用学习项目 · 三科进度支持本地持久化与 JSON 备份 · 理工科公式/结论/例题均标注教材页码并经 SymPy 符号验算</p>
+      <p>开源自用学习项目 · 四科进度支持本地持久化与 JSON 备份 · 理工科经 SymPy 全量验算 · 政治覆盖墓碑词排雷、133 遴选题、100 考点与肖重点时政</p>
       <p class="footer-shortcuts">英语刷题快捷键：<kbd>1</kbd>–<kbd>4</kbd> 选答案 · <kbd>←</kbd> / <kbd>→</kbd> 切题 · <kbd>S</kbd> 切换主干/全成分</p>
     </div>
   </footer>

@@ -3,6 +3,7 @@ import { initMemorizeView } from './memorize.js';
 import { initQuizView } from './quiz.js';
 import { initWritingView } from './writing.js';
 import { initStemSubjectView } from './stem.js';
+import { initPoliticsView } from './politics.js';
 
 const STORAGE_KEY = 'kaoyan_english_sprint_v3';
 
@@ -33,6 +34,11 @@ export function createStore() {
     stemStarred: new Set(),
     stemMastered: new Set(),
     stemFlagged: new Set(),
+    politicsStarred: new Set(),
+    politicsMastered: new Set(),
+    politicsAnswers: {},
+    politicsMistakes: new Set(),
+    politicsJudgeStats: { right: 0, wrong: 0, streak: 0 },
     listeners: new Set(),
 
     toggleWritingMastered(sid) {
@@ -70,6 +76,17 @@ export function createStore() {
         if (Array.isArray(parsed.stemStarred)) this.stemStarred = new Set(parsed.stemStarred);
         if (Array.isArray(parsed.stemMastered)) this.stemMastered = new Set(parsed.stemMastered);
         if (Array.isArray(parsed.stemFlagged)) this.stemFlagged = new Set(parsed.stemFlagged);
+        if (Array.isArray(parsed.politicsStarred)) this.politicsStarred = new Set(parsed.politicsStarred);
+        if (Array.isArray(parsed.politicsMastered)) this.politicsMastered = new Set(parsed.politicsMastered);
+        if (parsed.politicsAnswers && typeof parsed.politicsAnswers === 'object') this.politicsAnswers = parsed.politicsAnswers;
+        if (Array.isArray(parsed.politicsMistakes)) this.politicsMistakes = new Set(parsed.politicsMistakes);
+        if (parsed.politicsJudgeStats && typeof parsed.politicsJudgeStats === 'object') {
+          this.politicsJudgeStats = {
+            right: Number(parsed.politicsJudgeStats.right) || 0,
+            wrong: Number(parsed.politicsJudgeStats.wrong) || 0,
+            streak: Number(parsed.politicsJudgeStats.streak) || 0,
+          };
+        }
       } catch (err) {
         console.warn('读取本地进度失败，将使用内存状态。', err);
       }
@@ -90,6 +107,11 @@ export function createStore() {
           stemStarred: [...this.stemStarred],
           stemMastered: [...this.stemMastered],
           stemFlagged: [...this.stemFlagged],
+          politicsStarred: [...this.politicsStarred],
+          politicsMastered: [...this.politicsMastered],
+          politicsAnswers: this.politicsAnswers,
+          politicsMistakes: [...this.politicsMistakes],
+          politicsJudgeStats: this.politicsJudgeStats,
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (err) {
@@ -100,7 +122,7 @@ export function createStore() {
     exportPayload() {
       return {
         app: 'kaoyan-sprint-studio',
-        version: 4,
+        version: 5,
         exportedAt: new Date().toISOString(),
         starred: [...this.starred],
         mastered: [...this.mastered],
@@ -111,6 +133,11 @@ export function createStore() {
         stemStarred: [...this.stemStarred],
         stemMastered: [...this.stemMastered],
         stemFlagged: [...this.stemFlagged],
+        politicsStarred: [...this.politicsStarred],
+        politicsMastered: [...this.politicsMastered],
+        politicsAnswers: this.politicsAnswers,
+        politicsMistakes: [...this.politicsMistakes],
+        politicsJudgeStats: this.politicsJudgeStats,
       };
     },
 
@@ -127,6 +154,17 @@ export function createStore() {
       if (Array.isArray(parsed.stemStarred)) this.stemStarred = new Set(parsed.stemStarred);
       if (Array.isArray(parsed.stemMastered)) this.stemMastered = new Set(parsed.stemMastered);
       if (Array.isArray(parsed.stemFlagged)) this.stemFlagged = new Set(parsed.stemFlagged);
+      if (Array.isArray(parsed.politicsStarred)) this.politicsStarred = new Set(parsed.politicsStarred);
+      if (Array.isArray(parsed.politicsMastered)) this.politicsMastered = new Set(parsed.politicsMastered);
+      if (parsed.politicsAnswers && typeof parsed.politicsAnswers === 'object') this.politicsAnswers = parsed.politicsAnswers;
+      if (Array.isArray(parsed.politicsMistakes)) this.politicsMistakes = new Set(parsed.politicsMistakes);
+      if (parsed.politicsJudgeStats && typeof parsed.politicsJudgeStats === 'object') {
+        this.politicsJudgeStats = {
+          right: Number(parsed.politicsJudgeStats.right) || 0,
+          wrong: Number(parsed.politicsJudgeStats.wrong) || 0,
+          streak: Number(parsed.politicsJudgeStats.streak) || 0,
+        };
+      }
       this.notify('import');
     },
   };
@@ -312,19 +350,21 @@ function initBackToTop() {
 }
 
 function initSubjectNav(store, onSubjectChange) {
-  const VALID = new Set(['english', 'control', 'math1']);
+  const VALID = new Set(['english', 'control', 'math1', 'politics']);
   const links = [...document.querySelectorAll('.subject-link[data-subject]')];
   const englishTabWrap = document.getElementById('englishTabBarWrap');
   const containers = {
     english: document.getElementById('subject-english'),
     control: document.getElementById('subject-control'),
     math1: document.getElementById('subject-math1'),
+    politics: document.getElementById('subject-politics'),
   };
   const subtitleEl = document.getElementById('headerSubtitle');
   const subtitleMap = {
     english: '英语一：7 大可刷题核心词模块 · 4 大纯记忆速背模块 · 同源外刊单选与长难句翻译',
     control: '845 自动控制原理（浙大 2027 考纲）：孙优贤《自动控制原理》+《学习辅导》逐页溯源 · SymPy 验算',
     math1: '考研数学一：27 张宇六书（基础30讲 + 高数18讲/线代9讲/概率9讲）+ 27 没咋了线代强化讲义',
+    politics: '考研政治：墓碑词 3 秒排雷 · 133 道遴选单多选实战 · 一页纸 100 考点与配对 · 肖重点时政 25 专题',
   };
 
   function resolveFromHash() {
@@ -376,6 +416,7 @@ async function bootstrap() {
 
   let controlApi = null;
   let mathApi = null;
+  let politicsApi = null;
 
   document.getElementById('printBtn').addEventListener('click', () => {
     const summaryEl = document.getElementById('printSummary');
@@ -384,6 +425,8 @@ async function bootstrap() {
         summaryEl.textContent = controlApi.getPrintSummary() || '导出科目：845 自动控制原理';
       } else if (store.activeSubject === 'math1' && mathApi) {
         summaryEl.textContent = mathApi.getPrintSummary() || '导出科目：考研数学一';
+      } else if (store.activeSubject === 'politics' && politicsApi) {
+        summaryEl.textContent = politicsApi.getPrintSummary() || '导出科目：考研政治';
       }
     }
     window.print();
@@ -472,6 +515,8 @@ async function bootstrap() {
     containerId: 'subject-math1',
   });
 
+  politicsApi = initPoliticsView(store);
+
   const subjectNav = initSubjectNav(store, (subjectId) => {
     if (subjectId === 'english') {
       tabs.activate(store.activePanel, false);
@@ -479,6 +524,8 @@ async function bootstrap() {
       controlApi.activate();
     } else if (subjectId === 'math1') {
       mathApi.activate();
+    } else if (subjectId === 'politics') {
+      politicsApi.activate();
     }
   });
 
@@ -509,6 +556,8 @@ async function bootstrap() {
       controlApi.render();
     } else if (store.activeSubject === 'math1') {
       mathApi.render();
+    } else if (store.activeSubject === 'politics') {
+      politicsApi.render();
     }
   });
 

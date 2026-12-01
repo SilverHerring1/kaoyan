@@ -1,0 +1,2727 @@
+{
+  "schemaVersion": "1.0",
+  "subjectId": "math1",
+  "chapterId": "sprint-02",
+  "chapterNum": "冲刺专项 · 单元 2",
+  "chapterTitle": "猪狗冲刺 100 题 · 高数核心母题与数一冷门（例 1–80，数一 79 题）",
+  "syllabusRef": "2027 考研数学一冲刺提分专项 · 《猪狗冲刺100题（答案版）》高等数学全篇（例 1–69 公共/级数 + 例 71–80 数一冷门与多元积分，剔除数三例 70；含 15 处原书实锤勘误 + SymPy 全量验算）",
+  "sourceMeta": "来源：27猪哥&狗姐《猪狗冲刺100题_答案版.pdf》P.4–36（冲刺-1~33）逐页高清核图转录 + SymPy 全量验算",
+  "basicRequirements": {
+    "master": "熟练掌握极限高阶泰勒展开、单调有界与压缩映射数列证明、中值定理与埃尔米特-阿达玛凹凸充要证明、不定/定/反常积分技巧、多元极限与极值、二重积分双次序、ODE（含伯努利/欧拉）、级数与幂级数及数一三大积分公式。",
+    "understand": "深刻理解数一冷门 4 题（隐函数定理失效单值性检验、二元二阶泰勒、方向导数存在不可微反例、傅里叶偶延拓）及与 `err-01` 易错反例库的联动。",
+    "familiar": "熟悉原 PDF 高数篇 15 处实锤勘误（尤其例 19(3) 奇偶积分、例 37(2) 换元积分限、例 24(4) 与例 29 前提缺失），避免把错误结论带入考场。"
+  },
+  "items": [
+    {
+      "id": "m1-sp02-f-01",
+      "section": "高数冲刺总纲（一）· 极限、微分、证明与积分核心公式",
+      "kind": "formula",
+      "title": "一元极限/微积分/物理应用核心工具链（覆盖例 1–40）",
+      "examWeight": "core",
+      "prompt": "默写静水压力微元、曲率圆三要素反读、参数方程二阶导及二阶泰勒中值公式：",
+      "formulaLatex": "$$\\begin{aligned}&\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=\\frac{\\frac{\\mathrm{d}}{\\mathrm{d}t}\\!\\left(\\frac{y'_t}{x'_t}\\right)}{x'_t},\\qquad \\kappa=\\frac{|y''|}{(1+(y')^2)^{3/2}}=\\frac{1}{R}\\\\&\\text{静水压力微元：}\\mathrm{d}F=\\gamma\\cdot(y_{\\text{水面}}-y)\\cdot w(y)\\,\\mathrm{d}y\\quad(\\text{例36：}F_1:F_2=5:4\\implies h=2)\\\\&\\text{埃尔米特-阿达玛（例31）：}f''(x)\\ge 0\\iff \\forall a\\ne b,\\;f\\!\\left(\\frac{a+b}{2}\\right)\\le\\frac{1}{b-a}\\int_a^b f(x)\\,\\mathrm{d}x\\end{aligned}$$",
+      "figureSvg": "<svg viewBox=\"0 0 560 220\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n  <title>冲刺例36 抛物线与矩形组合闸门水压力微元示意图</title>\n  <defs>\n    <marker id=\"m1sp02_axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#64748b\"/>\n    </marker>\n    <marker id=\"m1sp02_dim\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#b4233c\"/>\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"552\" height=\"212\" rx=\"10\" fill=\"#fbfaf7\" stroke=\"#e2e8f0\"/>\n\n  <!-- Left geometric gate diagram -->\n  <line x1=\"42\" y1=\"186\" x2=\"294\" y2=\"186\" stroke=\"#94a3b8\" stroke-width=\"1.2\" marker-end=\"url(#m1sp02_axis)\"/>\n  <line x1=\"168\" y1=\"202\" x2=\"168\" y2=\"20\" stroke=\"#94a3b8\" stroke-width=\"1.2\" marker-end=\"url(#m1sp02_axis)\"/>\n  <text x=\"298\" y=\"190\" font-size=\"11\" fill=\"#475569\" font-style=\"italic\">x</text>\n  <text x=\"174\" y=\"25\" font-size=\"11\" fill=\"#475569\" font-style=\"italic\">y</text>\n  <text x=\"154\" y=\"200\" font-size=\"10\" fill=\"#475569\">O</text>\n\n  <!-- Upper rectangle ABCD: x in [108,228] (width=120 -> [-1,1]), y from 136 (y=1) to 46 (y=h+1) -->\n  <rect x=\"108\" y=\"46\" width=\"120\" height=\"90\" fill=\"#dbeafe\" fill-opacity=\"0.55\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n  <!-- Water surface line -->\n  <line x1=\"78\" y1=\"46\" x2=\"258\" y2=\"46\" stroke=\"#0284c7\" stroke-width=\"1.8\" stroke-dasharray=\"5 3\"/>\n  <text x=\"262\" y=\"50\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0284c7\">水面 y=h+1</text>\n\n  <!-- Lower parabolic region y = x^2 from (-1,1) to (0,0) to (1,1) -->\n  <path d=\"M 108 136 Q 168 236 228 136 Z\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <!-- Dashed AB line -->\n  <line x1=\"108\" y1=\"136\" x2=\"228\" y2=\"136\" stroke=\"#1e3a8a\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/>\n\n  <!-- Labels A, B, C, D and coordinates -->\n  <text x=\"96\" y=\"44\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e3a8a\">D</text>\n  <text x=\"233\" y=\"44\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e3a8a\">C</text>\n  <text x=\"95\" y=\"140\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e3a8a\">A(-1,1)</text>\n  <text x=\"232\" y=\"140\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1e3a8a\">B(1,1)</text>\n  <text x=\"155\" y=\"132\" font-size=\"9.5\" font-weight=\"700\" fill=\"#1e3a8a\">1</text>\n  <text x=\"168\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\">矩形水压 F₁</text>\n  <text x=\"168\" y=\"164\" text-anchor=\"middle\" font-size=\"9.6\" font-weight=\"700\" fill=\"#9a5800\">抛物线 F₂ (y=x²)</text>\n\n  <!-- Right formula summary box -->\n  <rect x=\"336\" y=\"24\" width=\"206\" height=\"172\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/>\n  <text x=\"439\" y=\"46\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1e3a8a\">静水压力微元公式</text>\n  <text x=\"348\" y=\"70\" font-size=\"9.8\" fill=\"#0f172a\">水深 = (h + 1) − y</text>\n  <text x=\"348\" y=\"92\" font-size=\"9.8\" fill=\"#1d4ed8\">上部宽 = 2 ⇒ F₁ = γh²</text>\n  <text x=\"348\" y=\"114\" font-size=\"9.8\" fill=\"#9a5800\">下部宽 = 2√y ⇒</text>\n  <text x=\"356\" y=\"132\" font-size=\"9.8\" fill=\"#9a5800\">F₂ = (4γ/15)(5h + 2)</text>\n  <line x1=\"348\" y1=\"146\" x2=\"530\" y2=\"146\" stroke=\"#e2e8f0\"/>\n  <text x=\"348\" y=\"166\" font-size=\"10\" font-weight=\"700\" fill=\"#0b6e4f\">F₁ : F₂ = 5 : 4 ⇒ 3h²−5h−2=0</text>\n  <text x=\"439\" y=\"185\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#b4233c\">解得 h = 2（数一/二核心）</text>\n</svg>",
+      "symbols": [
+        {
+          "sym": "例 1–11 极限与数列",
+          "desc": "拆已知存在子项（例1）、四阶复合展开（例2）、导数定义算单侧极限（例4）、单调有界「先求不动点再作差」（例9–10）、压缩映射（例11 标红）。"
+        },
+        {
+          "sym": "例 12–24 微分概念与极值",
+          "desc": "二阶可导白送「$f'$ 连续」（例22 对比 `err-01` 例1.5！）、奇函数积分恒偶/偶函数积分需 $C=0$（例19 实锤勘误）、可微凸函数四等价（例24 标红）。"
+        },
+        {
+          "sym": "例 25–40 证明与积分",
+          "desc": "双变量积分平均法（例30 标红）、$\\mathrm{d}(\\frac{x}{\\sqrt{1+x^2}})$ 神凑（例33）、定积分比大小 4 招（例37 修正原解错误）、三角双瑕点反常积分（例40 标红）。"
+        }
+      ],
+      "conditions": "例 17（参数方程二阶导）、例 23（曲率圆）、例 36（闸门水压力）均为数一/数二专属高频考点；其余为全考纲公共核心母题。",
+      "pitfalls": "本段已实锤捕获 11 处原 PDF 勘误/笔误（尤其**例 19(3) 奇偶积分错误**、**例 29 漏 $M>0$**、**例 37(2) 换元忘改积分限**、**例 40 常数指数 $2^{1-p}$ 错印**），详见结论卡总表！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-1~17",
+        "pdfPage": 4,
+        "itemRef": "高数公共篇 例1-40 总纲",
+        "crossRef": "对照 err-01 模块一与模块三"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_proof_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-f-02",
+      "section": "高数冲刺总纲（二）· 多元微分、二重积分、ODE 与级数",
+      "kind": "formula",
+      "title": "多元极限/PDE/极坐标双次序/ODE 稳定与级数核心公式（覆盖例 41–69）",
+      "examWeight": "core",
+      "prompt": "默写二阶常系数 ODE 全解积分收敛充要条件、伯努利/欧拉方程及变号级数二阶泰勒展开：",
+      "formulaLatex": "$$\\begin{aligned}&y''+py'+qy=0\\text{ 任一解在 }[0,+\\infty)\\text{ 积分收敛}\\iff \\mathrm{Re}\\,r_i<0\\iff p>0\\text{ 且 }q>0\\quad(\\text{例59})\\\\&\\text{伯努利（例60）：}y'+P(x)y=Q(x)y^n\\xrightarrow{z=y^{1-n}} z'+(1-n)P(x)z=(1-n)Q(x)\\\\&\\ln\\!\\left(1+\\frac{(-1)^n}{n^p}\\right)=\\frac{(-1)^n}{n^p}-\\frac{1}{2n^{2p}}+o\\!\\left(\\frac{1}{n^{2p}}\\right)\\implies p>\\frac{1}{2}\\text{ 收敛},\\;0<p\\le\\frac{1}{2}\\text{ 发散}\\quad(\\text{例65})\\end{aligned}$$",
+      "symbols": [
+        {
+          "sym": "例 41–53 多元与二重积分",
+          "desc": "非齐次路径 $y=-x^2+x^3$（例41）、全微分余项逆推可微（例44 标红）、PDE 化欧拉 ODE（例45）、矩形极坐标先 $r$/先 $\\theta$ 双次序（例52）。"
+        },
+        {
+          "sym": "例 54–60 微分方程",
+          "desc": "交点平移化齐次（例55(2) 标红）、悬链线 $y''=\\sqrt{1+(y')^2}$（例56）、旋转体体积最值（例57）、$x=\\tan t$ 换元（例58）、伯努利+欧拉（例60 仅数一）。"
+        },
+        {
+          "sym": "例 61–69 级数与幂级数",
+          "desc": "递推裂项级数（例61）、交错部分和相消（例62 修正原解减号错）、$\\alpha=0$ 端点（例63）、指数生成函数化二阶 ODE（例69）。"
+        }
+      ],
+      "conditions": "例 60（伯努利与欧拉方程）为数一独有；例 61–69 无穷级数为数一/数三共有。",
+      "pitfalls": "【数三隔离说明】：原书 **【例 70】** 为数三专属经济学应用题（需求弹性与勒纳指数），已按数一考纲剔除出例题库，避免干扰冲刺精力。",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-18~28",
+        "pdfPage": 21,
+        "itemRef": "高数多元、ODE与级数 例41-69 总纲",
+        "crossRef": "对照 err-01 模块二与模块三"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-f-03",
+      "section": "高数冲刺总纲（三）· 数一独有冷门防雷与多元线面积分（例 71–80）",
+      "kind": "formula",
+      "title": "数一独有冷门考点（例 71–74）与三大积分公式（例 75–80）速查",
+      "examWeight": "core",
+      "prompt": "默写二元函数二阶泰勒多项式、高斯公式双补面法则及斯托克斯公式投影简化法：",
+      "formulaLatex": "$$\\begin{aligned}&P_2(x,y)=f(x_0,y_0)+f_x\\Delta x+f_y\\Delta y+\\frac{1}{2}\\!\\left[f_{xx}(\\Delta x)^2+2f_{xy}\\Delta x\\Delta y+f_{yy}(\\Delta y)^2\\right]\\quad(\\text{例72})\\\\&\\iint_{\\partial\\Omega}P\\,\\mathrm{d}y\\mathrm{d}z+Q\\,\\mathrm{d}z\\mathrm{d}x+R\\,\\mathrm{d}x\\mathrm{d}y=\\iiint_\\Omega(P_x+Q_y+R_z)\\,\\mathrm{d}V\\quad(\\text{例78, 80})\\\\&\\oint_L \\boldsymbol{F}\\cdot\\mathrm{d}\\boldsymbol{r}=\\iint_\\Sigma(\\nabla\\times\\boldsymbol{F})\\cdot\\boldsymbol{n}\\,\\mathrm{d}S\\quad(\\text{例79：斜平面截抛物面}=18\\pi)\\end{aligned}$$",
+      "figureSvg": "<svg viewBox=\"0 0 600 176\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n  <title>数一专项冷门考点（例71-74）与多元积分（例75-80）作战全景图</title>\n  <defs>\n    <marker id=\"m1sp02_sp_arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#2744a8\"/>\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"592\" height=\"168\" rx=\"10\" fill=\"#fbfaf7\" stroke=\"#e2e8f0\"/>\n  <text x=\"300\" y=\"25\" text-anchor=\"middle\" font-size=\"11.2\" font-weight=\"700\" fill=\"#1e3a8a\">猪狗冲刺 100 题 · 数一独有冷门与多元积分压轴区（例 71–80）</text>\n\n  <!-- Left panel: Cold spots 71-74 -->\n  <rect x=\"16\" y=\"38\" width=\"276\" height=\"122\" rx=\"8\" fill=\"#fdecef\" stroke=\"#f4b6c2\" stroke-width=\"1.3\"/>\n  <text x=\"154\" y=\"57\" text-anchor=\"middle\" font-size=\"10.6\" font-weight=\"700\" fill=\"#b4233c\">★ 数一冷门防雷 4 题（例 71–74）</text>\n  <text x=\"28\" y=\"79\" font-size=\"9.6\" fill=\"#0f172a\">• 例71：隐函数定理失效查单值性 F(0,1,z)≡0</text>\n  <text x=\"28\" y=\"99\" font-size=\"9.6\" font-weight=\"700\" fill=\"#b4233c\">• 例72[标红]：x^y 在 (1,4) 二阶泰勒多项式</text>\n  <text x=\"28\" y=\"119\" font-size=\"9.6\" fill=\"#0f172a\">• 例73：2xy³/(x²+y⁴) 沿 x=y² 证不可微</text>\n  <text x=\"28\" y=\"139\" font-size=\"9.6\" fill=\"#0f172a\">• 例74：周期 2 偶延拓傅里叶系数 Σa₂ₙ=0</text>\n\n  <!-- Right panel: Vector calculus 75-80 -->\n  <rect x=\"308\" y=\"38\" width=\"276\" height=\"122\" rx=\"8\" fill=\"#eaf0ff\" stroke=\"#bfd0ff\" stroke-width=\"1.3\"/>\n  <text x=\"446\" y=\"57\" text-anchor=\"middle\" font-size=\"10.6\" font-weight=\"700\" fill=\"#1e3a8a\">多元线面积分 6 大实战母题（例 75–80）</text>\n  <text x=\"320\" y=\"79\" font-size=\"9.6\" fill=\"#0f172a\">• 例75：一型曲面积分投影 dS=√3 dxdy</text>\n  <text x=\"320\" y=\"97\" font-size=\"9.6\" fill=\"#0f172a\">• 例76：二型线积分反向下限 π→0 化 x²sin2x</text>\n  <text x=\"320\" y=\"115\" font-size=\"9.6\" fill=\"#0f172a\">• 例77：偏导还原势函数 f(B)−f(A) 求最值</text>\n  <text x=\"320\" y=\"133\" font-size=\"9.6\" fill=\"#0f172a\">• 例78/80：圆锥台双补面高斯 &amp; 斜柱对称高斯</text>\n  <text x=\"320\" y=\"151\" font-size=\"9.6\" fill=\"#0b6e4f\">• 例79：斜平面截抛物面斯托克斯 = 18π</text>\n</svg>",
+      "symbols": [
+        {
+          "sym": "例 71 隐函数定理失效",
+          "desc": "$F_z(0,1,1)=0$ 只是定理失效，必须代入 $(0,1)$ 查 $F(0,1,z)\\equiv 0$ 违反单值性才能断定不可确定隐函数。"
+        },
+        {
+          "sym": "例 72 二元二阶泰勒（标红）",
+          "desc": "$x^y$ 在 $(1,4)$ 展开得 $1+4(x-1)+6(x-1)^2+(x-1)(y-4)$，切忌漏掉混合项因子 $2$ 与 $\\frac{1}{2}$ 约分！"
+        },
+        {
+          "sym": "例 73 & 74 冷门压轴",
+          "desc": "例 73 给出连续+所有方向导数存在仍不可微的最强反例；例 74 用偶延拓与对称性 3 秒得 $\\sum a_{2n}=0$。"
+        }
+      ],
+      "conditions": "例 71–80 全部属于**考研数学一独有专项**，精准弥补 `err-01` 易错手册中未展开计算的多元积分与冷门小题！",
+      "pitfalls": "例 78 补底面 $D_2$ 为凑外侧取下侧，算得 $-\\pi$，最后相减变 $+\\pi$；例 79 斜平面截圆柱面得**椭圆区域**（原 PDF 误称「圆盘」），其投影面积才为圆面积 $9\\pi$。",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-29~33",
+        "pdfPage": 32,
+        "itemRef": "数一专项 例71-80 总纲",
+        "crossRef": "对照 err-01 模块二 2.3"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_m1_special",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-c-01",
+      "section": "实锤勘误总表 · 《猪狗冲刺100题》高数篇 15 处原 PDF 错漏全记录",
+      "kind": "conclusion",
+      "title": "逐页核图 + SymPy 捕获原书高数篇 15 处实质/印刷勘误清单",
+      "examWeight": "core",
+      "summary": "经逐页高清核图与 SymPy 全量验算，发现《猪狗冲刺 100 题（答案版）》高数篇（例 1–80）共存在 **15 处实质性数学错误、遗漏前提或印刷笔误**（其中 **例 19(3)** 与 **例 37(2)** 为典型数学步骤错误，**例 24(4)** 与 **例 29** 为命题前提缺陷），已全部在下表透明记录并在对应题解中给出严谨修正。",
+      "tables": [
+        {
+          "caption": "《猪狗冲刺100题_答案版.pdf》高数篇（例 1–80）实锤勘误全表",
+          "headers": [
+            "题号 / 页码",
+            "错误级别",
+            "原 PDF 错漏内容",
+            "本站严谨修正"
+          ],
+          "rows": [
+            [
+              "例 19(3) · 冲刺-8",
+              "**实质数学错误**",
+              "称 $C\\ne 0$ 时 $F(x)=C+F_0(x)$ 既非奇也非偶，且题干误问「(2)的性质」",
+              "$f$ 为**奇函数**时 $F_0$ 偶，加任意 $C$ 仍**恒偶**；仅 $f$ 偶且 $C\\ne 0$ 才非奇非偶"
+            ],
+            [
+              "例 37(2) · 冲刺-16",
+              "**实质步骤错误**",
+              "对 $\\int_{\\pi/4}^{\\pi/2}\\frac{\\sin x}{x}\\,\\mathrm{d}x$ 令 $x=2t$ 错写成 $\\int_{\\pi/4}^{\\pi/2}\\frac{2\\sin t\\cos t}{t}\\,\\mathrm{d}t$",
+              "换元积分限应为 $[\\frac{\\pi}{8},\\frac{\\pi}{4}]$；直接用 $\\sin x>\\cos x$ 一步证 $I_1>I_2$"
+            ],
+            [
+              "例 24(4) · 冲刺-10",
+              "**前提与证明冲突**",
+              "题干 (4) 限 $x_1<x_2$，但 $(4)\\Rightarrow(1)$ 对 $x_1<x_0$ 反向以右端点 $x_0$ 为切点",
+              "题干 (4) 应为「任意两点 $x_1,x_2\\in I$」（不限大小）"
+            ],
+            [
+              "例 29 · 冲刺-12",
+              "**题干漏前提**",
+              "未给 $M>0$；若 $M=0$ 反例 $f=x^2-x$ 有 $f''\\equiv 2>0=-8M$",
+              "补足前提 $\\max f(x)=M>0$ 后严格成立"
+            ],
+            [
+              "例 12 ③ · 冲刺-5",
+              "推导笔误",
+              "错写 $\\frac{f(x)}{x}=\\frac{f(\\sin x)}{\\sin x}\\cdot\\frac{\\sin x}{x}$",
+              "应令 $u=\\sin x$ 得 $\\frac{f(u)}{u}=\\frac{f(\\sin x)}{x}\\cdot\\frac{x}{\\sin x}\\to 0$"
+            ],
+            [
+              "例 13 / 例 15(2)",
+              "题干印刷错漏",
+              "例 13 C/D 错印 $x=0$（应为 $x_0$）；例 15(2) 漏撇号印作 $\\lim f(x)=a$",
+              "分别修正为 $x_0$ 与 $\\lim_{x\\to x_0}f'(x)=a$"
+            ],
+            [
+              "例 31 / 例 48",
+              "逻辑/运算笔误",
+              "例 31 充分/必要性标签对调；例 48 移项后两式错写「相加」",
+              "例 31 修正双向标签；例 48 应「相减」得 $\\lambda(x+y)=0$"
+            ],
+            [
+              "例 1 / 例 6 / 例 40",
+              "余项/常数小错",
+              "例 1、例 6 余项误写 $o(x),o(1/x)$；例 40 常数 $2^{1-p}$ 误印 $2^{p-1}$",
+              "分别修正为 $o(1)$ 与 $2^{1-p}$，最终结果不变"
+            ],
+            [
+              "例 61 / 62 / 64 / 79",
+              "印刷错字与措辞",
+              "例61「正顶级数」；例62 裂项错用减号；例64 漏「足」；例79 椭圆误称「圆盘」",
+              "已全部修正为「正项级数」「加号」「满足」「椭圆区域」"
+            ]
+          ]
+        }
+      ],
+      "conditions": "所有勘误均已对照高清原页图像复核；计算类与数值界题全部经 `scripts/verify_math1.py` SymPy 验算通过。",
+      "pitfalls": "对照纸质版刷题时，务必特别标记 **例 19(3)** 和 **例 37(2)**，不要把原答案册的错误推导背进考场！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-1~33",
+        "pdfPage": 4,
+        "itemRef": "高数篇 15 处勘误审计总表"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_m1_special",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-001",
+      "section": "一、极限计算、连续与间断点/渐近线（例 1–6）",
+      "kind": "example",
+      "title": "【冲刺例 1】变限积分与 $\\infty-\\infty$ 拆项极限（含原解余项阶数补注）",
+      "examWeight": "core",
+      "problem": "求极限 $\\lim_{x\\to 0}\\left(\\frac{1+\\int_0^x e^{t^2}\\,\\mathrm{d}t}{\\sin x}-\\frac{1}{e^x-1}\\right)$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：按存在项拆分为两个极限之和",
+          "detail": "原式 $=\\lim_{x\\to 0}\\left(\\frac{1}{\\sin x}-\\frac{1}{e^x-1}\\right)+\\lim_{x\\to 0}\\frac{\\int_0^x e^{t^2}\\,\\mathrm{d}t}{\\sin x}$。"
+        },
+        {
+          "stepTitle": "第二步：泰勒展开算前项 + 洛必达算后项",
+          "detail": "$\\frac{1}{\\sin x}=\\frac{1}{x}+\\frac{x}{6}+o(x)$，$\\frac{1}{e^x-1}=\\frac{1}{x}-\\frac{1}{2}+o(1)$（注：原 PDF 此步余项误写为 $o(x)$，实为 $\\frac{x}{12}+o(x)=o(1)$），故前项极限为 $\\frac{1}{2}$；后项为 $\\frac{0}{0}$ 型，洛必达得 $\\lim_{x\\to 0}\\frac{e^{x^2}}{\\cos x}=1$，相加得 $\\frac{3}{2}$。"
+        }
+      ],
+      "finalAnswer": "$\\frac{3}{2}$。",
+      "takeaway": "遇到分子为「常数 $+$ 无穷小」与另一项相减，立刻按「已知极限存在的子项」拆出来分别算，瞬间化繁为简！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-1",
+        "pdfPage": 4,
+        "itemRef": "冲刺例1"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_lim_seq",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-002",
+      "section": "一、极限计算、连续与间断点/渐近线（例 1–6）",
+      "kind": "example",
+      "title": "【冲刺例 2】高阶泰勒展开求 $\\sqrt[3]{2-\\cos x}$ 四阶极限",
+      "examWeight": "core",
+      "problem": "求极限 $\\lim_{x\\to 0}\\frac{\\sqrt[3]{2-\\cos x}-1-\\frac{1}{6}x^2}{x^4+\\sin^5 x}$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：分母定阶与内层 $\\cos x$ 展至 4 阶",
+          "detail": "分母 $x^4+\\sin^5 x\\sim x^4$；将 $2-\\cos x=1+\\left(\\frac{x^2}{2}-\\frac{x^4}{24}+o(x^4)\\right)=1+u$ 展开。"
+        },
+        {
+          "stepTitle": "第二步：套 $(1+u)^{1/3}=1+\\frac{u}{3}-\\frac{u^2}{9}+o(u^2)$",
+          "detail": "$\\sqrt[3]{2-\\cos x}=1+\\frac{1}{3}\\left(\\frac{x^2}{2}-\\frac{x^4}{24}\\right)-\\frac{1}{9}\\left(\\frac{x^2}{2}\\right)^2+o(x^4)=1+\\frac{x^2}{6}-\\frac{x^4}{24}+o(x^4)$，分子主部为 $-\\frac{x^4}{24}$，故极限为 $-\\frac{1}{24}$。"
+        }
+      ],
+      "finalAnswer": "$-\\frac{1}{24}$。",
+      "takeaway": "用复合展开 $(1+u)^\\alpha$ 时，必须算清 $u^2$ 项贡献的同阶幂次（这里 $-\\frac{1}{72}-\\frac{1}{36}=-\\frac{1}{24}$），千万别漏掉二次项！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-1",
+        "pdfPage": 4,
+        "itemRef": "冲刺例2"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_lim_seq",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-003",
+      "section": "一、极限计算、连续与间断点/渐近线（例 1–6）",
+      "kind": "example",
+      "title": "【冲刺例 3】由 $f(x)/\\sqrt[3]{x}\\to 1$ 判函数值、极限与可导性",
+      "examWeight": "core",
+      "problem": "已知 $f(x)$ 满足 $\\lim_{x\\to 0}\\frac{f(x)}{\\sqrt[3]{x}}=1$，则下列说法正确的有（ ）\n\n① $f(0)=0$　② $\\lim_{x\\to 0}f(x)=0$　③ 若 $f(0)=0$，则 $f(x)$ 在 $x=0$ 可导　④ 若 $f(0)=0$，则 $f(x)$ 在 $x=0$ 一定不可导",
+      "steps": [
+        {
+          "stepTitle": "第一步：判定 ①②",
+          "detail": "由商极限为 $1$ 得 $f(x)=\\sqrt[3]{x}(1+o(1))\\to 0$，故 ② 正确；去心极限与 $f(0)$ 无关，① 错。"
+        },
+        {
+          "stepTitle": "第二步：构造导数差商判定 ③④",
+          "detail": "若 $f(0)=0$，则 $\\frac{f(x)-f(0)}{x}=\\frac{f(x)}{\\sqrt[3]{x}}\\cdot x^{-2/3}\\to+\\infty$，故在 $x=0$ 必不可导，③ 错、④ 对。"
+        }
+      ],
+      "finalAnswer": "**②④**。",
+      "takeaway": "只要函数在原点是低阶无穷小（阶数 $\\alpha\\in(0,1)$）且 $f(0)=0$，差商必以 $x^{\\alpha-1}\\to\\infty$ 爆炸，**一定不可导**！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-2",
+        "pdfPage": 5,
+        "itemRef": "冲刺例3",
+        "crossRef": "对照 err-01 例1.1"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_lim_seq",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-004",
+      "section": "一、极限计算、连续与间断点/渐近线（例 1–6）",
+      "kind": "example",
+      "title": "【冲刺例 4】分段函数连续性反求参数 $a,b,c$ 关系",
+      "examWeight": "core",
+      "problem": "设 $f(x)=\\begin{cases}\\dfrac{\\arctan(ae^x)-\\arctan a}{x}, & x<0\\\\ b, & x=0\\\\ \\dfrac{\\cos(\\sin x)-1}{cx^2}, & x>0\\end{cases}$ 在 $x=0$ 处连续，求 $a,b,c$ 的关系。",
+      "steps": [
+        {
+          "stepTitle": "第一步：左极限用导数定义一步出结果",
+          "detail": "令 $g(x)=\\arctan(ae^x)$，则 $\\lim_{x\\to 0^-}f(x)=g'(0)=\\left.\\frac{ae^x}{1+a^2e^{2x}}\\right|_{x=0}=\\frac{a}{1+a^2}$。"
+        },
+        {
+          "stepTitle": "第二步：右极限等价替换并令左右等于 $b$",
+          "detail": "$x\\to 0^+$ 时 $\\cos(\\sin x)-1\\sim-\\frac{1}{2}\\sin^2 x\\sim-\\frac{1}{2}x^2$，故右极限为 $-\\frac{1}{2c}$。由连续性得 $b=\\frac{a}{1+a^2}=-\\frac{1}{2c}$，即 $2ac=-(1+a^2)$。"
+        }
+      ],
+      "finalAnswer": "$b=\\frac{a}{1+a^2}=-\\frac{1}{2c}$（$c\\ne 0$，即 $2ac=-(1+a^2)$）。",
+      "takeaway": "见到 $\\frac{g(x)-g(0)}{x}$ 别盲目泰勒，直接认出 $g'(0)$ 3 秒秒出左极限！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-2",
+        "pdfPage": 5,
+        "itemRef": "冲刺例4"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_lim_seq",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-005",
+      "section": "一、极限计算、连续与间断点/渐近线（例 1–6）",
+      "kind": "example",
+      "title": "【冲刺例 5】含 $e^{1/(x-1)}$ 与 $\\tan x$ 复合分式的全部间断点分类",
+      "examWeight": "core",
+      "problem": "找出函数 $f(x)=e^{\\frac{1}{x-1}}\\frac{\\tan x\\ln|1+x|}{(e^x-1)(x-2)}$ 的所有间断点，并判断其类型。",
+      "steps": [
+        {
+          "stepTitle": "第一步：不重不漏找全无定义点",
+          "detail": "分母或真数或正切无定义点为：$x=0,\\,-1,\\,1,\\,2$ 以及 $x=\\frac{\\pi}{2}+k\\pi\\;(k\\in\\mathbb{Z})$。"
+        },
+        {
+          "stepTitle": "第二步：逐点求左右极限分类",
+          "detail": "① $x\\to 0$：$f(x)\\sim e^{-1}\\frac{x\\cdot x}{x\\cdot(-2)}\\to 0$，为**可去间断点**；② $x\\to 1^+$ 时 $e^{1/(x-1)}\\to+\\infty$ 致 $f\\to-\\infty$，$x\\to 1^-$ 时 $f\\to 0$，为**第二类（无穷型）**；③ $x=-1,2,\\frac{\\pi}{2}+k\\pi$ 处均有 $|f|\\to\\infty$，全为**第二类（无穷型）**。"
+        }
+      ],
+      "finalAnswer": "$x=0$ 为可去间断点；$x=-1,\\,1,\\,2,\\,\\frac{\\pi}{2}+k\\pi\\;(k\\in\\mathbb{Z})$ 为第二类（无穷型）间断点。",
+      "takeaway": "找间断点极易漏掉周期点 $\\tan x$ 的无定义点 $\\frac{\\pi}{2}+k\\pi$！另外单侧为无穷、另一侧有限（如 $x=1$）仍归为第二类无穷间断点。",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-2",
+        "pdfPage": 5,
+        "itemRef": "冲刺例5"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_lim_seq",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-006",
+      "section": "一、极限计算、连续与间断点/渐近线（例 1–6）",
+      "kind": "example",
+      "title": "【冲刺例 6】含 $e^{1/x}$ 有理分式全部渐近线（含原解余项阶数补注）",
+      "examWeight": "core",
+      "problem": "求函数 $f(x)=\\frac{x^2+6x-2}{x+3}e^{\\frac{1}{x}}$ 的所有渐近线。",
+      "steps": [
+        {
+          "stepTitle": "第一步：找铅直渐近线",
+          "detail": "无定义点为 $x=0$ 与 $x=-3$：$x\\to 0^+$ 时 $f\\to-\\infty$（故 $x=0$ 是）；$x\\to -3$ 时 $f\\to\\infty$（故 $x=-3$ 是）。"
+        },
+        {
+          "stepTitle": "第二步：多项式除法配泰勒秒出斜渐近线",
+          "detail": "当 $x\\to\\infty$ 时，$\\frac{x^2+6x-2}{x+3}=x+3-\\frac{11}{x+3}$，$e^{1/x}=1+\\frac{1}{x}+o(\\frac{1}{x})$，相乘得 $f(x)=(x+3)(1+\\frac{1}{x})+o(1)=x+4+o(1)$（注：原 PDF 此处余项误写为 $o(1/x)$，因 $x\\cdot o(1/x)=o(1)$ 实为 $o(1)$），故斜渐近线为 $y=x+4$，无水平渐近线。"
+        }
+      ],
+      "finalAnswer": "铅直渐近线：$x=0,\\;x=-3$；斜渐近线：$y=x+4$（无水平渐近线）。",
+      "takeaway": "斜渐近线最快大招：把分式拆成「线性主部 $+$ 负幂次」，再与 $e^{1/x}$ 展至 $1/x$ 项相乘，直接读出 $ax+b$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-3",
+        "pdfPage": 6,
+        "itemRef": "冲刺例6"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_lim_seq",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-007",
+      "section": "二、数列极限概念与证明（例 7–11）",
+      "kind": "example",
+      "title": "【冲刺例 7】双数列保号性、乘积极限与无界乘积概念辨析",
+      "examWeight": "core",
+      "problem": "设两数列 $\\{x_n\\},\\{y_n\\}$，则下列说法正确的是（ ）\n\n(A) 若 $\\lim x_n=a,\\lim y_n=b,a>b$，则 $\\exists N,n>N$ 时 $x_n>y_n$　(B) 若 $\\lim x_n=a,\\lim y_n=b$ 且最终 $x_n>y_n$，则 $a>b$　(C) 若 $\\lim x_ny_n=0$，则 $\\lim x_n=0$ 或 $\\lim y_n=0$　(D) 若 $x_n,y_n>0$ 均无界，则 $\\{x_ny_n\\}$ 无界",
+      "steps": [
+        {
+          "stepTitle": "第一步：由保号性定 (A) 正确",
+          "detail": "记 $z_n=x_n-y_n\\to a-b>0$，由极限保号性知最终 $z_n>0$，即 $x_n>y_n$，(A) 正确。"
+        },
+        {
+          "stepTitle": "第二步：三大秒杀反例排 (B)(C)(D)",
+          "detail": "(B) 错：取极限把严格 $>$ 退化为 $\\ge$（如 $x_n=\\frac{1}{n}>0=y_n$）；(C) 错：交错 $0,1$ 数列 $\\{1,0,1,0,\\dots\\}$ 与 $\\{0,1,0,1,\\dots\\}$；(D) 错：交错取 $n$ 与 $\\frac{1}{n}$ 使 $x_ny_n\\equiv 1$ 有界！"
+        }
+      ],
+      "finalAnswer": "选 **(A)**。",
+      "takeaway": "凡见两数列相乘或交错命题，立刻祭出「奇偶交错构造」反例库！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-3",
+        "pdfPage": 6,
+        "itemRef": "冲刺例7"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-008",
+      "section": "二、数列极限概念与证明（例 7–11）",
+      "kind": "example",
+      "title": "【冲刺例 8】海涅归结原则与函数极限存在充要条件辨析",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 定义在 $x=0$ 的某去心邻域上，下列说法与「$\\lim_{x\\to 0}f(x)$ 存在」等价的有（ ）\n\n① $\\{f(1/n)\\}$ 与 $\\{f(-1/n)\\}$ 收敛于同一值　② 对任意 $x_n\\to 0\\;(x_n\\ne 0)$，$\\{f(x_n)\\}$ 收敛　③ 对任意 $x_n\\to 0\\;(x_n\\ne 0)$，$\\{f(x_n)\\}$ 有界　④ 对任意 $x_n\\to 0$，$f(x_n)\\to f(0)$",
+      "steps": [
+        {
+          "stepTitle": "第一步：海涅定理定 ② 充要",
+          "detail": "注意 ② 未预先要求不同数列极限相同，但可把任意两数列 $\\{x_n\\},\\{y_n\\}$ 交叉拼成新数列 $\\{x_1,y_1,x_2,y_2,\\dots\\}\\to 0$，其收敛迫使两极限必相等！故 ② 与 $\\lim_{x\\to 0}f(x)$ 存在等价。"
+        },
+        {
+          "stepTitle": "第二步：排 ①③④",
+          "detail": "①③ 取狄利克雷函数（有理取 $1$，无理取 $0$）反证；④ 要求 $f(0)$ 存在且连续，比极限存在更强。"
+        }
+      ],
+      "finalAnswer": "**②**。",
+      "takeaway": "海涅定理经典升级问法：只要「对**任意** $x_n\\to x_0\\;(x_n\\ne x_0)$ 都有 $\\{f(x_n)\\}$ 收敛」，即使没写「收敛于同一常数」，交叉拼接技巧也能自动推出极限唯一！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-3",
+        "pdfPage": 6,
+        "itemRef": "冲刺例8"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-009",
+      "section": "二、数列极限概念与证明（例 7–11）",
+      "kind": "example",
+      "title": "【冲刺例 9】2013 真题母题：利用 $\\ln x+\\frac{1}{x}\\ge 1$ 证单调有界数列极限",
+      "examWeight": "core",
+      "problem": "设函数 $f(x)=\\ln x+\\frac{1}{x}$。（1）求 $f(x)$ 的最小值；（2）设数列 $\\{x_n\\}$ 满足 $\\ln x_n+\\frac{1}{x_{n+1}}<1$，证明 $\\lim_{n\\to\\infty}x_n$ 存在并求此极限。",
+      "steps": [
+        {
+          "stepTitle": "第一步：求导得极小值与核心不等式",
+          "detail": "$f'(x)=\\frac{x-1}{x^2}$，在 $(0,1)$ 递减、$(1,+\\infty)$ 递增，故 $f_{\\min}=f(1)=1$，且 $\\ln x+\\frac{1}{x}\\ge 1$（仅 $x=1$ 取等）。"
+        },
+        {
+          "stepTitle": "第二步：与第 (1) 问夹逼出单增有上界并锁死极限",
+          "detail": "由 $\\ln x_n+\\frac{1}{x_n}\\ge 1>\\ln x_n+\\frac{1}{x_{n+1}}\\implies x_{n+1}>x_n>0$（单增）；又 $\\ln x_n<1-\\frac{1}{x_{n+1}}<1\\implies x_n<e$（有上界），故 $\\lim x_n=L$ 存在。取极限得 $\\ln L+\\frac{1}{L}\\le 1$，结合第 (1) 问唯一取等点立得 $L=1$。"
+        }
+      ],
+      "finalAnswer": "(1) $f_{\\min}=f(1)=1$；(2) $\\lim_{n\\to\\infty}x_n=1$。",
+      "takeaway": "两问联动证明题铁律：第 (1) 问不等式一定会在第 (2) 问连用两次——一次证单调性，一次在取极限后把不等号夹死成等号！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-4",
+        "pdfPage": 7,
+        "itemRef": "冲刺例9",
+        "crossRef": "对照 proof-03 真题2013-2"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_lim_seq",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-010",
+      "section": "二、数列极限概念与证明（例 7–11）",
+      "kind": "example",
+      "title": "【冲刺例 10】分式递推 $a_{n+1}=\\frac{a_n^2+2}{2a_n-1}$ 单调有界极限",
+      "examWeight": "core",
+      "problem": "设数列 $\\{a_n\\}$ 满足 $a_1=4$，$a_{n+1}=\\frac{a_n^2+2}{2a_n-1}\\;(n\\ge 1)$，证明数列极限存在，并求极限。",
+      "steps": [
+        {
+          "stepTitle": "第一步：先求不动点再作差证有界与单调",
+          "detail": "由 $L=\\frac{L^2+2}{2L-1}$ 得不动点 $L=2$ 或 $-1$。作差：$a_{n+1}-2=\\frac{(a_n-2)^2}{2a_n-1}$；由 $a_1=4\\ge 2$ 归纳得恒有 $a_n\\ge 2$（且分母 $2a_n-1\\ge 3>0$）。"
+        },
+        {
+          "stepTitle": "第二步：证单调递减并解极限",
+          "detail": "$a_{n+1}-a_n=\\frac{-(a_n-2)(a_n+1)}{2a_n-1}\\le 0$，故 $\\{a_n\\}$ 单调递减有下界 $2$，极限 $L\\ge 2$ 存在；代回不动点方程舍去 $-1$ 得 $L=2$。"
+        }
+      ],
+      "finalAnswer": "$\\lim_{n\\to\\infty}a_n=2$。",
+      "takeaway": "单调有界「先斩后奏」标准动作：草稿纸先解出候选极限 $L=2$，再算 $a_{n+1}-L$ 配方立得下界，接着算 $a_{n+1}-a_n$ 判单调！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-4",
+        "pdfPage": 7,
+        "itemRef": "冲刺例10",
+        "crossRef": "对照 proof-01"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_lim_seq",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-011",
+      "section": "二、数列极限概念与证明（例 7–11）",
+      "kind": "example",
+      "title": "【★标红进阶】【冲刺例 11】压缩映射平均迭代 $2x_{n+1}=x_n+f(x_n)$ 收敛于唯一不动点",
+      "examWeight": "core",
+      "problem": "设函数 $f(x)$ 在 $[0,2]$ 上有连续导数，且满足 $0<f(x)<2$，$|f'(x)|<1$。（1）证明存在唯一的 $x_0\\in(0,2)$ 使 $f(x_0)=x_0$；（2）设 $0<x_1<2$，$2x_{n+1}=x_n+f(x_n)$，证明 $\\lim_{n\\to\\infty}x_n=x_0$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：零点定理 $+$ 导数保号证唯一不动点",
+          "detail": "令 $F(x)=f(x)-x$，则 $F(0)=f(0)>0,\\;F(2)=f(2)-2<0$ 且 $F'(x)=f'(x)-1<0$ 严格递减，故存在唯一 $x_0\\in(0,2)$ 使 $f(x_0)=x_0$。"
+        },
+        {
+          "stepTitle": "第二步：闭区间连续导数取最大值 $M<1$ 触发压缩映射",
+          "detail": "由 $x_{n+1}-x_0=\\frac{1+f'(\\xi_n)}{2}(x_n-x_0)$ 且 $f'$ 在 $[0,2]$ 连续有 $|f'(x)|\\le M=\\max_{[0,2]}|f'(x)|<1$，令 $q=\\frac{1+M}{2}\\in(0,1)$，不仅归纳得 $x_n\\in(0,2)$，且 $|x_{n+1}-x_0|\\le q|x_n-x_0|\\le q^n|x_1-x_0|\\to 0$。"
+        }
+      ],
+      "finalAnswer": "证毕：存在唯一 $x_0\\in(0,2)$ 且 $\\lim_{n\\to\\infty}x_n=x_0$。",
+      "takeaway": "切记不能直接由 $|f'(x)|<1$ 推压缩因子严格小于 $1$——必须显式点出「$f'$ 在闭区间 $[0,2]$ 连续，故最大值 $M=\\max|f'|<1$」才能保证常数 $q<1$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-5",
+        "pdfPage": 8,
+        "itemRef": "冲刺例11",
+        "crossRef": "对照 proof-01 压缩映射"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_lim_seq",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-012",
+      "section": "三、一元微分学概念、高阶导数与极值拐点（例 12–24）",
+      "kind": "example",
+      "title": "【冲刺例 12】导数定义 6 个高频充分条件排雷（含原解笔误修正）",
+      "examWeight": "core",
+      "problem": "下列命题中，哪些是「$f(x)$ 在 $x=0$ 处可导」的充分条件？\n\n① $\\lim_{x\\to 0}\\frac{f(1-\\cos x)-f(0)}{x^2}$ 存在　② $\\lim_{x\\to 0}\\frac{f(x)}{x}=0$　③ $f$ 在 $0$ 连续且 $\\lim_{x\\to 0}\\frac{f(\\sin x)}{x}=0$　④ $\\lim_{n\\to\\infty}n[f(1/n)-f(0)]$ 存在　⑤ $\\lim_{x\\to 0}\\frac{f(x)-f(0)}{x^{2/3}}$ 存在　⑥ $\\lim_{x\\to 0}\\frac{f(x)-f(-x)}{x}=0$",
+      "steps": [
+        {
+          "stepTitle": "第一步：逐项排雷 ①②④⑤⑥",
+          "detail": "① 中 $1-\\cos x\\ge 0$ 仅含右侧信息；② 未保证 $f(0)=0$；④ 只是离散子列；⑤⑥ 取 $f(x)=|x|$ 均成立却在 $0$ 不可导。"
+        },
+        {
+          "stepTitle": "第二步：修正原解笔误并严谨证 ③ 充分",
+          "detail": "由 ③ 连续知 $f(0)=0$。令 $u=\\sin x$（在 $0$ 附近严格单增双射），则 $\\lim_{u\\to 0}\\frac{f(u)}{u}=\\lim_{x\\to 0}\\frac{f(\\sin x)}{\\sin x}=\\lim_{x\\to 0}\\frac{f(\\sin x)}{x}\\cdot\\frac{x}{\\sin x}=0$（注：原 PDF 错写为 $\\frac{f(x)}{x}=\\frac{f(\\sin x)}{\\sin x}\\cdot\\frac{\\sin x}{x}$），故 $f'(0)=0$。"
+        }
+      ],
+      "finalAnswer": "**③**。",
+      "takeaway": "判断 $\\lim\\frac{f(\\varphi(x))-f(0)}{\\varphi(x)}$ 能否等价替换导数定义，只查两条：① $\\varphi(x)$ 在 $0$ 附近必须能**双侧遍历**正负值；② 连续或已知 $f(0)$ 值！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-5",
+        "pdfPage": 8,
+        "itemRef": "冲刺例12",
+        "crossRef": "对照 err-01 例1.1"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-013",
+      "section": "三、一元微分学概念、高阶导数与极值拐点（例 12–24）",
+      "kind": "example",
+      "title": "【冲刺例 13】去心邻域导数有界推函数有界（含原题 C/D 错印勘误）",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $x_0$ 的邻域 $U(x_0;\\delta)$ 有定义，下列说法正确的是（ ）\n\n(A) 若 $f'(x)$ 在 $U^\\circ$ 无界，则 $f(x)$ 在 $U^\\circ$ 无界　(B) 若 $f'(x)$ 在 $U^\\circ$ 有界，则 $f(x)$ 在 $U^\\circ$ 有界　(C) 若 $f'(x)$ 在 $U^\\circ$ 不存在，则 $f$ 在 $x_0$ 不可导　(D) 若 $\\lim_{x\\to x_0}f'(x)$ 存在，则 $f$ 在 $x_0$ 可导（注：原题 C/D 错印为 $x=0$）",
+      "steps": [
+        {
+          "stepTitle": "第一步：分左右半邻域严谨证 (B)",
+          "detail": "设 $|f'(x)|\\le M$ 于 $U^\\circ(x_0;\\delta)$。对任意 $x\\in(x_0,x_0+\\delta)$，与固定锚点 $c_+=x_0+\\frac{\\delta}{2}$ 用拉格朗日中值定理得 $|f(x)-f(c_+)|\\le M\\delta$；左半邻域同理取 $c_-=x_0-\\frac{\\delta}{2}$，故 $f$ 在整个 $U^\\circ$ 有界（注：原解直接对任意 $x,y\\in U^\\circ$ 用中值定理略显粗糙，因 $f$ 在 $x_0$ 处未必连续）。"
+        },
+        {
+          "stepTitle": "第二步：反例排 (A)(C)(D)",
+          "detail": "(A) 反例 $f(x)=\\sqrt{|x-x_0|}$ 有界但导数无界；(C) 反例 $f(x)=(x-x_0)^2 D(x)$（$D$ 为狄利克雷函数），仅在 $x_0$ 处可导；(D) 反例 $x=x_0$ 为可去间断点。"
+        }
+      ],
+      "finalAnswer": "选 **(B)**。",
+      "takeaway": "记住神反例 $x^2 D(x)$：可以在**去心邻域处处不连续/不可导**，却偏偏在**原点一点处可导**！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-5",
+        "pdfPage": 8,
+        "itemRef": "冲刺例13",
+        "crossRef": "对照 err-01 模块一"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-014",
+      "section": "三、一元微分学概念、高阶导数与极值拐点（例 12–24）",
+      "kind": "example",
+      "title": "【冲刺例 14】极限为 0 背景下的导数与导数极限四命题辨析",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $(-1,1)$ 有定义且 $\\lim_{x\\to 0}f(x)=0$，则下列命题正确的有（ ）\n\n① 若 $\\lim_{x\\to 0}\\frac{f(x)}{x}=m$，则 $f'(0)=m$　② 若 $f'(0)=m$，则 $\\lim_{x\\to 0}\\frac{f(x)}{x}=m$　③ 若 $f'(0)=m$，则 $\\lim_{x\\to 0}f'(x)=m$　④ 若 $\\lim_{x\\to 0}f'(x)=m$，则 $f'(0)=m$",
+      "steps": [
+        {
+          "stepTitle": "第一步：证 ② 必对",
+          "detail": "由 $f'(0)=m$ 存在 $\\implies f$ 在 $0$ 处连续 $\\implies f(0)=\\lim_{x\\to 0}f(x)=0$，故 $\\lim_{x\\to 0}\\frac{f(x)}{x}=\\lim_{x\\to 0}\\frac{f(x)-f(0)}{x}=f'(0)=m$。"
+        },
+        {
+          "stepTitle": "第二步：补改原点值排 ①④，振荡反例排 ③",
+          "detail": "①④ 均未给 $f$ 在 $0$ 处连续，强令 $f(0)=1$ 即可证伪；③ 反例 $f(x)=x^2\\sin\\frac{1}{x}\\;(f(0)=0)$ 导数存在但不连续。"
+        }
+      ],
+      "finalAnswer": "**②**。",
+      "takeaway": "题目只给「去心极限 $\\lim_{x\\to 0}f(x)=0$」没给「$f(0)=0$」时，永远先把 $f(0)$ 改成 $1$ 试错！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-6",
+        "pdfPage": 9,
+        "itemRef": "冲刺例14",
+        "crossRef": "对照 err-01 模块一"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-015",
+      "section": "三、一元微分学概念、高阶导数与极值拐点（例 12–24）",
+      "kind": "example",
+      "title": "【冲刺例 15】拉格朗日中值定理证明与导数极限定理证明（含原题漏撇号勘误）",
+      "examWeight": "core",
+      "problem": "（1）叙述并证明拉格朗日中值定理；（2）证明：若 $f(x)$ 在 $x=x_0$ 处连续，且 $\\lim_{x\\to x_0}f'(x)=a$（注：原 PDF 题干漏印撇号误作 $f(x)$），则 $f'(x_0)=a$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：构造减弦辅助函数证 (1)",
+          "detail": "若 $f\\in C[a,b]$ 且在 $(a,b)$ 可导，令 $\\varphi(x)=f(x)-f(a)-\\frac{f(b)-f(a)}{b-a}(x-a)$，满足 $\\varphi(a)=\\varphi(b)=0$，由罗尔定理存在 $\\xi\\in(a,b)$ 使 $\\varphi'(\\xi)=0$，即 $f(b)-f(a)=f'(\\xi)(b-a)$。"
+        },
+        {
+          "stepTitle": "第二步：用拉格朗日中值定理证导数极限定理 (2)",
+          "detail": "由 $\\lim_{x\\to x_0}f'(x)=a$ 知 $f$ 在 $x_0$ 某去心邻域可导，又在 $x_0$ 连续。对区间 $[x_0,x]$（或 $[x,x_0]$）套 (1) 得 $\\frac{f(x)-f(x_0)}{x-x_0}=f'(\\xi)$（$\\xi$ 介于 $x_0$ 与 $x$ 之间）。令 $x\\to x_0$ 则 $\\xi\\to x_0$，立得 $f'(x_0)=\\lim_{\\xi\\to x_0}f'(\\xi)=a$。"
+        }
+      ],
+      "finalAnswer": "证毕（两定理均完成规范证明）。",
+      "takeaway": "近年真题偶考教材基础定理证明（如 2015 导数乘法法则、中值定理），背熟「减弦法」与「导数极限定理 3 行证法」稳拿满分！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-6",
+        "pdfPage": 9,
+        "itemRef": "冲刺例15",
+        "crossRef": "对照 err-01 模块一 导数极限定理"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-016",
+      "section": "三、一元微分学概念、高阶导数与极值拐点（例 12–24）",
+      "kind": "example",
+      "title": "【冲刺例 16】隐函数方程 $e^{xy}+\\ln y=x^2+y^2$ 求二阶导 $y''(0)$",
+      "examWeight": "core",
+      "problem": "设函数 $y=y(x)$ 由 $e^{xy}+\\ln y=x^2+y^2$ 确定（取初等分支 $y(0)=1$），求 $y''(0)$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：代 $x=0$ 定 $y(0)$ 并求一阶导 $y'(0)$",
+          "detail": "$x=0$ 时 $1+\\ln y=y^2$，取 $y(0)=1$（且 $F_y(0,1)=-1\\ne 0$）。两边对 $x$ 求导：$e^{xy}(y+xy')+\\frac{y'}{y}=2x+2yy'$，代 $(0,1)$ 得 $1+y'=2y'\\implies y'(0)=1$。"
+        },
+        {
+          "stepTitle": "第二步：再对 $x$ 求导代入 $(0,1,1)$ 算 $y''(0)$",
+          "detail": "再求导得 $e^{xy}[(y+xy')^2+2y'+xy'']+\\frac{y''}{y}-\\frac{(y')^2}{y^2}=2+2(y')^2+2yy''$，代 $x=0,y=1,y'=1$ 得 $3+y''-1=4+2y''\\implies y''(0)=-2$。"
+        }
+      ],
+      "finalAnswer": "$y''(0)=-2$。",
+      "takeaway": "算隐函数某点二阶导，**绝不要把 $y'$ 解成一长串分式再去求导**，直接把一阶隐导等式原样再求导一次并立刻代数值，计算量减半！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-6",
+        "pdfPage": 9,
+        "itemRef": "冲刺例16"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_diff_calc",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-017",
+      "section": "三、一元微分学概念、高阶导数与极值拐点（例 12–24）",
+      "kind": "example",
+      "title": "【冲刺例 17】【仅数一、数二】参数方程二阶导数 $y''(x)$ 求解",
+      "examWeight": "core",
+      "problem": "（仅数一、数二）设函数 $y=y(x)$ 由 $\\begin{cases}x=\\ln(1+t^2)\\\\ y=t-\\arctan t\\end{cases}$ 确定，求 $y''(x)$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：先求一阶导 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$",
+          "detail": "$\\frac{\\mathrm{d}x}{\\mathrm{d}t}=\\frac{2t}{1+t^2}$，$\\frac{\\mathrm{d}y}{\\mathrm{d}t}=1-\\frac{1}{1+t^2}=\\frac{t^2}{1+t^2}$，故 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{t}{2}$。"
+        },
+        {
+          "stepTitle": "第二步：对 $t$ 求导再除以 $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$",
+          "detail": "$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=\\frac{\\frac{\\mathrm{d}}{\\mathrm{d}t}(t/2)}{\\mathrm{d}x/\\mathrm{d}t}=\\frac{1/2}{2t/(1+t^2)}=\\frac{1+t^2}{4t}$（回代 $1+t^2=e^x$ 亦可写为 $\\frac{e^x}{4t},\\;t^2=e^x-1$）。"
+        }
+      ],
+      "finalAnswer": "$y''(x)=\\frac{1+t^2}{4t}=\\frac{e^x}{4t}\\;(t^2=e^x-1,\\;t\\ne 0)$。",
+      "takeaway": "参数方程二阶导最常见丢分就是「忘除 $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$」，牢记 $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=\\frac{\\mathrm{d}(y'_x)/\\mathrm{d}t}{x'_t}$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-7",
+        "pdfPage": 10,
+        "itemRef": "冲刺例17"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_diff_calc",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-018",
+      "section": "三、一元微分学概念、高阶导数与极值拐点（例 12–24）",
+      "kind": "example",
+      "title": "【冲刺例 18】含振荡项分段函数可导反求参数 $a$ 及乘积导函数连续性",
+      "examWeight": "core",
+      "problem": "已知函数 $f(x)=\\begin{cases}(a-6)\\sin x+x^a\\cos\\frac{1}{x}, & x>0\\\\ a\\ln(1-ax), & x\\le 0\\end{cases}$ 在 $x=0$ 处可导。（1）求参数 $a$；（2）令 $g(x)=f(x)(e^x-1)$，求 $g'(0)$ 并判断 $g'(x)$ 在 $x=0$ 处是否连续。",
+      "steps": [
+        {
+          "stepTitle": "第一步：由右导数存在定 $a>1$ 并联立左右导数",
+          "detail": "$f(0)=0$；$x\\to 0^+$ 时 $\\frac{f(x)-0}{x}=(a-6)\\frac{\\sin x}{x}+x^{a-1}\\cos\\frac{1}{x}$，极限存在必须 $a-1>0\\iff a>1$，此时 $f'_+(0)=a-6$。左侧 $f'_-(0)=\\left.\\frac{-a^2}{1-ax}\\right|_{x=0}=-a^2$。令 $a-6=-a^2\\implies a=2$ 或 $-3$，由 $a>1$ 唯一得 $a=2$。"
+        },
+        {
+          "stepTitle": "第二步：求 $g'(0)$ 并用有界乘无穷小判 $g'$ 连续性",
+          "detail": "$g'(0)=\\lim_{x\\to 0}\\frac{f(x)(e^x-1)}{x}=f(0)\\cdot 1=0$。当 $x\\ne 0$ 时 $g'(x)=f'(x)(e^x-1)+f(x)e^x$；因 $a=2$ 时 $f'(x)=-4\\cos x+2x\\cos\\frac{1}{x}+\\sin\\frac{1}{x}$ 在 $0^+$ 附近**有界**（虽不连续），乘以 $e^x-1\\to 0$ 趋于 $0$，且 $f(x)e^x\\to 0$，故 $\\lim_{x\\to 0}g'(x)=0=g'(0)$，$g'(x)$ 在 $0$ 处**连续**！"
+        }
+      ],
+      "finalAnswer": "(1) $a=2$；(2) $g'(0)=0$，$g'(x)$ 在 $x=0$ 处连续。",
+      "takeaway": "本题精彩处：即便 $f'(x)$ 在原点振荡不连续，只要 $f'(x)$ **有界**，乘上无穷小 $(e^x-1)$ 后导函数 $g'(x)$ 就被磨平为连续了！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-7",
+        "pdfPage": 10,
+        "itemRef": "冲刺例18"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_diff_calc",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-019",
+      "section": "三、一元微分学概念、高阶导数与极值拐点（例 12–24）",
+      "kind": "example",
+      "title": "【冲刺例 19】奇偶函数变限积分与导函数奇偶性（含原书第(3)问重大数学勘误！）",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 为可导函数，$F(x)=\\int_0^x f(t)\\,\\mathrm{d}t$，证明：（1）若 $f$ 为奇（偶）函数，则 $F$ 为偶（奇）函数；（2）用导数定义证明：若 $f$ 为奇（偶）函数，则 $f'$ 为偶（奇）函数；（3）若改令 $F(x)=\\int_a^x f(t)\\,\\mathrm{d}t$，是否仍满足（1）的性质？（注：原题干误印成「（2）的性质」）",
+      "steps": [
+        {
+          "stepTitle": "第一步：换元 $t=-u$ 证 (1)",
+          "detail": "对奇函数 $f(-u)=-f(u)$：$F(-x)=\\int_0^{-x}f(t)\\,\\mathrm{d}t=-\\int_0^x f(-u)\\,\\mathrm{d}u=\\int_0^x f(u)\\,\\mathrm{d}u=F(x)$（偶函数）；偶函数同理得 $F(-x)=-F(x)$（奇函数）。"
+        },
+        {
+          "stepTitle": "第二步：导数定义换元 $t=-h$ 证 (2)",
+          "detail": "设 $f$ 奇：$f'(-x)=\\lim_{h\\to 0}\\frac{f(-x+h)-f(-x)}{h}=\\lim_{h\\to 0}\\frac{-f(x-h)+f(x)}{h}=\\lim_{t\\to 0}\\frac{f(x+t)-f(x)}{t}=f'(x)$（偶函数）；偶函数同理。"
+        },
+        {
+          "stepTitle": "第三步：【重大勘误修正】精准讨论 $F(x)=\\int_a^x f(t)\\,\\mathrm{d}t$",
+          "detail": "$F(x)=C+F_0(x)$，其中 $C=\\int_a^0 f(t)\\,\\mathrm{d}t$。**原 PDF 称「$C\\ne 0$ 时 $F$ 既非奇也非偶」是错误的！**正确结论分两类：① 当 $f$ 为**奇函数**时，$F_0$ 为偶函数，加任意常数 $C$ 后 $F(x)=C+F_0(x)$ **仍恒为偶函数**（对任意 $a$ 成立！）；② 当 $f$ 为**偶函数**时，$F_0$ 为奇函数，仅当 $C=\\int_a^0 f(t)\\,\\mathrm{d}t=0$（特别 $a=0$）时 $F$ 才是奇函数，若 $C\\ne 0$ 则非奇非偶！"
+        }
+      ],
+      "finalAnswer": "(1)(2) 证毕；(3) 须分类：**$f$ 奇时对任意 $a$ 均有 $F$ 恒偶**；**$f$ 偶时仅当 $\\int_a^0 f=0$ 时 $F$ 为奇**（若针对 (2) 则 $f'$ 与 $a$ 无关恒成立）。",
+      "takeaway": "死记祖孙三代奇偶铁律：偶函数加非零常数**依然是偶函数**，只有奇函数加非零常数才会破坏奇性！这是考研最高频陷阱之一。",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-8",
+        "pdfPage": 11,
+        "itemRef": "冲刺例19"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_diff_calc",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-020",
+      "section": "三、一元微分学概念、高阶导数与极值拐点（例 12–24）",
+      "kind": "example",
+      "title": "【冲刺例 20】幂级数展开秒求 $x^3\\ln(1+2x)$ 的 $n$ 阶导数 $f^{(n)}(0)$",
+      "examWeight": "core",
+      "problem": "设 $f(x)=x^3\\ln(1+2x)$，计算 $f^{(n)}(0)$，其中 $n\\ge 3$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：展开 $\\ln(1+2x)$ 并乘 $x^3$ 对齐幂次",
+          "detail": "$\\ln(1+2x)=\\sum_{k=1}^{\\infty}\\frac{(-1)^{k-1}2^k}{k}x^k\\;(|x|<\\frac{1}{2})$，乘 $x^3$ 并令 $n=k+3$ 得 $f(x)=\\sum_{n=4}^{\\infty}\\frac{(-1)^n 2^{n-3}}{n-3}x^n$。"
+        },
+        {
+          "stepTitle": "第二步：与麦克劳林系数 $\\frac{f^{(n)}(0)}{n!}$ 对比",
+          "detail": "因展开式缺 $x^3$ 项，故 $f'''(0)=0$；当 $n\\ge 4$ 时 $\\frac{f^{(n)}(0)}{n!}=\\frac{(-1)^n 2^{n-3}}{n-3}\\implies f^{(n)}(0)=\\frac{(-1)^n 2^{n-3}\\,n!}{n-3}$。"
+        }
+      ],
+      "finalAnswer": "$f^{(n)}(0)=\\begin{cases}0, & n=3\\\\ \\dfrac{(-1)^n 2^{n-3}\\,n!}{n-3}, & n\\ge 4\\end{cases}$。",
+      "takeaway": "求某点 $n$ 阶导数首选泰勒展开法，同时警惕起始项 $n=3$ 容易漏讨论导致分母 $n-3=0$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-8",
+        "pdfPage": 11,
+        "itemRef": "冲刺例20"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_diff_calc",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-021",
+      "section": "三、一元微分学概念、高阶导数与极值拐点（例 12–24）",
+      "kind": "example",
+      "title": "【冲刺例 21】由导数局部保号极限 $\\lim\\frac{f'(x)}{(x-2)^3}=5$ 判极值",
+      "examWeight": "core",
+      "problem": "设 $f'(2)=0$，$\\lim_{x\\to 2}\\frac{f'(x)}{(x-2)^3}=5$，则（ ）\n\n(A) $x=2$ 是极大值点　(B) $x=2$ 是极小值点　(C) $x=2$ 不是极值点　(D) $(2,f(2))$ 是拐点",
+      "steps": [
+        {
+          "stepTitle": "第一步：极限保号性定去心邻域 $f'(x)$ 符号",
+          "detail": "因极限 $5>0$，在 $x=2$ 充分小去心邻域内 $f'(x)$ 与 $(x-2)^3$ 同号：左侧 $x<2$ 时 $f'(x)<0$，右侧 $x>2$ 时 $f'(x)>0$。"
+        },
+        {
+          "stepTitle": "第二步：由第一充分条件得极小值",
+          "detail": "函数在 $x=2$ 左降右升且连续，故 $x=2$ 为极小值点。"
+        }
+      ],
+      "finalAnswer": "选 **(B)**：$x=2$ 是极小值点。",
+      "takeaway": "注意这里分母是奇次幂 $(x-2)^3$ 乘在 **$f'(x)$** 上（相当于 $f(x)$ 展开为 $(x-2)^4$ 偶次项！），别和 $f(x)/(x-2)^3$ 搞混！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-9",
+        "pdfPage": 12,
+        "itemRef": "冲刺例21",
+        "crossRef": "对照 err-01 例1.3"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-022",
+      "section": "三、一元微分学概念、高阶导数与极值拐点（例 12–24）",
+      "kind": "example",
+      "title": "【冲刺例 22】二阶导数存在时的 5 大单调/凹凸/导数极限命题排雷",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $x=x_0$ 处有二阶导数，则下列命题正确的有（ ）\n\n① 若 $f'(x_0)>0$，则 $f$ 在 $x_0$ 某邻域单调递增　② 若 $f$ 在 $x_0$ 某邻域单调递增，则 $f'(x_0)>0$　③ 若 $f''(x_0)>0$，则 $f$ 在 $x_0$ 某邻域是凹函数　④ 若 $f$ 在 $x_0$ 某邻域是凹函数，则 $f''(x_0)>0$　⑤ 若 $\\lim_{x\\to x_0}f''(x)$ 存在，则等于 $f''(x_0)$",
+      "steps": [
+        {
+          "stepTitle": "第一步：由 $f''(x_0)$ 存在推出的隐蔽馈赠证 ①⑤",
+          "detail": "因 $f''(x_0)$ 存在 $\\implies f'(x)$ 在 $x_0$ **连续**！于是 $f'(x_0)>0$ 立刻推某邻域 $f'(x)>0$（① 正确！对比仅一阶可导时 ① 是错的！）；且对 $f'$ 套导数极限定理立得 ⑤ 正确！"
+        },
+        {
+          "stepTitle": "第二步：三大反例排 ②③④",
+          "detail": "② 反例 $x^3$（$f'(0)=0$）；④ 反例 $x^4$（$f''(0)=0$）；③ 因未给三阶导或 $f''$ 连续，反例 $f(x)=x^2+x^5\\sin\\frac{1}{x^2}$ 满足 $f''(0)=2>0$ 但 $f''(x)$ 在原点附近正负振荡，非凹函数！"
+        }
+      ],
+      "finalAnswer": "**①⑤**。",
+      "takeaway": "神级陷阱对比：`err-01` 例 1.5 只给了一阶可导，所以 $f'(0)>0\\nRightarrow$ 单增；本题给了**二阶可导**，白送了「$f'$ 连续」，于是 ① 翻身变真，而同样的振荡陷阱向上平移一阶落到了 ③ 上！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-9",
+        "pdfPage": 12,
+        "itemRef": "冲刺例22",
+        "crossRef": "对照 err-01 例1.5"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_diff_calc",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-023",
+      "section": "三、一元微分学概念、高阶导数与极值拐点（例 12–24）",
+      "kind": "example",
+      "title": "【冲刺例 23】【数一、数二】由曲率圆 $x^2+y^2=2$ 反推单调性与唯一零点",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 的二阶导数不变号，且在 $(1,1)$ 处的曲率圆为 $x^2+y^2=2$，判断该函数在区间 $(1,2)$ 内有无极值点和零点。",
+      "steps": [
+        {
+          "stepTitle": "第一步：从曲率圆直读 $f(1),f'(1),f''(1)$ 三项信息",
+          "detail": "切点在 $(1,1)$，曲率圆圆心在 $(0,0)$、半径 $R=\\sqrt{2}$。法线为 $y=x$（斜率 $1$），故切线斜率 $f'(1)=-1$；圆心在切线下方知曲线上凸，$f''(1)<0$；由 $\\kappa=\\frac{|f''(1)|}{(1+1^2)^{3/2}}=\\frac{1}{\\sqrt{2}}$ 得 $f''(1)=-2$。"
+        },
+        {
+          "stepTitle": "第二步：由 $f''$ 不变号积分推单调性与唯一零点",
+          "detail": "因 $f''$ 不变号且 $f''(1)=-2<0$，在 $(1,2)$ 上恒有 $f''(x)\\le 0$ 且在 $1$ 右侧严格小于 $0$，故 $f'(x)<f'(1)=-1<0$ 严格递减，**无极值点**。积分得 $f(x)-f(1)=\\int_1^x f'(t)\\,\\mathrm{d}t<-(x-1)\\implies f(x)<2-x$，故 $\\lim_{x\\to 2^-}f(x)<0<1=f(1)$，由零点定理与严格单调性知在 $(1,2)$ 内**恰有唯一零点**。"
+        }
+      ],
+      "finalAnswer": "在 $(1,2)$ 内**无极值点**，且**恰有 $1$ 个零点**。",
+      "takeaway": "曲率圆 3 秒全读法：切点给 $f(x_0)$，圆心与切点连线垂直切线给 $f'(x_0)$，圆心在曲线下方/上方定 $f''(x_0)$ 负/正，半径 $R$ 定 $|f''(x_0)|$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-9",
+        "pdfPage": 12,
+        "itemRef": "冲刺例23"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_diff_calc",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-024",
+      "section": "三、一元微分学概念、高阶导数与极值拐点（例 12–24）",
+      "kind": "example",
+      "title": "【★标红进阶】【冲刺例 24】可微凸函数四等价刻画循环证明（含原题 (4) 逻辑勘误）",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 可导，证明以下四命题等价：（1）$f$ 是区间 $I$ 上的凸函数（上凸）；（2）$\\forall x_1<x_2<x_3,\\;\\frac{f(x_2)-f(x_1)}{x_2-x_1}\\ge\\frac{f(x_3)-f(x_2)}{x_3-x_2}$；（3）$f'(x)$ 在 $I$ 上递减；（4）$\\forall x_1,x_2\\in I,\\;f(x_2)\\le f(x_1)+f'(x_1)(x_2-x_1)$（注：原 PDF 题干 (4) 误限 $x_1<x_2$）。",
+      "steps": [
+        {
+          "stepTitle": "第一步：$(1)\\Rightarrow(2)\\Rightarrow(3)$",
+          "detail": "$(1)\\Rightarrow(2)$：令 $t=\\frac{x_2-x_1}{x_3-x_1}\\in(0,1)$，将 $f(x_2)\\ge(1-t)f(x_1)+tf(x_3)$ 拆成两不等式同除间距即得割线斜率递减；$(2)\\Rightarrow(3)$：对 $x_1<x_1+h<x_2$ 与 $x_1<x_2-h<x_2$ 令 $h\\to 0^+$，夹出 $f'(x_1)\\ge\\frac{f(x_2)-f(x_1)}{x_2-x_1}\\ge f'(x_2)$。"
+        },
+        {
+          "stepTitle": "第二步：$(3)\\Rightarrow(4)\\Rightarrow(1)$（修正原题 (4) 限制）",
+          "detail": "$(3)\\Rightarrow(4)$：对任意 $x_1\\ne x_2$ 用拉格朗日中值定理 $f(x_2)-f(x_1)=f'(\\xi)(x_2-x_1)$；无论 $x_2>x_1$（$f'(\\xi)\\le f'(x_1)$ 且 $x_2-x_1>0$）还是 $x_2<x_1$（$f'(\\xi)\\ge f'(x_1)$ 且 $x_2-x_1<0$），恒有 $f(x_2)-f(x_1)\\le f'(x_1)(x_2-x_1)$！$(4)\\Rightarrow(1)$：对 $x_0=(1-\\lambda)x_1+\\lambda x_2$ 分别在切点 $x_0$ 处套 (4) 写 $f(x_1)$ 与 $f(x_2)$ 上界，按 $1-\\lambda$ 与 $\\lambda$ 加权相加消去一次项即得 $(1)$！（勘误：原题干 (4) 误限定 $x_1<x_2$ 导致 $(4)\\Rightarrow(1)$ 中对 $x_1<x_0$ 反向以 $x_0$ 为切点不自洽，去掉 $<$ 限制即完全严谨。）"
+        }
+      ],
+      "finalAnswer": "证毕：四命题循环等价（注：按同济教材习惯，「凸函数」指上凸 / $f'$ 递减）。",
+      "takeaway": "与 2025 考研压轴证明题直接同源！特别记住 $(4)\\Rightarrow(1)$ 的「在加权中点 $x_0$ 作切线支撑」神技！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-10",
+        "pdfPage": 13,
+        "itemRef": "冲刺例24",
+        "crossRef": "对照 proof-03 真题2025"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-025",
+      "section": "四、不等式与中值定理证明题专项（例 25–31）",
+      "kind": "example",
+      "title": "【冲刺例 25】换元 $u=\\frac{1}{1+x}$ 巧证对数平方不等式",
+      "examWeight": "core",
+      "problem": "证明：当 $x>0$ 时，$\\left(\\ln\\frac{1+x}{x}-\\frac{1}{1+x}\\right)^2<\\frac{1}{x(1+x)^2}$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：代换 $u=\\frac{1}{1+x}\\in(0,1)$ 化简结构",
+          "detail": "此时 $\\frac{1+x}{x}=\\frac{1}{1-u}$，$\\frac{1}{x(1+x)^2}=\\frac{u^3}{1-u}$，待证式等价于 $(-\\ln(1-u)-u)^2<\\frac{u^3}{1-u}$。"
+        },
+        {
+          "stepTitle": "第二步：先证强对数界 $-\\ln(1-u)<\\frac{u}{\\sqrt{1-u}}$ 再平方放缩",
+          "detail": "令 $F(u)=\\frac{u}{\\sqrt{1-u}}+\\ln(1-u)$，有 $F(0)=0$ 且 $F'(u)=\\frac{(1-\\sqrt{1-u})^2}{2(1-u)^{3/2}}>0$，故 $0<-\\ln(1-u)-u<\\frac{u(1-\\sqrt{1-u})}{\\sqrt{1-u}}$。平方得左端 $<\\frac{u^2(1-\\sqrt{1-u})^2}{1-u}<\\frac{u^3}{1-u}$（末步等价于 $(1-s)^2<1-s^2\\iff 2s(1-s)>0,\\;s=\\sqrt{1-u}\\in(0,1)$）。"
+        }
+      ],
+      "finalAnswer": "证毕。",
+      "takeaway": "见到含 $\\frac{1+x}{x}$ 与 $\\frac{1}{1+x}$ 的分式对数不等式，立刻用 $u=\\frac{1}{1+x}\\in(0,1)$ 归一化，把 $(0,+\\infty)$ 压到 $(0,1)$ 瞬间看清真身！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-11",
+        "pdfPage": 14,
+        "itemRef": "冲刺例25"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_proof_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-026",
+      "section": "四、不等式与中值定理证明题专项（例 25–31）",
+      "kind": "example",
+      "title": "【冲刺例 26】二阶导单中值 $2f'(\\xi)+(\\xi-1)f''(\\xi)=0$ 辅助函数构造",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $[0,1]$ 上二阶可导，且 $f(0)=f(1)$，证明：至少存在一点 $\\xi\\in(0,1)$，使得 $2f'(\\xi)+(\\xi-1)f''(\\xi)=0$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：先用罗尔定理造出 $f'(c)=0$",
+          "detail": "由 $f(0)=f(1)$，在 $[0,1]$ 上用罗尔定理得存在 $c\\in(0,1)$ 使 $f'(c)=0$。"
+        },
+        {
+          "stepTitle": "第二步：积分因子构造 $\\varphi(x)=(x-1)^2f'(x)$",
+          "detail": "微分方程 $2y+(x-1)y'=0\\implies (x-1)^2y=C$。令 $\\varphi(x)=(x-1)^2f'(x)$，则 $\\varphi(c)=\\varphi(1)=0$，在 $[c,1]$ 上再套罗尔定理得 $\\xi\\in(c,1)$ 使 $\\varphi'(\\xi)=(\\xi-1)[2f'(\\xi)+(\\xi-1)f''(\\xi)]=0$，因 $\\xi<1$ 约去 $(\\xi-1)$ 即得证。"
+        }
+      ],
+      "finalAnswer": "证毕。",
+      "takeaway": "标准二次罗尔模板：先靠端点相等给 $f'$ 找一个内部零点 $c$，再用「另一端点 $(x-1)$ 幂次」凑出第二个零点！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-11",
+        "pdfPage": 14,
+        "itemRef": "冲刺例26",
+        "crossRef": "对照 proof-02 & err-01 1.3"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-027",
+      "section": "四、不等式与中值定理证明题专项（例 25–31）",
+      "kind": "example",
+      "title": "【冲刺例 27】罗尔辅助函数积分因子秒证 $\\frac{f(\\xi)}{\\xi}=888f'(\\xi)$",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $[1,2]$ 连续，$(1,2)$ 可导，且 $f(1)=f(2)=0$，证明：存在一点 $\\xi\\in(1,2)$ 使得 $\\frac{f(\\xi)}{\\xi}=888f'(\\xi)$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：分离变量反求积分因子",
+          "detail": "待证式即 $f'(\\xi)-\\frac{1}{888\\xi}f(\\xi)=0$，积分因子 $e^{-\\int\\frac{1}{888x}\\mathrm{d}x}=x^{-1/888}$。"
+        },
+        {
+          "stepTitle": "第二步：对 $F(x)=x^{-1/888}f(x)$ 套罗尔定理",
+          "detail": "$F(1)=F(2)=0$，在 $[1,2]$ 上满足罗尔定理条件，存在 $\\xi\\in(1,2)$ 使 $F'(\\xi)=\\xi^{-1/888}\\!\\left[f'(\\xi)-\\frac{f(\\xi)}{888\\xi}\\right]=0$，约去正因子即得证。"
+        }
+      ],
+      "finalAnswer": "证毕。",
+      "takeaway": "任何一阶齐次线性中值等式 $f'(\\xi)+g(\\xi)f(\\xi)=0$，无脑构造 $F(x)=e^{\\int g(x)\\,\\mathrm{d}x}f(x)$，30 秒稳拿满分！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-11",
+        "pdfPage": 14,
+        "itemRef": "冲刺例27",
+        "crossRef": "对照 err-01 模块一 1.3"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-028",
+      "section": "四、不等式与中值定理证明题专项（例 25–31）",
+      "kind": "example",
+      "title": "【冲刺例 28】中点三阶泰勒展开相减消偶次项证 $f'''(\\xi)=3$",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $[-1,1]$ 上有三阶连续导数，$f(-1)=0,\\;f(1)=1,\\;f'(0)=0$，证明：$\\exists\\xi\\in(-1,1)$ 使 $f'''(\\xi)=3$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：在 $x=0$ 处展开 $f(1)$ 与 $f(-1)$ 并相减",
+          "detail": "存在 $\\xi_1\\in(0,1),\\,\\xi_2\\in(-1,0)$ 使 $f(1)=f(0)+f'(0)+\\frac{f''(0)}{2}+\\frac{f'''(\\xi_1)}{6}$，$f(-1)=f(0)-f'(0)+\\frac{f''(0)}{2}-\\frac{f'''(\\xi_2)}{6}$。两式相减并代入 $f'(0)=0$ 得 $1=\\frac{f'''(\\xi_1)+f'''(\\xi_2)}{6}\\implies \\frac{f'''(\\xi_1)+f'''(\\xi_2)}{2}=3$。"
+        },
+        {
+          "stepTitle": "第二步：由 $f'''$ 连续套介值定理合成单介值",
+          "detail": "$3$ 介于 $f'''(\\xi_1)$ 与 $f'''(\\xi_2)$ 之间，由连续函数介值定理存在 $\\xi$ 介于 $\\xi_1,\\xi_2$ 之间（故 $\\xi\\in(-1,1)$）使 $f'''(\\xi)=3$。"
+        }
+      ],
+      "finalAnswer": "证毕。",
+      "takeaway": "见到对称区间 $[-a,a]$ 给出 $f'(0)=0$ 与高阶导 $f'''(\\xi)$，条件反射在 $x=0$ 做泰勒展开后相减消去 $f(0)$ 与 $f''(0)$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-12",
+        "pdfPage": 15,
+        "itemRef": "冲刺例28",
+        "crossRef": "对照 proof-02"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-029",
+      "section": "四、不等式与中值定理证明题专项（例 25–31）",
+      "kind": "example",
+      "title": "【冲刺例 29】最值点二阶泰勒证 $f''(\\xi)\\le -8M$（含原题漏条件 $M>0$ 勘误）",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $[0,1]$ 二阶可导，$f(0)=f(1)=0$，$\\max_{0\\le x\\le 1}f(x)=M>0$（注：原 PDF 题干漏写 $M>0$），证明：$\\exists\\xi\\in(0,1)$ 使得 $f''(\\xi)\\le -8M$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：在内部最大值点 $c$ 向两端点作二阶泰勒展开",
+          "detail": "由 $M>0$ 及端点为 $0$ 知 $f$ 在内部某点 $c\\in(0,1)$ 取最大值 $M$，必有 $f'(c)=0$。对 $f(0),f(1)$ 在 $c$ 展开：$0=M+\\frac{f''(\\eta_1)}{2}c^2$，$0=M+\\frac{f''(\\eta_2)}{2}(1-c)^2$，解得 $f''(\\eta_1)=-\\frac{2M}{c^2},\\;f''(\\eta_2)=-\\frac{2M}{(1-c)^2}$。"
+        },
+        {
+          "stepTitle": "第二步：由 $\\min(c,1-c)\\le\\frac{1}{2}$ 一步放缩（附勘误警示）",
+          "detail": "因 $c+(1-c)=1$，必有 $c\\le\\frac{1}{2}$ 或 $1-c\\le\\frac{1}{2}$，从而 $\\min(c^2,(1-c)^2)\\le\\frac{1}{4}$，取对应中值点即得 $f''(\\xi)\\le-\\frac{2M}{1/4}=-8M$。（**勘误注**：若不加 $M>0$，取 $f(x)=x^2-x$ 满足 $M=0$ 但 $f''\\equiv 2>0=-8M$，原命题失效！）"
+        }
+      ],
+      "finalAnswer": "证毕（补足前提 $M>0$ 后严格成立）。",
+      "takeaway": "凡见系数 $8M$ 或 $4M$ 配区间 $[0,1]$ 与二阶导，秒想「中点分半 $\\frac{1}{2}\\implies(\\frac{1}{2})^2=\\frac{1}{4}\\implies 2/(1/4)=8$」的泰勒定点展开！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-12",
+        "pdfPage": 15,
+        "itemRef": "冲刺例29",
+        "crossRef": "对照 proof-02"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-030",
+      "section": "四、不等式与中值定理证明题专项（例 25–31）",
+      "kind": "example",
+      "title": "【★标红进阶】【冲刺例 30】双变量积分平均证 $|f(x)|\\le\\int_0^1(|f'(t)|+|f(t)|)\\,\\mathrm{d}t$",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $[0,1]$ 有连续导数，证明：$\\forall x\\in[0,1]$，有 $|f(x)|\\le\\int_0^1(|f'(t)|+|f(t)|)\\,\\mathrm{d}t$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：引入自由变量 $y\\in[0,1]$ 套牛顿-莱布尼茨",
+          "detail": "任取 $x,y\\in[0,1]$，由 $f(x)-f(y)=\\int_y^x f'(t)\\,\\mathrm{d}t$ 取绝对值放缩得 $|f(x)|\\le|f(y)|+\\left|\\int_y^x f'(t)\\,\\mathrm{d}t\\right|\\le|f(y)|+\\int_0^1|f'(t)|\\,\\mathrm{d}t$。"
+        },
+        {
+          "stepTitle": "第二步：对自由变量 $y$ 在 $[0,1]$ 上积分消除 $y$",
+          "detail": "两端关于 $y$ 在 $[0,1]$ 上积分（左端与 $y$ 无关保持为 $|f(x)|$），立得 $|f(x)|\\le\\int_0^1|f(y)|\\,\\mathrm{d}y+\\int_0^1|f'(t)|\\,\\mathrm{d}t=\\int_0^1(|f(t)|+|f'(t)|)\\,\\mathrm{d}t$。"
+        }
+      ],
+      "finalAnswer": "证毕。",
+      "takeaway": "「先固定 $x$、对另一自由点 $y$ 建立不等式、再对 $y$ 积分求平均」是证明积分不等式最优雅的核武器（也可用积分中值定理取 $f(y)=\\int_0^1 f$ 得同一结论）！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-12",
+        "pdfPage": 15,
+        "itemRef": "冲刺例30",
+        "crossRef": "对照 proof-02"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-031",
+      "section": "四、不等式与中值定理证明题专项（例 25–31）",
+      "kind": "example",
+      "title": "【冲刺例 31】2022 压轴真题：埃尔米特-阿达玛中点积分不等式充要证明（含标签勘误）",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $\\mathbb{R}$ 上有二阶连续导数，证明：$f''(x)\\ge 0$ 的充要条件为对任意不同实数 $a,b$，恒有 $f\\!\\left(\\frac{a+b}{2}\\right)\\le\\frac{1}{b-a}\\int_a^b f(x)\\,\\mathrm{d}x$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：必要性（$f''\\ge 0\\Rightarrow$ 积分不等式；原书误标充分性）",
+          "detail": "不妨设 $a<b$，记中点 $m=\\frac{a+b}{2}$。在 $m$ 处二阶泰勒展开：$f(x)=f(m)+f'(m)(x-m)+\\frac{f''(\\eta_x)}{2}(x-m)^2\\ge f(m)+f'(m)(x-m)$。在 $[a,b]$ 上积分并利用 $\\int_a^b(x-m)\\,\\mathrm{d}x=0$ 立得 $\\frac{1}{b-a}\\int_a^b f(x)\\,\\mathrm{d}x\\ge f(m)$。"
+        },
+        {
+          "stepTitle": "第二步：充分性（积分不等式 $\\Rightarrow f''\\ge 0$；原书误标必要性）",
+          "detail": "反证：若某点 $f''(x_0)<0$，由 $f''$ 连续存在 $h>0$ 使 $f''(x)<0$ 于 $[x_0-h,x_0+h]$。取 $a=x_0-h,\\,b=x_0+h$，同上泰勒展开得 $f(x)<f(x_0)+f'(x_0)(x-x_0)\\;(x\\ne x_0)$，积分得 $\\frac{1}{2h}\\int_{x_0-h}^{x_0+h}f(x)\\,\\mathrm{d}x<f(x_0)$，与题设矛盾！故恒有 $f''(x)\\ge 0$。"
+        }
+      ],
+      "finalAnswer": "证毕（修正了原 PDF 充分/必要性标签对调问题）。",
+      "takeaway": "注意汉语逻辑：「$P$ 的充要条件为 $Q$」中，$P\\Rightarrow Q$ 是必要性、$Q\\Rightarrow P$ 是充分性，考场写清楚箭头方向最防扣分！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-13",
+        "pdfPage": 16,
+        "itemRef": "冲刺例31",
+        "crossRef": "对照 proof-03 真题2022"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-032",
+      "section": "五、不定积分、定积分、物理应用与反常积分（例 32–40）",
+      "kind": "example",
+      "title": "【冲刺例 32】有理函数部分分式分解计算定积分",
+      "examWeight": "core",
+      "problem": "计算定积分 $\\int_0^1\\frac{1}{(x+1)(x^2-2x+2)}\\,\\mathrm{d}x$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：待定系数拆为一次 $+$ 不可约二次分式",
+          "detail": "设 $\\frac{1}{(x+1)(x^2-2x+2)}=\\frac{A}{x+1}+\\frac{Bx+C}{x^2-2x+2}$，比较系数解得 $A=\\frac{1}{5},\\;B=-\\frac{1}{5},\\;C=\\frac{3}{5}$。"
+        },
+        {
+          "stepTitle": "第二步：配导数 $+$ 配完全平方积分",
+          "detail": "分子 $3-x=-\\frac{1}{2}(2x-2)+2$，分母 $x^2-2x+2=(x-1)^2+1$，积分得 $\\frac{1}{5}\\left[\\ln(x+1)-\\frac{1}{2}\\ln(x^2-2x+2)+2\\arctan(x-1)\\right]_0^1=\\frac{1}{5}(\\ln 2+\\frac{1}{2}\\ln 2+\\frac{\\pi}{2})=\\frac{3\\ln 2+\\pi}{10}$。"
+        }
+      ],
+      "finalAnswer": "$\\frac{3\\ln 2+\\pi}{10}$。",
+      "takeaway": "不可约二次分母有理积分固定两步：先凑分母导数出 $\\ln$，余下常数直接出 $\\arctan$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-13",
+        "pdfPage": 16,
+        "itemRef": "冲刺例32"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_proof_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-033",
+      "section": "五、不定积分、定积分、物理应用与反常积分（例 32–40）",
+      "kind": "example",
+      "title": "【冲刺例 33】凑 $\\mathrm{d}\\left(\\frac{x}{\\sqrt{1+x^2}}\\right)$ 分部秒算对数无理积分",
+      "examWeight": "core",
+      "problem": "计算不定积分 $\\int\\frac{\\ln(x+\\sqrt{1+x^2})}{(1+x^2)^{3/2}}\\,\\mathrm{d}x$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：识别黄金原函数 $\\left(\\frac{x}{\\sqrt{1+x^2}}\\right)'=\\frac{1}{(1+x^2)^{3/2}}$",
+          "detail": "记 $u=\\ln(x+\\sqrt{1+x^2})$（导数 $u'=\\frac{1}{\\sqrt{1+x^2}}$），$\\mathrm{d}v=\\frac{\\mathrm{d}x}{(1+x^2)^{3/2}}=\\mathrm{d}\\!\\left(\\frac{x}{\\sqrt{1+x^2}}\\right)$。"
+        },
+        {
+          "stepTitle": "第二步：一次分部积分直接收口",
+          "detail": "$I=\\frac{x\\ln(x+\\sqrt{1+x^2})}{\\sqrt{1+x^2}}-\\int\\frac{x}{1+x^2}\\,\\mathrm{d}x=\\frac{x\\ln(x+\\sqrt{1+x^2})}{\\sqrt{1+x^2}}-\\frac{1}{2}\\ln(1+x^2)+C$。"
+        }
+      ],
+      "finalAnswer": "$\\frac{x\\ln(x+\\sqrt{1+x^2})}{\\sqrt{1+x^2}}-\\frac{1}{2}\\ln(1+x^2)+C$。",
+      "takeaway": "$\\int\\frac{\\mathrm{d}x}{(1+x^2)^{3/2}}=\\frac{x}{\\sqrt{1+x^2}}+C$ 属于必须肌肉记忆的凑微分神公式，直接省去三角代换！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-14",
+        "pdfPage": 17,
+        "itemRef": "冲刺例33"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_proof_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-034",
+      "section": "五、不定积分、定积分、物理应用与反常积分（例 32–40）",
+      "kind": "example",
+      "title": "【冲刺例 34】根式换元 $t=\\sqrt{e^x-1}$ 配分部计算不定积分",
+      "examWeight": "core",
+      "problem": "计算不定积分 $\\int e^{2x}\\arctan\\sqrt{e^x-1}\\,\\mathrm{d}x$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：整体换元去根号与指数",
+          "detail": "令 $t=\\sqrt{e^x-1}$，则 $e^x=1+t^2$，$\\mathrm{d}x=\\frac{2t}{1+t^2}\\,\\mathrm{d}t$，原式化为 $\\int 2t(1+t^2)\\arctan t\\,\\mathrm{d}t$。"
+        },
+        {
+          "stepTitle": "第二步：凑 $\\mathrm{d}[(1+t^2)^2/2]$ 分部积分并回代",
+          "detail": "$I=\\frac{(1+t^2)^2}{2}\\arctan t-\\frac{1}{2}\\int(1+t^2)\\,\\mathrm{d}t=\\frac{(1+t^2)^2}{2}\\arctan t-\\frac{t}{2}-\\frac{t^3}{6}+C$，代回 $t=\\sqrt{e^x-1}$ 即得。"
+        }
+      ],
+      "finalAnswer": "$\\frac{e^{2x}}{2}\\arctan\\sqrt{e^x-1}-\\frac{1}{2}\\sqrt{e^x-1}-\\frac{1}{6}(e^x-1)^{3/2}+C$。",
+      "takeaway": "凑微分时选 $v=\\frac{(1+t^2)^2}{2}$ 而不是 $\\frac{t^4}{2}+t^2$，能与 $(\\arctan t)'=\\frac{1}{1+t^2}$ 直接约分消去分母！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-14",
+        "pdfPage": 17,
+        "itemRef": "冲刺例34"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_proof_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-035",
+      "section": "五、不定积分、定积分、物理应用与反常积分（例 32–40）",
+      "kind": "example",
+      "title": "【冲刺例 35】定积分黎曼和式 6 个变式（区间 $[0,2]$ 与分母扰动）辨析",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $[0,2]$ 连续，则下列求和式可以表示 $\\int_0^2 f(x)\\,\\mathrm{d}x$ 的有（ ）\n\n① $\\lim\\frac{1}{n}\\sum_{k=1}^n f(\\frac{k}{n})$　② $\\lim\\frac{1}{n}\\sum_{k=1}^n f(\\frac{2k}{n})$　③ $\\lim\\frac{1}{2n}\\sum_{k=1}^n f(\\frac{2k}{n})$　④ $\\lim\\frac{2}{n}\\sum_{k=1}^n f(\\frac{2k}{n})$　⑤ $\\lim\\frac{2}{n+1}\\sum_{k=1}^n f(\\frac{2k-2}{n})$　⑥ $\\lim\\frac{2}{n+\\sqrt{n}}\\sum_{k=1}^n f(\\frac{4k-3}{2n})$",
+      "steps": [
+        {
+          "stepTitle": "第一步：核对节点覆盖区间与步长 $\\Delta x$",
+          "detail": "区间 $[0,2]$ 分 $n$ 等份，步长为 $\\Delta x=\\frac{2}{n}$。④（右端点 $\\frac{2k}{n}$）、⑤（左端点 $\\frac{2k-2}{n}$）、⑥（四分之一分点 $\\frac{2k-3/2}{n}$）均精准落在第 $k$ 个子区间内，且⑤⑥外部因子与 $\\frac{2}{n}$ 之比趋于 $1$，故 ④⑤⑥ 极限均为 $\\int_0^2 f$。"
+        },
+        {
+          "stepTitle": "第二步：算 ①②③ 实际极限",
+          "detail": "① 仅覆盖 $[0,1]$ 得 $\\int_0^1 f$；② 缺因子 $2$ 得 $\\frac{1}{2}\\int_0^2 f$；③ 缺因子 $4$ 得 $\\frac{1}{4}\\int_0^2 f$。"
+        }
+      ],
+      "finalAnswer": "**④⑤⑥**。",
+      "takeaway": "黎曼和 2 步快判：① 看 $k=1$ 和 $k=n$ 定上下限 $[a,b]$；② 看外部系数与 $\\frac{b-a}{n}$ 的极限比值！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-15",
+        "pdfPage": 18,
+        "itemRef": "冲刺例35"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_proof_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-036",
+      "section": "五、不定积分、定积分、物理应用与反常积分（例 32–40）",
+      "kind": "example",
+      "title": "【冲刺例 36】【仅数一、数二】抛物线-矩形组合闸门水压力比例求高 $h$",
+      "examWeight": "core",
+      "problem": "（仅数一、数二）闸门以 $y$ 轴为对称轴，上部为矩形 $ABCD$（顶边 $DC$ 在 $y=h+1$，底边 $AB$ 在 $y=1$，宽 $x\\in[-1,1]$），下部由抛物线 $y=x^2$ 与线段 $AB$ 围成。当水面与上端 $DC$ 相平时，欲使矩形部分与下部承受水压力之比为 $5:4$，求高 $h$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：建立水深微元列两段压力积分",
+          "detail": "任一高度 $y$ 处水深为 $(h+1-y)$：上部矩形宽恒为 $2$，故 $F_1=\\gamma\\int_1^{h+1}2(h+1-y)\\,\\mathrm{d}y=\\gamma h^2$；下部 $y\\in[0,1]$ 处宽为 $2\\sqrt{y}$，故 $F_2=\\gamma\\int_0^1 2\\sqrt{y}(h+1-y)\\,\\mathrm{d}y=2\\gamma\\!\\left[\\frac{2}{3}(h+1)-\\frac{2}{5}\\right]=\\frac{4\\gamma}{15}(5h+2)$。"
+        },
+        {
+          "stepTitle": "第二步：联立比例方程解 $h>0$",
+          "detail": "由 $F_1:F_2=5:4$ 得 $4h^2=5\\cdot\\frac{4}{15}(5h+2)\\iff 3h^2-5h-2=0\\iff (3h+1)(h-2)=0$，舍负得 $h=2$。（注：原 PDF 首句写「只算 $x\\ge 0$ 一侧」但实际公式均按全宽 $2,2\\sqrt{y}$ 计总压，比例不变。）"
+        }
+      ],
+      "finalAnswer": "$h=2$。",
+      "takeaway": "静水压力微元公式 $\\mathrm{d}F=\\gamma\\cdot\\text{水深}\\cdot\\text{水平宽度}\\cdot\\mathrm{d}y$，看清坐标系原点在底部还是水面，水深永远是「水面坐标 $-$ 微元坐标」！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-15",
+        "pdfPage": 18,
+        "itemRef": "冲刺例36"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_proof_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-037",
+      "section": "五、不定积分、定积分、物理应用与反常积分（例 32–40）",
+      "kind": "example",
+      "title": "【冲刺例 37】4 组经典定积分比大小（含第(2)问原解重大换元错误勘误！）",
+      "examWeight": "core",
+      "problem": "比较下列四组定积分大小：(1) $I_1=\\int_0^1\\frac{x\\,\\mathrm{d}x}{2(1+\\cos x)},\\,I_2=\\int_0^1\\frac{\\ln(1+x)\\,\\mathrm{d}x}{1+\\cos x},\\,I_3=\\int_0^1\\frac{2x\\,\\mathrm{d}x}{1+\\sin x}$；(2) $I_1=\\int_{-\\pi/2}^{-\\pi/4}\\frac{\\sin x}{x}\\,\\mathrm{d}x,\\,I_2=\\int_{\\pi/4}^{\\pi/3}\\frac{\\cos x}{x}\\,\\mathrm{d}x$；(3) $I_1=\\int_0^{\\pi/2}\\frac{\\sin x}{1+x^2}\\,\\mathrm{d}x,\\,I_2=\\int_0^{\\pi/2}\\frac{\\cos x}{1+x^2}\\,\\mathrm{d}x$；(4) $I_1=\\int_0^{\\pi/4}\\frac{\\tan x}{x}\\,\\mathrm{d}x,\\,I_2=\\int_0^{\\pi/2}\\frac{\\sin x}{x}\\,\\mathrm{d}x$。",
+      "steps": [
+        {
+          "stepTitle": "第 (1) 组：$I_1<I_2<I_3$",
+          "detail": "在 $(0,1]$ 上由 $\\ln(1+x)>\\frac{x}{2}$ 得 $I_1<I_2$；又 $\\frac{1}{1+\\cos x}\\le\\frac{1}{1+\\cos 1}<1$ 且 $\\frac{2x}{1+\\sin x}\\ge x>\\ln(1+x)$（或直接比较 $\\frac{2x}{1+\\sin x}>x>\\ln(1+x)>\\frac{\\ln(1+x)}{1+\\cos x}$），立得 $I_2<I_3$。"
+        },
+        {
+          "stepTitle": "第 (2) 组：$I_1>I_2$（⚠️ 修正原解换元错误！）",
+          "detail": "**原 PDF 重大错误**：对偶函数 $I_1=\\int_{\\pi/4}^{\\pi/2}\\frac{\\sin x}{x}\\,\\mathrm{d}x$ 作 $x=2t$ 换元时错把新区间写成 $[\\frac{\\pi}{4},\\frac{\\pi}{2}]$（实应为 $[\\frac{\\pi}{8},\\frac{\\pi}{4}]$）。**正确一步秒杀**：$I_1=\\int_{\\pi/4}^{\\pi/2}\\frac{\\sin x}{x}\\,\\mathrm{d}x>\\int_{\\pi/4}^{\\pi/3}\\frac{\\sin x}{x}\\,\\mathrm{d}x>\\int_{\\pi/4}^{\\pi/3}\\frac{\\cos x}{x}\\,\\mathrm{d}x=I_2$（因 $(\\frac{\\pi}{4},\\frac{\\pi}{3})$ 上 $\\sin x>\\cos x>0$）！"
+        },
+        {
+          "stepTitle": "第 (3)(4) 组：对称配对与常数桥梁 1",
+          "detail": "(3) 令 $x=\\frac{\\pi}{2}-t$ 配对：$I_1-I_2=\\int_0^{\\pi/4}(\\sin t-\\cos t)\\!\\left[\\frac{1}{1+t^2}-\\frac{1}{1+(\\pi/2-t)^2}\\right]\\mathrm{d}t<0\\implies I_1<I_2$；(4) 在 $(0,\\frac{\\pi}{4})$ 有 $\\frac{\\tan x}{x}<\\sec^2 x\\implies I_1<\\int_0^{\\pi/4}\\sec^2 x\\,\\mathrm{d}x=1$，而在 $(0,\\frac{\\pi}{2})$ 有 $\\frac{\\sin x}{x}>\\frac{2}{\\pi}\\implies I_2>\\int_0^{\\pi/2}\\frac{2}{\\pi}\\,\\mathrm{d}x=1$，故 $I_1<1<I_2$。"
+        }
+      ],
+      "finalAnswer": "(1) $I_1<I_2<I_3$；(2) $I_1>I_2$；(3) $I_1<I_2$；(4) $I_1<I_2$。",
+      "takeaway": "定积分比大小四大招：直接放缩、同区间拆减、区间再现对称配对、找中间桥梁常数（如 $1$）！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-16",
+        "pdfPage": 19,
+        "itemRef": "冲刺例37"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_proof_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-038",
+      "section": "五、不定积分、定积分、物理应用与反常积分（例 32–40）",
+      "kind": "example",
+      "title": "【冲刺例 38】反常积分收敛与平均极限四命题辨析",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $[0,+\\infty)$ 可导，下列命题正确的有（ ）\n\n① 若 $\\lim_{x\\to+\\infty}f(x)=0$，则 $\\int_0^{+\\infty}f\\,\\mathrm{d}x$ 收敛　② 若 $\\int_0^{+\\infty}f\\,\\mathrm{d}x$ 收敛，则 $\\lim_{x\\to+\\infty}f(x)=0$　③ 若 $\\lim_{x\\to+\\infty}f(x)$ 存在，则 $\\lim_{x\\to+\\infty}\\frac{1}{x}\\int_0^x f(t)\\,\\mathrm{d}t$ 存在　④ 若 $\\lim_{x\\to+\\infty}\\frac{1}{x}\\int_0^x f(t)\\,\\mathrm{d}t$ 存在，则 $\\lim_{x\\to+\\infty}f(x)$ 存在",
+      "steps": [
+        {
+          "stepTitle": "第一步：三大反例秒排 ①②④",
+          "detail": "① 反例 $\\frac{1}{\\sqrt{x+1}}$；② 反例菲涅尔积分 $\\sin(x^2)$（对照 `err-01` 例 3.7）；④ 反例 $\\sin x$（平均极限为 $0$ 但 $\\sin x$ 振荡无极限）。"
+        },
+        {
+          "stepTitle": "第二步：洛必达（$\\frac{*}{\\infty}$ 型）证 ③ 必真",
+          "detail": "设 $\\lim_{x\\to+\\infty}f(x)=A$，因分母 $x\\to+\\infty$，套 $\\frac{*}{\\infty}$ 型洛必达法则（只需分母趋于无穷！）立得 $\\lim_{x\\to+\\infty}\\frac{\\int_0^x f(t)\\,\\mathrm{d}t}{x}=\\lim_{x\\to+\\infty}f(x)=A$。"
+        }
+      ],
+      "finalAnswer": "**③**。",
+      "takeaway": "$\\frac{*}{\\infty}$ 型洛必达法则无需检查分子极限，直接求导秒证 ③！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-16",
+        "pdfPage": 19,
+        "itemRef": "冲刺例38",
+        "crossRef": "对照 err-01 例3.7"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-039",
+      "section": "五、不定积分、定积分、物理应用与反常积分（例 32–40）",
+      "kind": "example",
+      "title": "【冲刺例 39】无穷限反常积分收敛反求参数 $a$ 并求积分值 $b$",
+      "examWeight": "core",
+      "problem": "已知 $\\int_1^{+\\infty}\\left[\\frac{2x^3+ax+1}{x(x+2)}-(2x-4)\\right]\\mathrm{d}x=b$（收敛），求 $a$ 和 $b$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：通分消主部定 $a$",
+          "detail": "被积函数通分得 $\\frac{2x^3+ax+1-(2x^3-8x)}{x(x+2)}=\\frac{(a+8)x+1}{x(x+2)}$。当 $x\\to+\\infty$ 时若 $a+8\\ne 0$，则等价于 $\\frac{a+8}{x}$ 必发散，故必有 $a=-8$。"
+        },
+        {
+          "stepTitle": "第二步：裂项求精确积分值 $b$",
+          "detail": "$a=-8$ 时被积函数为 $\\frac{1}{x(x+2)}=\\frac{1}{2}\\!\\left(\\frac{1}{x}-\\frac{1}{x+2}\\right)$，积分得 $b=\\frac{1}{2}\\left[\\ln\\frac{x}{x+2}\\right]_1^{+\\infty}=\\frac{1}{2}\\left(0-\\ln\\frac{1}{3}\\right)=\\frac{\\ln 3}{2}$。"
+        }
+      ],
+      "finalAnswer": "$a=-8,\\;b=\\frac{\\ln 3}{2}$。",
+      "takeaway": "反常积分已知收敛求参数，第一时间通分令发散低阶项（这里 $1/x$ 项）系数为 $0$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-17",
+        "pdfPage": 20,
+        "itemRef": "冲刺例39"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_proof_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-040",
+      "section": "五、不定积分、定积分、物理应用与反常积分（例 32–40）",
+      "kind": "example",
+      "title": "【★标红进阶】【冲刺例 40】三角双瑕点反常积分 $\\int_0^{\\pi/2}\\frac{\\tan x}{(1-\\sin x)^{1-p}\\sin^p x}\\,\\mathrm{d}x$（含原解常数指数勘误）",
+      "examWeight": "core",
+      "problem": "设 $p$ 为常数，若反常积分 $\\int_0^{\\pi/2}\\frac{\\tan x}{(1-\\sin x)^{1-p}\\sin^p x}\\,\\mathrm{d}x$ 收敛，求 $p$ 的取值范围。",
+      "steps": [
+        {
+          "stepTitle": "第一步：化简被积函数并锁定双瑕点 $0^+$ 与 $\\frac{\\pi}{2}^-$",
+          "detail": "$f(x)=\\frac{\\sin^{1-p}x}{\\cos x(1-\\sin x)^{1-p}}$。$x\\to 0^+$ 时 $f(x)\\sim\\frac{1}{x^{p-1}}$，收敛 $\\iff p-1<1\\iff p<2$。"
+        },
+        {
+          "stepTitle": "第二步：令 $t=\\frac{\\pi}{2}-x\\to 0^+$ 判右端点（修正原解常数幂）",
+          "detail": "$\\cos x=\\sin t\\sim t$，$1-\\sin x=1-\\cos t\\sim\\frac{t^2}{2}$，故 $f(x)\\sim\\frac{1}{t(t^2/2)^{1-p}}=2^{1-p}\\cdot\\frac{1}{t^{3-2p}}$（原 PDF 误印为 $2^{p-1}$），收敛 $\\iff 3-2p<1\\iff p>1$。取交集得 $1<p<2$。"
+        }
+      ],
+      "finalAnswer": "$1<p<2$。",
+      "takeaway": "凡见右端点 $\\frac{\\pi}{2}$ 出现 $\\cos x$ 或 $1-\\sin x$，立刻做余角换元 $t=\\frac{\\pi}{2}-x\\to 0^+$ 化回熟悉的 $t$ 与 $\\frac{t^2}{2}$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-17",
+        "pdfPage": 20,
+        "itemRef": "冲刺例40",
+        "crossRef": "对照 err-01 模块三 四大标尺"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_proof_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-041",
+      "section": "六、多元函数微分学、极值与二重积分（例 41–53）",
+      "kind": "example",
+      "title": "【冲刺例 41】4 道经典二元重极限计算与不存在路径构造",
+      "examWeight": "core",
+      "problem": "计算下列多元极限，若不存在请说明理由：(1) $\\lim_{(x,y)\\to(0,0)}\\frac{x^2y^2}{x^2+y^2}$；(2) $\\lim_{(x,y)\\to(0,0)}\\frac{x^2-y^2}{x^2+y^2}$；(3) $\\lim_{(x,y)\\to(0,0)}\\frac{xy^3}{x^2+y^4}$；(4) $\\lim_{(x,y)\\to(0,0)}\\frac{x^3+y^3}{x^2+y}$。",
+      "steps": [
+        {
+          "stepTitle": "(1)(3) 均值不等式夹逼存在",
+          "detail": "(1) $0\\le\\frac{x^2y^2}{x^2+y^2}\\le\\frac{(x^2+y^2)^2}{4(x^2+y^2)}=\\frac{x^2+y^2}{4}\\to 0$；(3) 由 $x^2+y^4\\ge 2|x|y^2$ 得 $\\left|\\frac{xy^3}{x^2+y^4}\\right|\\le\\frac{|y|}{2}\\to 0$。"
+        },
+        {
+          "stepTitle": "(2)(4) 巧选特殊路径证不存在",
+          "detail": "(2) 沿 $y=0$ 得 $1$，沿 $x=0$ 得 $-1$，不存在；(4) 沿 $y=0$ 得 $0$，沿消分母路径 $y=-x^2+x^3$ 得 $\\frac{x^3+y^3}{x^3}\\to 1\\ne 0$，不存在！"
+        }
+      ],
+      "finalAnswer": "(1) $0$；(2) 不存在；(3) $0$；(4) 不存在。",
+      "takeaway": "第 (4) 题是最经典的「非齐次分母 $x^2+y$」破题绝技：令分母 $x^2+y=kx^3$（即 $y=-x^2+kx^3$）就能让极限随 $k$ 任意变！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-18",
+        "pdfPage": 21,
+        "itemRef": "冲刺例41"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_mvar_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-042",
+      "section": "六、多元函数微分学、极值与二重积分（例 41–53）",
+      "kind": "example",
+      "title": "【冲刺例 42】重极限与累次极限互不蕴含双反例对比",
+      "examWeight": "core",
+      "problem": "计算以下函数在 $(x,y)\\to(0,0)$ 时的重极限和两个累次极限：(1) $f(x,y)=\\frac{xy}{x^2+y^2}$；(2) $g(x,y)=x\\sin\\frac{1}{y}+y\\sin\\frac{1}{x}$。",
+      "steps": [
+        {
+          "stepTitle": "(1) 累次极限均存在为 0，重极限不存在",
+          "detail": "沿 $y=kx$ 得 $\\frac{k}{1+k^2}$ 随 $k$ 变，重极限不存在；但固定 $x\\ne 0$ 令 $y\\to 0$ 得 $0$，同理两累次极限均为 $0$。"
+        },
+        {
+          "stepTitle": "(2) 重极限存在为 0，两累次极限均不存在",
+          "detail": "$|g(x,y)|\\le|x|+|y|\\to 0$，重极限为 $0$；但固定 $x\\ne 0$ 时 $x\\sin\\frac{1}{y}$ 振荡无极限，故两累次极限均不存在。"
+        }
+      ],
+      "finalAnswer": "(1) 重极限不存在，两累次极限均为 $0$；(2) 重极限为 $0$，两累次极限均不存在。",
+      "takeaway": "记住定理唯一成立的方向：「若重极限与某累次极限**同时存在**，则必相等」，其余单向推演全有反例！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-18",
+        "pdfPage": 21,
+        "itemRef": "冲刺例42",
+        "crossRef": "对照 err-01 模块二"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_mvar_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-043",
+      "section": "六、多元函数微分学、极值与二重积分（例 41–53）",
+      "kind": "example",
+      "title": "【冲刺例 43】$(x^2+y^2)\\sin\\frac{1}{xy}$ 原点可微但偏导不连续",
+      "examWeight": "core",
+      "problem": "讨论函数 $f(x,y)=\\begin{cases}(x^2+y^2)\\sin\\frac{1}{xy}, & xy\\ne 0\\\\ 0, & xy=0\\end{cases}$ 在原点处的可微性及偏导数连续性。",
+      "steps": [
+        {
+          "stepTitle": "第一步：按定义求原点偏导并验可微",
+          "detail": "$f(x,0)\\equiv f(0,y)\\equiv 0\\implies f_x(0,0)=f_y(0,0)=0$。对任意 $(x,y)\\ne(0,0)$，均有 $\\left|\\frac{f(x,y)-0}{\\sqrt{x^2+y^2}}\\right|\\le\\sqrt{x^2+y^2}\\to 0$，故在原点**可微**且 $\\mathrm{d}f|_{(0,0)}=0$。"
+        },
+        {
+          "stepTitle": "第二步：求 $xy\\ne 0$ 处偏导并沿 $y=x$ 证不连续",
+          "detail": "$f_x(x,y)=2x\\sin\\frac{1}{xy}-\\frac{x^2+y^2}{x^2y}\\cos\\frac{1}{xy}$。沿 $y=x$ 有 $f_x(x,x)=2x\\sin\\frac{1}{x^2}-\\frac{2}{x}\\cos\\frac{1}{x^2}$ 无界振荡，故 $f_x$ 不连续；同理 $f_y$ 也不连续。"
+        }
+      ],
+      "finalAnswer": "$f$ 在原点**可微**（$\\mathrm{d}f|_{(0,0)}=0$），但偏导数 $f_x,f_y$ 在原点均**不连续**。",
+      "takeaway": "与 `err-01` 多元反例 4（$\\rho^2\\sin\\frac{1}{\\rho}$）同款思路，且验证可微时用 $\\le\\sqrt{x^2+y^2}$ 一步包容 $xy=0$ 坐标轴更严谨！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-18",
+        "pdfPage": 21,
+        "itemRef": "冲刺例43",
+        "crossRef": "对照 err-01 反例4"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_mvar_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-044",
+      "section": "六、多元函数微分学、极值与二重积分（例 41–53）",
+      "kind": "example",
+      "title": "【★标红进阶】【冲刺例 44】由全微分余项极限反证函数值、偏导数与可微性",
+      "examWeight": "core",
+      "problem": "设 $f(x,y)$ 在 $(a,b)$ 连续，$\\lim_{(x,y)\\to(a,b)}\\frac{f(x,y)-A(x-a)-B(y-b)-C}{\\sqrt{(x-a)^2+(y-b)^2}}=0$，证明：$f(a,b)=C,\\;f'_x(a,b)=A,\\;f'_y(a,b)=B$ 且 $f$ 在 $(a,b)$ 可微。",
+      "steps": [
+        {
+          "stepTitle": "第一步：先定 $f(a,b)=C$",
+          "detail": "因分母趋于 $0$ 而商趋于 $0$，分子必趋于 $0$，即 $f(x,y)-[A(x-a)+B(y-b)+C]\\to 0$，从而 $\\lim_{(x,y)\\to(a,b)}f(x,y)=C$；又 $f$ 在 $(a,b)$ 连续，故 $f(a,b)=C$。"
+        },
+        {
+          "stepTitle": "第二步：沿坐标轴定偏导并直接回归可微定义",
+          "detail": "令 $y=b$，极限化为 $\\frac{f(x,b)-f(a,b)-A(x-a)}{|x-a|}\\to 0\\implies f'_x(a,b)=A$；同理令 $x=a$ 得 $f'_y(a,b)=B$。代回题设即全微分定义，故可微！"
+        }
+      ],
+      "finalAnswer": "证毕：$f(a,b)=C,\\;f'_x(a,b)=A,\\;f'_y(a,b)=B$ 且在 $(a,b)$ 可微。",
+      "takeaway": "这正是 `err-01` 例 2.2 背后完整的理论证明：一旦写出了 $f(x,y)=C+A(x-a)+B(y-b)+o(\\rho)$ 加连续性，四条结论一箭四雕！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-19",
+        "pdfPage": 22,
+        "itemRef": "冲刺例44",
+        "crossRef": "对照 err-01 例2.2"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-045",
+      "section": "六、多元函数微分学、极值与二重积分（例 41–53）",
+      "kind": "example",
+      "title": "【冲刺例 45】复合函数偏微分方程化归为欧拉常微分方程求 $f(u)$",
+      "examWeight": "core",
+      "problem": "已知 $f(u)$ 在 $(0,+\\infty)$ 二阶可导，$g(x,y)=f(\\frac{x}{y})$ 满足 $x^2g_{xx}+xyg_{xy}+y^2g_{yy}=1$，且 $g(x,x)=1,\\;g_x(x,x)=\\frac{2}{x}$，求 $f(u)$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：链式法则求 $g_{xx},g_{xy},g_{yy}$ 并代入化简",
+          "detail": "令 $u=\\frac{x}{y}$：$g_x=\\frac{f'}{y},\\;g_{xx}=\\frac{f''}{y^2}$；$g_{xy}=-\\frac{xf''}{y^3}-\\frac{f'}{y^2}$；$g_{yy}=\\frac{x^2f''}{y^4}+\\frac{2xf'}{y^3}$。代入 PDE 消项得 $u^2f''+uf'=1$。"
+        },
+        {
+          "stepTitle": "第二步：凑全导数 $(uf')'=\\frac{1}{u}$ 积分并代初值",
+          "detail": "积分得 $uf'=\\ln u+C_1\\implies f(u)=\\frac{1}{2}(\\ln u)^2+C_1\\ln u+C_2$。由 $g(x,x)=f(1)=1$ 与 $g_x(x,x)=\\frac{f'(1)}{x}=\\frac{2}{x}\\implies f'(1)=2$，定出 $C_1=2,C_2=1$。"
+        }
+      ],
+      "finalAnswer": "$f(u)=\\frac{1}{2}(\\ln u)^2+2\\ln u+1$。",
+      "takeaway": "PDE 降成 ODE 后见到 $u^2f''+uf'$ 立刻认出它是 $u(uf')'$，两边同除 $u$ 即可直接积分两次！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-19",
+        "pdfPage": 22,
+        "itemRef": "冲刺例45"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_mvar_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-046",
+      "section": "六、多元函数微分学、极值与二重积分（例 41–53）",
+      "kind": "example",
+      "title": "【冲刺例 46】二元函数 $x^4-2x^2y^2+y^4+x^3$ 无极值判定（$AC-B^2=0$ 定义法）",
+      "examWeight": "core",
+      "problem": "求函数 $f(x,y)=x^4-2x^2y^2+y^4+x^3$ 的极值。",
+      "steps": [
+        {
+          "stepTitle": "第一步：解驻点方程组",
+          "detail": "$f_x=x(4x^2-4y^2+3x)=0$，$f_y=4y(y^2-x^2)=0$。由 $f_y=0$ 分 $y=0$ 与 $y^2=x^2$ 代入 $f_x=0$，得两个驻点 $(0,0)$ 和 $(-\\frac{3}{4},0)$。"
+        },
+        {
+          "stepTitle": "第二步：逐点判极值（原点判别法失效回归定义）",
+          "detail": "① 在 $(0,0)$ 处 $A=B=C=0$，沿 $y=0$ 有 $f(x,0)=x^3(x+1)$ 在 $x=0$ 两侧异号，非极值；② 在 $(-\\frac{3}{4},0)$ 处 $A=\\frac{9}{4},\\,B=0,\\,C=-\\frac{9}{4}$，$AC-B^2<0$，非极值。故无极值。"
+        }
+      ],
+      "finalAnswer": "函数在整个平面上**无极值**。",
+      "takeaway": "驻点处 $AC-B^2=0$ 时，立刻找一条过该点的直线让函数变成奇次幂（这里沿 $y=0$ 主部为 $x^3$）一秒证非极值！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-20",
+        "pdfPage": 23,
+        "itemRef": "冲刺例46",
+        "crossRef": "对照 err-01 模块二 2.2"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_mvar_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-047",
+      "section": "六、多元函数微分学、极值与二重积分（例 41–53）",
+      "kind": "example",
+      "title": "【冲刺例 47】由全微分反求函数并在半圆域 $D$ 上求最值",
+      "examWeight": "core",
+      "problem": "已知 $z=f(x,y)$ 的全微分为 $\\mathrm{d}z=2x\\,\\mathrm{d}x-2y\\,\\mathrm{d}y$，且 $f(1,1)=2$，求 $f(x,y)$ 在半圆域 $D=\\{(x,y)\\mid x^2+y^2\\le 4,\\;y\\ge 0\\}$ 上的最大值和最小值。",
+      "steps": [
+        {
+          "stepTitle": "第一步：直接凑全微分还原 $f(x,y)$",
+          "detail": "$\\mathrm{d}z=\\mathrm{d}(x^2-y^2)\\implies f(x,y)=x^2-y^2+C$；由 $f(1,1)=2$ 定 $C=2$，即 $f(x,y)=x^2-y^2+2$。"
+        },
+        {
+          "stepTitle": "第二步：查内部驻点与两段边界比较极值",
+          "detail": "内部无驻点（$(0,0)$ 位于底边 $y=0$ 上，值 $2$）。圆弧 $y^2=4-x^2\\;(x\\in[-2,2])$ 上 $f=2x^2-2\\in[-2,6]$；直径 $y=0$ 上 $f=x^2+2\\in[2,6]$。综合比较得最值。"
+        }
+      ],
+      "finalAnswer": "$f_{\\max}=6$（在 $(\\pm 2,0)$ 处取得）；$f_{\\min}=-2$（在 $(0,2)$ 处取得）。",
+      "takeaway": "半圆域边界有**两段**（上半圆弧 $+$ 底部直径），切忌漏检直径边界！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-20",
+        "pdfPage": 23,
+        "itemRef": "冲刺例47"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_mvar_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-048",
+      "section": "六、多元函数微分学、极值与二重积分（例 41–53）",
+      "kind": "example",
+      "title": "【冲刺例 48】球面约束下 $(x-y)^2-(z-1)^2$ 条件最值（含原解加减笔误修正）",
+      "examWeight": "core",
+      "problem": "求函数 $f(x,y,z)=(x-y)^2-(z-1)^2$ 在球面约束 $x^2+y^2+z^2=1$ 下的最大值和最小值。",
+      "steps": [
+        {
+          "stepTitle": "第一步：列拉格朗日驻点方程组",
+          "detail": "令 $L=(x-y)^2-(z-1)^2+\\lambda(x^2+y^2+z^2-1)$，求偏导消因子 $2$ 得：$x-y=-\\lambda x$，$x-y=\\lambda y$，$z-1=\\lambda z$。"
+        },
+        {
+          "stepTitle": "第二步：两式相减分类求解（修正原解笔误）",
+          "detail": "前两式**相减**（原 PDF 误写为「相加」）得 $\\lambda(x+y)=0$：① $\\lambda=0\\implies x=y,\\,z=1$，得 $(0,0,1)$，$f=0$；② $x+y=0$ 且 $x\\ne 0\\implies \\lambda=-2,\\,z=\\frac{1}{3},\\,x=\\pm\\frac{2}{3},\\,y=\\mp\\frac{2}{3}$，得 $f=\\frac{4}{3}$；③ $x=y=0\\implies z=\\pm 1$，得 $f(0,0,-1)=-4$。"
+        }
+      ],
+      "finalAnswer": "$f_{\\max}=\\frac{4}{3}$，$f_{\\min}=-4$。",
+      "takeaway": "本题亦可用几何代换秒杀：$x^2+y^2=1-z^2$，故 $(x-y)^2\\in[0,2(1-z^2)]$，从而 $f\\le 2(1-z^2)-(z-1)^2=-3z^2+2z+1\\le\\frac{4}{3}$ 且 $f\\ge -(z-1)^2\\ge -4$，10 秒验算零失误！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-20",
+        "pdfPage": 23,
+        "itemRef": "冲刺例48"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_mvar_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-049",
+      "section": "六、多元函数微分学、极值与二重积分（例 41–53）",
+      "kind": "example",
+      "title": "【冲刺例 49】含参圆盘二重积分单调递增反求参数 $k$ 范围",
+      "examWeight": "core",
+      "problem": "设 $f(t)=\\iint_{x^2+y^2\\le t^2}(e^{x^2+y^2}-ky^2)\\,\\mathrm{d}\\sigma$ 在 $(0,+\\infty)$ 单调递增，求 $k$ 的取值范围。",
+      "steps": [
+        {
+          "stepTitle": "第一步：轮换对称 $+$ 极坐标显式算 $f(t)$ 并求导",
+          "detail": "由圆盘轮换对称知 $\\iint y^2=\\frac{1}{2}\\iint(x^2+y^2)$，极坐标得 $f(t)=2\\pi\\int_0^t(e^{r^2}-\\frac{k}{2}r^2)r\\,\\mathrm{d}r$，直接对变上限求导得 $f'(t)=2\\pi t(e^{t^2}-\\frac{k}{2}t^2)=\\pi t(2e^{t^2}-kt^2)$。"
+        },
+        {
+          "stepTitle": "第二步：分离参数求函数最小值",
+          "detail": "$f'(t)\\ge 0\\;(\\forall t>0)\\iff k\\le\\frac{2e^{t^2}}{t^2}$。令 $s=t^2>0$，$g(s)=\\frac{2e^s}{s}$ 在 $s=1$ 取最小值 $g(1)=2e$，故 $k\\le 2e$。"
+        }
+      ],
+      "finalAnswer": "$k\\le 2e$。",
+      "takeaway": "技巧：极坐标化为单积分 $\\int_0^t\\cdots\\mathrm{d}r$ 后根本无需算原函数，直接对上限 $t$ 求导即可出 $f'(t)$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-21",
+        "pdfPage": 24,
+        "itemRef": "冲刺例49"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_mvar_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-050",
+      "section": "六、多元函数微分学、极值与二重积分（例 41–53）",
+      "kind": "example",
+      "title": "【冲刺例 50】分部积分与区间再现消去不可积项 $\\int\\arctan(t^2)\\,\\mathrm{d}t$",
+      "examWeight": "core",
+      "problem": "已知 $f'(x)=\\arctan\\left((x-1)^2\\right)$，$f(0)=0$，计算 $\\int_0^1 f(x)\\,\\mathrm{d}x$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：分部积分将 $f$ 转为已知 $f'$",
+          "detail": "$I=[xf(x)]_0^1-\\int_0^1 xf'(x)\\,\\mathrm{d}x=f(1)-\\int_0^1 x\\arctan((x-1)^2)\\,\\mathrm{d}x$，其中 $f(1)=\\int_0^1\\arctan((x-1)^2)\\,\\mathrm{d}x$。"
+        },
+        {
+          "stepTitle": "第二步：换元 $t=1-x$ 完美抵消不可积项 $A$",
+          "detail": "令 $t=1-x$：$I=\\int_0^1\\arctan(t^2)\\,\\mathrm{d}t-\\int_0^1(1-t)\\arctan(t^2)\\,\\mathrm{d}t=\\int_0^1 t\\arctan(t^2)\\,\\mathrm{d}t=\\frac{1}{2}\\int_0^1\\arctan v\\,\\mathrm{d}v=\\frac{\\pi}{8}-\\frac{\\ln 2}{4}$。"
+        }
+      ],
+      "finalAnswer": "$\\frac{\\pi}{8}-\\frac{\\ln 2}{4}$。",
+      "takeaway": "亦可直接看成二重积分换序：$\\int_0^1\\mathrm{d}x\\int_0^x f'(u)\\,\\mathrm{d}u=\\int_0^1(1-u)\\arctan((1-u)^2)\\,\\mathrm{d}u$，一步直接出现凑微分因子 $(1-u)$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-21",
+        "pdfPage": 24,
+        "itemRef": "冲刺例50"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_mvar_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-051",
+      "section": "六、多元函数微分学、极值与二重积分（例 41–53）",
+      "kind": "example",
+      "title": "【冲刺例 51】抛物线外侧区域的累次积分换序",
+      "examWeight": "core",
+      "problem": "设 $f(x,y)$ 连续，交换累次积分 $\\int_{-2}^2\\mathrm{d}x\\int_{4-x^2}^4 f(x,y)\\,\\mathrm{d}y$ 的积分次序。",
+      "steps": [
+        {
+          "stepTitle": "第一步：画域反解 $x$ 的范围",
+          "detail": "原区域为 $-2\\le x\\le 2,\\;4-x^2\\le y\\le 4$，等价于 $0\\le y\\le 4$ 且 $x^2\\ge 4-y$，即 $|x|\\ge\\sqrt{4-y}$ 且 $|x|\\le 2$。"
+        },
+        {
+          "stepTitle": "第二步：按左右两翼写为两段和",
+          "detail": "分成左翼 $-2\\le x\\le-\\sqrt{4-y}$ 与右翼 $\\sqrt{4-y}\\le x\\le 2$，合并得 $\\int_0^4\\mathrm{d}y\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,\\mathrm{d}x+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,\\mathrm{d}x\\right]$。"
+        }
+      ],
+      "finalAnswer": "$\\int_0^4\\mathrm{d}y\\left[\\int_{-2}^{-\\sqrt{4-y}}f(x,y)\\,\\mathrm{d}x+\\int_{\\sqrt{4-y}}^2 f(x,y)\\,\\mathrm{d}x\\right]$。",
+      "takeaway": "水平线穿过抛物线空洞区域必然一进一出再进一出，拆成左右两块积分绝不遗漏负半支！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-21",
+        "pdfPage": 24,
+        "itemRef": "冲刺例51"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_mvar_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-052",
+      "section": "六、多元函数微分学、极值与二重积分（例 41–53）",
+      "kind": "example",
+      "title": "【冲刺例 52】矩形域 $[0,1]\\times[0,\\sqrt{3}]$ 的极坐标双次序互化",
+      "examWeight": "core",
+      "problem": "用极坐标表示矩形区域 $D=[0,1]\\times[0,\\sqrt{3}]$ 上连续函数 $f(x,y)$ 的二重积分，要求写出「先 $r$ 后 $\\theta$」与「先 $\\theta$ 后 $r$」两种次序。",
+      "steps": [
+        {
+          "stepTitle": "第一步：先 $r$ 后 $\\theta$（按角平分对角线 $\\theta=\\frac{\\pi}{3}$ 拆两块）",
+          "detail": "右边 $x=1\\iff r=\\sec\\theta$，上边 $y=\\sqrt{3}\\iff r=\\sqrt{3}\\csc\\theta$，角点 $(1,\\sqrt{3})$ 对应 $r=2,\\;\\theta=\\frac{\\pi}{3}$，故 $\\int_0^{\\pi/3}\\mathrm{d}\\theta\\int_0^{\\sec\\theta}f\\,r\\,\\mathrm{d}r+\\int_{\\pi/3}^{\\pi/2}\\mathrm{d}\\theta\\int_0^{\\sqrt{3}\\csc\\theta}f\\,r\\,\\mathrm{d}r$。"
+        },
+        {
+          "stepTitle": "第二步：先 $\\theta$ 后 $r$（以圆弧半径 $r=1,\\sqrt{3},2$ 拆三段）",
+          "detail": "$0\\le r\\le 1$ 时全角 $[0,\\frac{\\pi}{2}]$；$1\\le r\\le\\sqrt{3}$ 时右边界截去下角得 $[\\arccos\\frac{1}{r},\\frac{\\pi}{2}]$；$\\sqrt{3}\\le r\\le 2$ 时双边截角得 $[\\arccos\\frac{1}{r},\\arcsin\\frac{\\sqrt{3}}{r}]$。"
+        }
+      ],
+      "finalAnswer": "先 $r$ 后 $\\theta$ 为两段和；先 $\\theta$ 后 $r$ 为 $r\\in[0,1],\\,[1,\\sqrt{3}],\\,[\\sqrt{3},2]$ 三段和（见上式，$f$ 简记 $f(r\\cos\\theta,r\\sin\\theta)$）。",
+      "takeaway": "极坐标「先 $\\theta$ 后 $r$」画图绝招：以原点为中心不断放大同心圆，每碰到一条新边（$r=1,\\,r=\\sqrt{3}$）就切一次分段点！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-21",
+        "pdfPage": 24,
+        "itemRef": "冲刺例52"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_mvar_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-053",
+      "section": "六、多元函数微分学、极值与二重积分（例 41–53）",
+      "kind": "example",
+      "title": "【冲刺例 53】上半圆对称性消奇项 $+$ 极坐标换元算二重积分",
+      "examWeight": "core",
+      "problem": "已知 $a>0$，$D=\\{(x,y)\\mid |x|\\le a,\\;0\\le y\\le\\sqrt{a^2-x^2}\\}$，计算 $\\iint_D\\frac{(x-a)^2+xy^2}{\\sqrt{a^2+x^2+y^2}}\\,\\mathrm{d}x\\,\\mathrm{d}y$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：利用关于 $y$ 轴对称消去 $x$ 的奇项",
+          "detail": "展开分子得 $x^2-2ax+a^2+xy^2$，其中 $-2ax$ 与 $xy^2$ 关于 $x$ 为奇函数、积分为 $0$，剩余 $\\iint_D\\frac{x^2+a^2}{\\sqrt{a^2+x^2+y^2}}\\,\\mathrm{d}\\sigma$。"
+        },
+        {
+          "stepTitle": "第二步：极坐标 $+$ 换元 $s=a^2+r^2$ 算精确值",
+          "detail": "$\\int_0^\\pi\\mathrm{d}\\theta\\int_0^a\\frac{a^2+r^2\\cos^2\\theta}{\\sqrt{a^2+r^2}}r\\,\\mathrm{d}r=\\pi\\int_0^a\\frac{a^2+\\frac{1}{2}r^2}{\\sqrt{a^2+r^2}}r\\,\\mathrm{d}r$。令 $s=a^2+r^2$ 化为 $\\frac{\\pi}{4}\\int_{a^2}^{2a^2}(s^{1/2}+a^2s^{-1/2})\\,\\mathrm{d}s=\\frac{(5\\sqrt{2}-4)\\pi a^3}{6}$。"
+        }
+      ],
+      "finalAnswer": "$\\frac{(5\\sqrt{2}-4)\\pi a^3}{6}$。",
+      "takeaway": "上半圆关于 $y$ 轴对称但不关于 $x$ 轴对称，只消 $x$ 的奇项；利用 $\\int_0^\\pi\\cos^2\\theta\\,\\mathrm{d}\\theta=\\frac{\\pi}{2}$ 直接把 $\\theta$ 积分清零！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-22",
+        "pdfPage": 25,
+        "itemRef": "冲刺例53"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_mvar_int",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-054",
+      "section": "七、微分方程专题（例 54–60，含数一伯努利与欧拉方程）",
+      "kind": "example",
+      "title": "【冲刺例 54】整体换元 $u=x+y$ 求解一阶可分离变量初值问题",
+      "examWeight": "core",
+      "problem": "微分方程 $y'=\\frac{1}{(x+y)^2}$ 满足 $y(1)=0$ 的解为（ ）",
+      "steps": [
+        {
+          "stepTitle": "第一步：令 $u=x+y$ 分离变量",
+          "detail": "$u'=1+y'=1+\\frac{1}{u^2}=\\frac{u^2+1}{u^2}\\implies\\frac{\\mathrm{d}x}{\\mathrm{d}u}=\\frac{u^2}{u^2+1}=1-\\frac{1}{1+u^2}$，积分得 $x=u-\\arctan u+C$。"
+        },
+        {
+          "stepTitle": "第二步：代初值 $x=1,y=0\\\\;(u=1)$ 定常数",
+          "detail": "$1=1-\\frac{\\pi}{4}+C\\implies C=\\frac{\\pi}{4}$，回代 $u=x+y$ 消去 $x$ 得 $y=\\arctan(x+y)-\\frac{\\pi}{4}$。"
+        }
+      ],
+      "finalAnswer": "$y=\\arctan(x+y)-\\frac{\\pi}{4}$。",
+      "takeaway": "凡右端只含线性组合 $ax+by+c$，无脑设 $u=ax+by+c$ 立即变成可分离变量方程！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-22",
+        "pdfPage": 25,
+        "itemRef": "冲刺例54"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-055",
+      "section": "七、微分方程专题（例 54–60，含数一伯努利与欧拉方程）",
+      "kind": "example",
+      "title": "【★标红进阶】【冲刺例 55】齐次方程与交点平移化齐次方程通解（含第(2)小题标红进阶）",
+      "examWeight": "core",
+      "problem": "求下列微分方程的通解：（1）$x+yy'=y-xy'$；（2）【★标红】$y'=\\frac{2x-5y+3}{2x+4y-6}$。",
+      "steps": [
+        {
+          "stepTitle": "第 (1) 题：直接齐次代换 $y=ux$",
+          "detail": "方程化为 $y'=\\frac{y-x}{x+y}$，令 $y=ux$ 得 $xu'=-\\frac{u^2+1}{u+1}$，分离变量 $\\frac{u+1}{u^2+1}\\,\\mathrm{d}u=-\\frac{\\mathrm{d}x}{x}$，积分得 $\\arctan u+\\frac{1}{2}\\ln(1+u^2)=-\\ln|x|+C\\implies\\ln(x^2+y^2)+2\\arctan\\frac{y}{x}=C$。"
+        },
+        {
+          "stepTitle": "第 (2) 题：解交点 $(1,1)$ 平移化齐次",
+          "detail": "联立 $2x-5y+3=0$ 与 $2x+4y-6=0$ 得交点 $(1,1)$。令 $x=X+1,\\,y=Y+1$ 化为 $\\frac{\\mathrm{d}Y}{\\mathrm{d}X}=\\frac{2X-5Y}{2X+4Y}$；再令 $Y=uX$ 分离变量 $\\frac{2(2u+1)}{(4u-1)(u+2)}\\,\\mathrm{d}u=-\\frac{\\mathrm{d}X}{X}$，部分分式 $\\frac{4/3}{4u-1}+\\frac{2/3}{u+2}$ 积分整理得 $(4Y-X)(Y+2X)^2=C$，回代得 $(4y-x-3)(2x+y-3)^2=C$。"
+        }
+      ],
+      "finalAnswer": "(1) $\\ln(x^2+y^2)+2\\arctan\\frac{y}{x}=C$；(2) $(4y-x-3)(2x+y-3)^2=C$。",
+      "takeaway": "形如 $y'=\\frac{a_1x+b_1y+c_1}{a_2x+b_2y+c_2}$ 分两类：两直线相交则平移交点化齐次；平行则直接设 $u=a_1x+b_1y$ 化分离变量！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-23",
+        "pdfPage": 26,
+        "itemRef": "冲刺例55"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-056",
+      "section": "七、微分方程专题（例 54–60，含数一伯努利与欧拉方程）",
+      "kind": "example",
+      "title": "【冲刺例 56】缺 $y$ 型二阶可降阶方程 $y''=\\sqrt{1+(y')^2}$ 求解",
+      "examWeight": "core",
+      "problem": "求微分方程 $y''=\\sqrt{1+(y')^2}$ 的通解。",
+      "steps": [
+        {
+          "stepTitle": "第一步：令 $p=y'$ 降为一阶分离变量",
+          "detail": "$\\frac{\\mathrm{d}p}{\\mathrm{d}x}=\\sqrt{1+p^2}\\implies \\frac{\\mathrm{d}p}{\\sqrt{1+p^2}}=\\mathrm{d}x$，积分得 $\\ln(p+\\sqrt{1+p^2})=x+C_1$。"
+        },
+        {
+          "stepTitle": "第二步：解出双曲正弦 $p=\\sinh(x+C_1)$ 并再积分",
+          "detail": "由 $p+\\sqrt{1+p^2}=e^{x+C_1}$ 及倒数 $\\sqrt{1+p^2}-p=e^{-(x+C_1)}$ 相减得 $p=\\sinh(x+C_1)$，再积分得悬链线 $y=\\cosh(x+C_1)+C_2$。"
+        }
+      ],
+      "finalAnswer": "$y=\\cosh(x+C_1)+C_2$。",
+      "takeaway": "见到 $\\ln(p+\\sqrt{1+p^2})=u$ 立刻利用有理化倒数关系反解 $p=\\sinh u$，避免展开根式平方引入增根！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-23",
+        "pdfPage": 26,
+        "itemRef": "冲刺例56"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-057",
+      "section": "七、微分方程专题（例 54–60，含数一伯努利与欧拉方程）",
+      "kind": "example",
+      "title": "【冲刺例 57】一阶线性 ODE 联动旋转体体积最小值综合题",
+      "examWeight": "core",
+      "problem": "求微分方程 $x\\,\\mathrm{d}y+(x-2y)\\,\\mathrm{d}x=0$ 的一个解 $y=y(x)$，使得由曲线 $y=y(x)$ 与直线 $x=1,x=2$ 及 $x$ 轴围成的平面图形绕 $x$ 轴旋转一周的体积最小。",
+      "steps": [
+        {
+          "stepTitle": "第一步：凑积分因子 $x^{-2}$ 求通解",
+          "detail": "方程化为 $y'-\\frac{2}{x}y=-1$，乘以 $x^{-2}$ 得 $(x^{-2}y)'=-x^{-2}$，积分得通解 $y=x+Cx^2$。"
+        },
+        {
+          "stepTitle": "第二步：将体积 $V(C)$ 表为 $C$ 的二次函数求极小",
+          "detail": "$V(C)=\\pi\\int_1^2(x+Cx^2)^2\\,\\mathrm{d}x=\\pi\\!\\left(\\frac{7}{3}+\\frac{15}{2}C+\\frac{31}{5}C^2\\right)$。令 $V'(C)=0$ 解得 $C=-\\frac{75}{124}$（且 $V''>0$ 唯一极小），故特解 $y=x-\\frac{75}{124}x^2$（$V_{\\min}=\\frac{97\\pi}{1488}$）。"
+        }
+      ],
+      "finalAnswer": "$y=x-\\frac{75}{124}x^2$（最小体积 $V_{\\min}=\\frac{97\\pi}{1488}$）。",
+      "takeaway": "高数高频压轴套路：「ODE 通解带任意常数 $C$」$+$「将面积/体积表成关于 $C$ 的二次函数求最值」！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-24",
+        "pdfPage": 27,
+        "itemRef": "冲刺例57"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-058",
+      "section": "七、微分方程专题（例 54–60，含数一伯努利与欧拉方程）",
+      "kind": "example",
+      "title": "【冲刺例 58】自变量换元 $x=\\tan t$ 化变系数二阶 ODE 为常系数",
+      "examWeight": "core",
+      "problem": "使用换元 $x=\\tan t$ 求微分方程 $(1+x^2)^2y''+2x(1+x^2)y'+y=0$ 的通解。",
+      "steps": [
+        {
+          "stepTitle": "第一步：用链式法则换算 $y'_x$ 与 $y''_{xx}$",
+          "detail": "由 $t=\\arctan x$ 得 $\\frac{\\mathrm{d}t}{\\mathrm{d}x}=\\cos^2 t$。记 $Y(t)=y(\\tan t)$，则 $y'=Y'\\cos^2 t$，$y''=Y''\\cos^4 t-2Y'\\sin t\\cos^3 t$。"
+        },
+        {
+          "stepTitle": "第二步：代入化简为简谐方程并回代 $x$",
+          "detail": "代入得 $(1+x^2)^2y''+2x(1+x^2)y'+y=(Y''-2Y'\\tan t)+2Y'\\tan t+Y=Y''+Y=0$，通解 $Y=C_1\\cos t+C_2\\sin t$。利用 $\\cos t=\\frac{1}{\\sqrt{1+x^2}},\\,\\sin t=\\frac{x}{\\sqrt{1+x^2}}$ 得 $y=\\frac{C_1+C_2x}{\\sqrt{1+x^2}}$。"
+        }
+      ],
+      "finalAnswer": "$y=\\frac{C_1+C_2x}{\\sqrt{1+x^2}}$。",
+      "takeaway": "注意回代 $\\cos(\\arctan x)=\\frac{1}{\\sqrt{1+x^2}}$ 与 $\\sin(\\arctan x)=\\frac{x}{\\sqrt{1+x^2}}$ 能让答案极其清爽！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-24",
+        "pdfPage": 27,
+        "itemRef": "冲刺例58"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-059",
+      "section": "七、微分方程专题（例 54–60，含数一伯努利与欧拉方程）",
+      "kind": "example",
+      "title": "【冲刺例 59】二阶常系数齐次 ODE 全解反常积分收敛与劳斯稳定等价条件",
+      "examWeight": "core",
+      "problem": "若对于微分方程 $y''-2ay'+(a+2)y=0$ 的任一解 $y(x)$，反常积分 $\\int_0^{+\\infty}y(x)\\,\\mathrm{d}x$ 均收敛，求 $a$ 的取值范围。",
+      "steps": [
+        {
+          "stepTitle": "第一步：将积分收敛转化为特征根实部全负",
+          "detail": "特征方程 $r^2-2ar+(a+2)=0$。任一解（含实根、重根、共轭复根）在 $[0,+\\infty)$ 积分均收敛的充要条件为两特征根满足 $\\mathrm{Re}\\,r_1<0$ 且 $\\mathrm{Re}\\,r_2<0$。"
+        },
+        {
+          "stepTitle": "第二步：二阶系统全正系数充要判据秒解",
+          "detail": "二阶首一多项式两根实部全负 $\\iff$ 一次项与常数项系数**均严格大于 $0$**（劳斯稳定判据！），即 $-2a>0$ 且 $a+2>0\\iff -2<a<0$（分 $\\Delta>0,=0,<0$ 三类讨论结果完全一致）。"
+        }
+      ],
+      "finalAnswer": "$-2<a<0$。",
+      "takeaway": "跨科秒杀（845 自控 × 数一梦幻联动）：二阶多项式 $r^2+p r+q=0$ 两根实部全负的充要条件就是 $p>0$ 且 $q>0$，3 秒免分类直出 $-2<a<0$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-25",
+        "pdfPage": 28,
+        "itemRef": "冲刺例59"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-060",
+      "section": "七、微分方程专题（例 54–60，含数一伯努利与欧拉方程）",
+      "kind": "example",
+      "title": "【冲刺例 60】【仅数一】伯努利方程与欧拉方程双特解求解",
+      "examWeight": "core",
+      "problem": "（仅数一）（1）求伯努利方程 $y'=6\\frac{y}{x}-xy^2$ 满足 $y(1)=1$ 的特解；（2）求欧拉方程 $x^2y''+xy'-4y=0$ 满足 $y(1)=1,\\;y'(1)=2$ 的特解。",
+      "steps": [
+        {
+          "stepTitle": "第 (1) 题：伯努利换元 $z=y^{-1}$ 化一阶线性",
+          "detail": "两边同除 $y^2$ 并令 $z=y^{-1}\\;(z'=-y^{-2}y')$ 得 $z'+\\frac{6}{x}z=x$。乘积分因子 $x^6$ 得 $(x^6z)'=x^7\\implies x^6z=\\frac{x^8}{8}+C$。代 $x=1,z=1$ 定 $C=\\frac{7}{8}$，反解得 $y=\\frac{8x^6}{x^8+7}$。"
+        },
+        {
+          "stepTitle": "第 (2) 题：欧拉方程特征根法秒解",
+          "detail": "令 $x=e^t$，特征方程 $r(r-1)+r-4=0\\implies r^2=4\\implies r=\\pm 2$，通解 $y=C_1x^2+C_2x^{-2}$。由 $y(1)=1,\\,y'(1)=2$ 解得 $C_1=1,C_2=0$，故 $y=x^2$。"
+        }
+      ],
+      "finalAnswer": "(1) $y=\\frac{8x^6}{x^8+7}$；(2) $y=x^2$。",
+      "takeaway": "伯努利方程（$y'+P(x)y=Q(x)y^n$ 令 $z=y^{1-n}$）与欧拉方程（$x^2y''\\to D(D-1)$）是数一独有高频送分题，必保 100% 准确率！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-25",
+        "pdfPage": 28,
+        "itemRef": "冲刺例60"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-061",
+      "section": "八、无穷级数与幂级数专题（例 61–69）",
+      "kind": "example",
+      "title": "【冲刺例 61】牛顿迭代递推数列极限与正项级数裂项判敛（含原解错字注）",
+      "examWeight": "core",
+      "problem": "设 $a_1=2$，$a_{n+1}=\\frac{1}{2}\\!\\left(a_n+\\frac{1}{a_n}\\right)\\;(n\\ge 1)$，证明：$\\lim_{n\\to\\infty}a_n$ 存在且 $\\sum_{n=1}^{\\infty}\\left(\\frac{a_n}{a_{n+1}}-1\\right)$ 收敛。",
+      "steps": [
+        {
+          "stepTitle": "第一步：均值不等式证单调有界求极限 $A=1$",
+          "detail": "由均值不等式 $a_{n+1}\\ge 1$ 且 $a_1=2$，归纳得 $a_n>1$；又 $a_{n+1}-a_n=\\frac{1-a_n^2}{2a_n}<0$ 单调递减，故极限 $A\\ge 1$ 存在；代回递推式得 $A=1$。"
+        },
+        {
+          "stepTitle": "第二步：放缩为望远镜裂项级数判敛",
+          "detail": "因 $a_{n+1}>1$ 且 $a_n>a_{n+1}$，有 $0<\\frac{a_n}{a_{n+1}}-1=\\frac{a_n-a_{n+1}}{a_{n+1}}<a_n-a_{n+1}$。而正项级数 $\\sum_{n=1}^N(a_n-a_{n+1})=a_1-a_{N+1}<2$ 部分和有界收敛，由比较判别法原级数收敛。（注：原 PDF 末行将「正项级数」误印作「正顶级数」。）"
+        }
+      ],
+      "finalAnswer": "证毕（$\\lim a_n=1$ 且级数收敛）。",
+      "takeaway": "由递推数列构造的级数判敛，优先化出差值 $a_n-a_{n+1}$，利用单调收敛数列「裂项部分和天然有界」一击必杀！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-26",
+        "pdfPage": 29,
+        "itemRef": "冲刺例61"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-062",
+      "section": "八、无穷级数与幂级数专题（例 61–69）",
+      "kind": "example",
+      "title": "【冲刺例 62】交错裂项级数 $\\sum(-1)^{n+1}(\\frac{1}{u_n}+\\frac{1}{u_{n+1}})$ 条件收敛（含原解符号勘误）",
+      "examWeight": "core",
+      "problem": "设 $u_n\\ne 0$，且 $\\lim_{n\\to\\infty}\\frac{n}{u_n}=1$，则级数 $\\sum_{n=1}^{\\infty}(-1)^{n+1}\\left(\\frac{1}{u_n}+\\frac{1}{u_{n+1}}\\right)$（ ）\n\n(A) 绝对收敛　(B) 条件收敛　(C) 发散　(D) 无法判断",
+      "steps": [
+        {
+          "stepTitle": "第一步：部分和直接裂项相消证收敛（修正原解减号印刷错）",
+          "detail": "$S_N=\\sum_{n=1}^N\\frac{(-1)^{n+1}}{u_n}+\\sum_{n=1}^N\\frac{(-1)^{n+1}}{u_{n+1}}=\\sum_{n=1}^N\\frac{(-1)^{n+1}}{u_n}+\\sum_{m=2}^{N+1}\\frac{(-1)^m}{u_m}=\\frac{1}{u_1}+\\frac{(-1)^{N+1}}{u_{N+1}}$（**勘误注**：原 PDF 把中间加号误印为减号 $-\\sum_{n=2}^{N+1}\\frac{(-1)^n}{u_n}$）。由 $\\frac{1}{u_{N+1}}\\sim\\frac{1}{N+1}\\to 0$ 得 $S_N\\to\\frac{1}{u_1}$，故收敛！"
+        },
+        {
+          "stepTitle": "第二步：加绝对值比较调和级数证不绝对收敛",
+          "detail": "$\\left|\\frac{1}{u_n}+\\frac{1}{u_{n+1}}\\right|\\sim\\frac{2}{n}$，而 $\\sum\\frac{2}{n}$ 发散，故为**条件收敛**。"
+        }
+      ],
+      "finalAnswer": "选 **(B)**：条件收敛。",
+      "takeaway": "注意本题未给 $u_n$ 单调性，绝不能盲用莱布尼茨审敛法！直接展开前 $N$ 项部分和发现相邻项精准相消才是正解！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-26",
+        "pdfPage": 29,
+        "itemRef": "冲刺例62",
+        "crossRef": "对照 err-01 模块三 3.3"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-063",
+      "section": "八、无穷级数与幂级数专题（例 61–69）",
+      "kind": "example",
+      "title": "【冲刺例 63】双交错级数绝对收敛与条件收敛联立求参数 $\\alpha$ 范围",
+      "examWeight": "core",
+      "problem": "已知 $\\sum_{n=2}^{\\infty}(-1)^{n-1}\\frac{1}{n^{2-\\alpha}}$ 绝对收敛，$\\sum_{n=2}^{\\infty}(-1)^n\\frac{1}{n^\\alpha(\\ln n)^2}$ 条件收敛，求 $\\alpha$ 的取值范围。",
+      "steps": [
+        {
+          "stepTitle": "第一步：由第一级数绝对收敛定上界",
+          "detail": "$\\sum\\frac{1}{n^{2-\\alpha}}$ 收敛 $\\iff 2-\\alpha>1\\iff \\alpha<1$。"
+        },
+        {
+          "stepTitle": "第二步：由第二级数条件收敛定下界（警惕 $\\alpha=0$ 端点！）",
+          "detail": "记 $b_n=\\frac{1}{n^\\alpha(\\ln n)^2}$：若 $\\alpha<0$ 则 $b_n\\to+\\infty$ 必发散；当 $\\alpha=0$ 时 $b_n=\\frac{1}{(\\ln n)^2}$ 依然单调递减趋于 $0$（交错收敛！）且 $\\sum\\frac{1}{(\\ln n)^2}$ 发散，故 **$\\alpha=0$ 满足条件收敛**！当 $0<\\alpha<1$ 时同样条件收敛；$\\alpha\\ge 1$ 时绝对收敛。取交集得 $0\\le\\alpha<1$。"
+        }
+      ],
+      "finalAnswer": "$0\\le\\alpha<1$。",
+      "takeaway": "最易丢分点就是漏掉端点 **$\\alpha=0$**！当 $\\alpha=0$ 时分母还剩 $(\\ln n)^2\\to+\\infty$，依然满足莱布尼茨三条件，务必单独检验端点！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-26",
+        "pdfPage": 29,
+        "itemRef": "冲刺例63",
+        "crossRef": "对照 err-01 模块三 3.3"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-064",
+      "section": "八、无穷级数与幂级数专题（例 61–69）",
+      "kind": "example",
+      "title": "【冲刺例 64】压缩映射 $0<f'(x)<\\frac{1}{2}$ 证差分级数绝对收敛与不动点界",
+      "examWeight": "core",
+      "problem": "设可导函数 $f(x)$ 满足 $f(0)=1$，$0<f'(x)<\\frac{1}{2}$，数列 $\\{x_n\\}$ 满足 $x_{n+1}=f(x_n)\\;(n\\ge 1)$（注：原题漏印「足」字），证明：（1）$\\sum_{n=1}^{\\infty}(x_{n+1}-x_n)$ 绝对收敛；（2）$\\lim_{n\\to\\infty}x_n$ 存在且 $0<\\lim_{n\\to\\infty}x_n<2$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：拉格朗日中值定理配等比级数证 (1)",
+          "detail": "$|x_{n+1}-x_n|=|f(x_n)-f(x_{n-1})|=f'(\\xi_n)|x_n-x_{n-1}|\\le\\frac{1}{2}|x_n-x_{n-1}|\\le\\cdots\\le\\frac{1}{2^{n-1}}|x_2-x_1|$。因公比 $\\frac{1}{2}<1$，由比较判别法知 $\\sum_{n=1}^{\\infty}(x_{n+1}-x_n)$ 绝对收敛。"
+        },
+        {
+          "stepTitle": "第二步：由部分和收敛得极限 $x^*$ 并用零点定理定界",
+          "detail": "$x_n=x_1+\\sum_{k=1}^{n-1}(x_{k+1}-x_k)$ 收敛于 $x^*$，取极限得 $x^*=f(x^*)$。令 $g(x)=f(x)-x$，则 $g'(x)=f'(x)-1<-\\frac{1}{2}<0$ 严格递减，且 $g(0)=1>0$，$g(2)=f(2)-2=[f(0)+2f'(\\eta)]-2<1+1-2=0$，故唯一零点 $x^*\\in(0,2)$！"
+        }
+      ],
+      "finalAnswer": "证毕。",
+      "takeaway": "记熟「差分级数绝对收敛 $\\implies$ 原数列收敛」这条高级桥梁，比生硬算单调性通用得多！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-27",
+        "pdfPage": 30,
+        "itemRef": "冲刺例64"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-065",
+      "section": "八、无穷级数与幂级数专题（例 61–69）",
+      "kind": "example",
+      "title": "【冲刺例 65】含对数交错级数 $\\sum\\ln(1+\\frac{(-1)^n}{n^p})$ 二阶泰勒拆项判敛",
+      "examWeight": "core",
+      "problem": "判断级数 $\\sum_{n=2}^{\\infty}\\ln\\!\\left(1+\\frac{(-1)^n}{n}\\right)$ 与 $\\sum_{n=2}^{\\infty}\\ln\\!\\left(1+\\frac{(-1)^n}{\\sqrt{n}}\\right)$ 的敛散性。",
+      "steps": [
+        {
+          "stepTitle": "第一步：变号级数严禁等价替换，必须二阶泰勒展开",
+          "detail": "由 $\\ln(1+x)=x-\\frac{1}{2}x^2+o(x^2)$ 得：① $\\ln\\!\\left(1+\\frac{(-1)^n}{n}\\right)=\\frac{(-1)^n}{n}-\\frac{1}{2n^2}+o(\\frac{1}{n^2})$；② $\\ln\\!\\left(1+\\frac{(-1)^n}{\\sqrt{n}}\\right)=\\frac{(-1)^n}{\\sqrt{n}}-\\frac{1}{2n}+o(\\frac{1}{n})$。"
+        },
+        {
+          "stepTitle": "第二步：拆成「交错收敛 $+$ 负定号次部」逐一判定",
+          "detail": "前者为收敛交错级数 $\\sum\\frac{(-1)^n}{n}$ 加收敛负项级数（等价于 $-\\frac{1}{2n^2}$），故**收敛**；后者为收敛交错级数 $\\sum\\frac{(-1)^n}{\\sqrt{n}}$ 加发散负项级数（等价于 $-\\frac{1}{2n}$），「收敛 $+$ 发散 $=$ 发散」，故**发散**！"
+        }
+      ],
+      "finalAnswer": "前者**收敛**，后者**发散**。",
+      "takeaway": "与 `err-01` 例 3.11 共同构成「变号级数禁等价」双璧：平方项会把 $(-1)^n$ 吃成 $+1$，立刻暴露隐藏的调和发散项 $-\\frac{1}{2n}$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-27",
+        "pdfPage": 30,
+        "itemRef": "冲刺例65",
+        "crossRef": "对照 err-01 例3.11"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-066",
+      "section": "八、无穷级数与幂级数专题（例 61–69）",
+      "kind": "example",
+      "title": "【冲刺例 66】由 $\\sum a_n$ 条件收敛推 $\\sum n a_n(x-1)^n$ 收敛半径与两点敛散",
+      "examWeight": "core",
+      "problem": "若级数 $\\sum_{n=1}^{\\infty}a_n$ 条件收敛，判断幂级数 $\\sum_{n=1}^{\\infty}n a_n(x-1)^n$ 在 $x=\\sqrt{3}$ 与 $x=3$ 处的敛散性。",
+      "steps": [
+        {
+          "stepTitle": "第一步：阿贝尔定理锁死 $R=1$ 且求导不改 $R$",
+          "detail": "令 $z=x-1$。$\\sum a_n z^n$ 在 $z=1$ 处条件收敛，故其收敛半径必为 $R=1$（若 $R>1$ 则 $z=1$ 绝对收敛矛盾）。逐项求导乘 $n$ 不改变收敛半径，故 $\\sum n a_n z^n$ 的收敛半径仍为 $R=1$。"
+        },
+        {
+          "stepTitle": "第二步：检验两点到中心 $1$ 的距离 $|z|$",
+          "detail": "$x=\\sqrt{3}$ 时 $|z|=\\sqrt{3}-1\\approx 0.732<1$，在收敛区间内部必**绝对收敛**；$x=3$ 时 $|z|=2>1$，在收敛区间外部必**发散**。"
+        }
+      ],
+      "finalAnswer": "在 $x=\\sqrt{3}$ 处**绝对收敛**；在 $x=3$ 处**发散**。",
+      "takeaway": "一旦看到「某点条件收敛」，立刻反手定死收敛半径 $R=|x_0-x_c|$，再用「乘 $n$（求导）/ 除 $n$（积分）不改 $R$」直判新级数！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-27",
+        "pdfPage": 30,
+        "itemRef": "冲刺例66",
+        "crossRef": "对照 err-01 例3.13"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-067",
+      "section": "八、无穷级数与幂级数专题（例 61–69）",
+      "kind": "example",
+      "title": "【冲刺例 67】拆分幂级数 $\\sum_{n=0}^{\\infty}\\frac{(-4)^n+1}{4^n(2n+1)}x^{2n}$ 求和函数与端点收敛域",
+      "examWeight": "core",
+      "problem": "求幂级数 $\\sum_{n=0}^{\\infty}\\frac{(-4)^n+1}{4^n(2n+1)}x^{2n}$ 的和函数（含收敛域）。",
+      "steps": [
+        {
+          "stepTitle": "第一步：拆分分子为两标准级数并锁定收敛半径 $R=1$",
+          "detail": "$\\frac{(-4)^n+1}{4^n}=(-1)^n+4^{-n}$，故 $S(x)=\\sum_{n=0}^{\\infty}\\frac{(-1)^n x^{2n}}{2n+1}+\\sum_{n=0}^{\\infty}\\frac{(x/2)^{2n}}{2n+1}$（两级数半径分别为 $1$ 与 $2$，交集 $|x|<1$）。"
+        },
+        {
+          "stepTitle": "第二步：认出 $\\arctan x$ 与 $\\frac{1}{2}\\ln\\frac{1+t}{1-t}$ 母式并补全 $x=0$ 与端点 $\\pm 1$",
+          "detail": "对 $0<|x|<1$，第一项为 $\\frac{\\arctan x}{x}$，第二项取 $t=\\frac{x}{2}$ 得 $\\frac{1}{2t}\\ln\\frac{1+t}{1-t}=\\frac{1}{x}\\ln\\frac{2+x}{2-x}$；$x=0$ 处单独算 $n=0$ 项得 $S(0)=2$。端点 $x=\\pm 1$ 处第一项交错莱布尼茨收敛、第二项正项几何收敛，均收敛！故收敛域为 $[-1,1]$。"
+        }
+      ],
+      "finalAnswer": "$S(x)=\\begin{cases}\\dfrac{\\arctan x}{x}+\\dfrac{1}{x}\\ln\\dfrac{2+x}{2-x}, & 0<|x|\\le 1\\\\ 2, & x=0\\end{cases}$（收敛域 $[-1,1]$）。",
+      "takeaway": "求幂级数和函数三大红线：① 必须标出**收敛域**（检验两边界点）；② 含 $\\frac{1}{x}$ 分母必须单独补写 **$x=0$ 处取值**；③ 牢记 $\\sum_{n=0}^\\infty\\frac{t^{2n+1}}{2n+1}=\\frac{1}{2}\\ln\\frac{1+t}{1-t}$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-28",
+        "pdfPage": 31,
+        "itemRef": "冲刺例67"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-068",
+      "section": "八、无穷级数与幂级数专题（例 61–69）",
+      "kind": "example",
+      "title": "【冲刺例 68】由 $\\ln(2+x)$ 展开系数提取偶项级数 $\\sum n a_{2n}$ 求和",
+      "examWeight": "core",
+      "problem": "已知幂级数 $\\sum_{n=0}^{\\infty}a_n x^n$ 的和函数为 $\\ln(2+x)$，求数项级数 $\\sum_{n=1}^{\\infty}n a_{2n}$ 的和。",
+      "steps": [
+        {
+          "stepTitle": "第一步：提常数 $2$ 展开 $\\ln(2+x)$ 读通项 $a_n$",
+          "detail": "$\\ln(2+x)=\\ln 2+\\ln\\!\\left(1+\\frac{x}{2}\\right)=\\ln 2+\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}{n\\cdot 2^n}x^n\\;(|x|<2)$，故 $a_n=\\frac{(-1)^{n-1}}{n\\cdot 2^n}\\;(n\\ge 1)$。"
+        },
+        {
+          "stepTitle": "第二步：代偶下标 $2n$ 化为等比级数求和",
+          "detail": "$a_{2n}=\\frac{(-1)^{2n-1}}{2n\\cdot 2^{2n}}=-\\frac{1}{2n\\cdot 4^n}$，故 $n a_{2n}=-\\frac{1}{2}\\left(\\frac{1}{4}\\right)^n$，求和得 $-\\frac{1}{2}\\cdot\\frac{1/4}{1-1/4}=-\\frac{1}{6}$。"
+        }
+      ],
+      "finalAnswer": "$-\\frac{1}{6}$。",
+      "takeaway": "也可直接用奇偶抽项公式先构造 $\\frac{f(x)+f(-x)}{2}=\\sum a_{2n}x^{2n}=\\frac{1}{2}\\ln(4-x^2)$，再求导乘 $\\frac{x}{2}$ 代 $x=1$ 得 $\\frac{-1}{2(4-1)}=-\\frac{1}{6}$，5 秒交叉验证！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-28",
+        "pdfPage": 31,
+        "itemRef": "冲刺例68"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-069",
+      "section": "八、无穷级数与幂级数专题（例 61–69）",
+      "kind": "example",
+      "title": "【冲刺例 69】指数型生成函数 $S(x)=\\sum\\frac{a_n}{n!}x^n$ 化线性递推为二阶 ODE",
+      "examWeight": "core",
+      "problem": "数列 $\\{a_n\\}$ 满足 $a_0=0,\\;a_1=1,\\;a_{n+1}=3a_n-2a_{n-1}\\;(n\\ge 1)$，令 $S(x)=\\sum_{n=0}^{\\infty}\\frac{a_n}{n!}x^n$，求 $S(x)$ 满足的二阶微分方程，并据此求出 $S(x)$ 及通项 $a_n$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：逐项求导两次直接翻译递推式",
+          "detail": "$S'(x)=\\sum_{n=0}^{\\infty}\\frac{a_{n+1}}{n!}x^n$，$S''(x)=\\sum_{n=0}^{\\infty}\\frac{a_{n+2}}{n!}x^n$。由 $a_{n+2}-3a_{n+1}+2a_n=0$ 立得 $S''-3S'+2S=0$，初值 $S(0)=a_0=0,\\;S'(0)=a_1=1$。"
+        },
+        {
+          "stepTitle": "第二步：解常系数 ODE 并展开读回 $a_n$",
+          "detail": "特征根 $r=1,2$，通解 $S=C_1e^x+C_2e^{2x}$；代初值得 $C_1=-1,C_2=1$，故 $S(x)=e^{2x}-e^x=\\sum_{n=0}^{\\infty}\\frac{2^n-1}{n!}x^n$，比较系数得 $a_n=2^n-1$。"
+        }
+      ],
+      "finalAnswer": "二阶方程：$S''-3S'+2S=0$；$S(x)=e^{2x}-e^x$；$a_n=2^n-1$。",
+      "takeaway": "带 $n!$ 分母的幂级数求一次导恰好把下标向前平移 $1$ 位（$a_n\\to a_{n+1}$），天然对应常系数微分方程！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-28",
+        "pdfPage": 31,
+        "itemRef": "冲刺例69"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_ode_ser",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-071",
+      "section": "九、【数一独有冷门防雷】例 71–74（隐函数反例 / 二元泰勒 / 方向导数 / 傅里叶）",
+      "kind": "example",
+      "title": "【冲刺例 71】【数一冷门】隐函数存在定理失效时验证 $F(0,1,z)\\equiv 0$ 判唯一性",
+      "examWeight": "core",
+      "problem": "（数一专项）方程 $xy+z\\ln y+e^{xz}=1$ 在点 $(0,1,1)$ 的邻域内是否可以确定以 $x$、$y$ 或 $z$ 为因变量的隐函数？",
+      "steps": [
+        {
+          "stepTitle": "第一步：算三偏导并用隐函数存在定理秒判 $x,y$",
+          "detail": "令 $F(x,y,z)=xy+z\\ln y+e^{xz}-1$，满足 $F(0,1,1)=0$ 且偏导连续。算得 $F_x(0,1,1)=y+ze^{xz}|_{(0,1,1)}=2\\ne 0$，可确定 $x=x(y,z)$；$F_y(0,1,1)=x+\\frac{z}{y}|_{(0,1,1)}=1\\ne 0$，可确定 $y=y(x,z)$。"
+        },
+        {
+          "stepTitle": "第二步：$F_z=0$ 定理失效后，回归定义查唯一性",
+          "detail": "$F_z(0,1,1)=(\\ln y+xe^{xz})|_{(0,1,1)}=0$，定理仅是充分条件，绝不能直接说「不能确定」！须代入 $(x,y)=(0,1)$ 检验：$F(0,1,z)=0+0+1-1\\equiv 0$ 对**任意实数 $z$** 均成立，故 $(0,1,1)$ 任意邻域内对应同一 $(0,1)$ 有无穷多个 $z$ 值，违反函数单值性，**不能**确定 $z=z(x,y)$！"
+        }
+      ],
+      "finalAnswer": "可确定以 $x$、以 $y$ 为因变量的隐函数；**不能**确定以 $z$ 为因变量的隐函数。",
+      "takeaway": "冷门防雷第一律：$F_z(P_0)=0$ 时隐函数存在定理只是失效（反例 $z^3-x=0$ 在原点 $F_z=0$ 却能确定 $z=x^{1/3}$！），必须把固定点代入方程检查解是否单值！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-29",
+        "pdfPage": 32,
+        "itemRef": "冲刺例71"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_m1_special",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-072",
+      "section": "九、【数一独有冷门防雷】例 71–74（隐函数反例 / 二元泰勒 / 方向导数 / 傅里叶）",
+      "kind": "example",
+      "title": "【★标红进阶】【冲刺例 72】【数一冷门】幂指函数 $f(x,y)=x^y$ 在 $(1,4)$ 的二阶泰勒多项式",
+      "examWeight": "core",
+      "problem": "（数一专项）写出函数 $f(x,y)=x^y$ 在点 $(1,4)$ 处的二阶泰勒多项式。",
+      "steps": [
+        {
+          "stepTitle": "第一步：计算 $(1,4)$ 处函数值及全部一、二阶偏导",
+          "detail": "$f(1,4)=1$；$f_x=yx^{y-1}\\implies f_x(1,4)=4$；$f_y=x^y\\ln x\\implies f_y(1,4)=0$；$f_{xx}=y(y-1)x^{y-2}\\implies f_{xx}(1,4)=12$；$f_{xy}=x^{y-1}(1+y\\ln x)\\implies f_{xy}(1,4)=1$；$f_{yy}=x^y(\\ln x)^2\\implies f_{yy}(1,4)=0$。"
+        },
+        {
+          "stepTitle": "第二步：代入二元二阶泰勒公式（勿忘混合项系数 2）",
+          "detail": "$P_2(x,y)=f+f_x(x-1)+f_y(y-4)+\\frac{1}{2}[f_{xx}(x-1)^2+2f_{xy}(x-1)(y-4)+f_{yy}(y-4)^2]=1+4(x-1)+6(x-1)^2+(x-1)(y-4)$。"
+        }
+      ],
+      "finalAnswer": "$P_2(x,y)=1+4(x-1)+6(x-1)^2+(x-1)(y-4)$。",
+      "takeaway": "二元泰勒展开是数一考纲冷门但近年极爱抽查的点！记住快捷检验法：令 $u=x-1,\\,v=y-4$，$(1+u)^{4+v}=e^{(4+v)(u-u^2/2+\\cdots)}=1+(4u+uv-2u^2)+\\frac{1}{2}(4u)^2+\\cdots=1+4u+6u^2+uv$，5 秒零失误！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-30",
+        "pdfPage": 33,
+        "itemRef": "冲刺例72"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_m1_special",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-073",
+      "section": "九、【数一独有冷门防雷】例 71–74（隐函数反例 / 二元泰勒 / 方向导数 / 傅里叶）",
+      "kind": "example",
+      "title": "【冲刺例 73】【数一冷门】$2xy^3/(x^2+y^4)$ 连续、任意方向导数存在但不可微",
+      "examWeight": "core",
+      "problem": "（数一专项）证明：$f(x,y)=\\begin{cases}\\dfrac{2xy^3}{x^2+y^4}, & x^2+y^2\\ne 0\\\\ 0, & x^2+y^2=0\\end{cases}$ 在原点处连续、任意方向导数均存在，但不可微。",
+      "steps": [
+        {
+          "stepTitle": "第一步：均值不等式证连续 $+$ 按定义算所有方向导数均为 0",
+          "detail": "由 $2|x|y^2\\le x^2+y^4$ 得 $|f(x,y)|\\le|y|\\to 0=f(0,0)$，连续。沿任意单位方向 $(\\cos\\theta,\\sin\\theta)$：若 $\\cos\\theta\\ne 0$，则 $\\frac{f(t\\cos\\theta,t\\sin\\theta)}{t}=\\frac{2t\\cos\\theta\\sin^3\\theta}{\\cos^2\\theta+t^2\\sin^4\\theta}\\to 0\\;(t\\to 0^+)$；若 $\\cos\\theta=0$ 则分子恒 $0$。故任意方向导数存在且均为 $0$（特别 $f_x(0,0)=f_y(0,0)=0$）。"
+        },
+        {
+          "stepTitle": "第二步：沿抛物线 $x=y^2$ 爆破可微性",
+          "detail": "若可微必有 $\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)}{\\sqrt{x^2+y^2}}=0$。取曲线路径 $x=k^2,\\,y=k$，算得 $f(k^2,k)=\\frac{2k^5}{2k^4}=k$，于是当 $k\\to 0^+$ 时 $\\frac{f(k^2,k)}{\\sqrt{k^4+k^2}}=\\frac{k}{|k|\\sqrt{1+k^2}}\\to +1\\ne 0$（$k\\to 0^-$ 趋于 $-1$），故在原点**不可微**！"
+        }
+      ],
+      "finalAnswer": "证毕。",
+      "takeaway": "数一终极加强版反例（比 `err-01` 反例 3 $\\frac{x^2y}{x^2+y^2}$ 更狠）：本函数在原点甚至「所有直线方向导数全为 $0$ 且连续」，依然不可微——因为抛物线路径 $x=y^2$ 戳穿了它！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-30",
+        "pdfPage": 33,
+        "itemRef": "冲刺例73",
+        "crossRef": "对照 err-01 反例3"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_m1_special",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-074",
+      "section": "九、【数一独有冷门防雷】例 71–74（隐函数反例 / 二元泰勒 / 方向导数 / 傅里叶）",
+      "kind": "example",
+      "title": "【冲刺例 74】【数一冷门】周期为 2 的三角波余弦级数偶项系数和 $\\sum a_{2n}$",
+      "examWeight": "core",
+      "problem": "（数一专项）设 $f(x)$ 是周期为 $2$ 的周期函数，且在 $[0,1]$ 上 $f(x)=1-x$；若 $f(x)=\\frac{a_0}{2}+\\sum_{n=1}^{\\infty}a_n\\cos n\\pi x$，求 $\\sum_{n=1}^{\\infty}a_{2n}$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：由无正弦项判定偶延拓并算通项 $a_n$",
+          "detail": "傅里叶级数只含 $\\cos n\\pi x$，故 $f$ 为周期 $2L=2\\;(L=1)$ 的偶函数（$[-1,1]$ 上 $f(x)=1-|x|$）。$a_n=2\\int_0^1(1-x)\\cos n\\pi x\\,\\mathrm{d}x=-2\\int_0^1 x\\cos n\\pi x\\,\\mathrm{d}x=\\frac{2[1-(-1)^n]}{n^2\\pi^2}\\;(n\\ge 1)$。"
+        },
+        {
+          "stepTitle": "第二步：代偶下标 $2n$ 发现逐项恒为 0",
+          "detail": "当 $n$ 为偶数时 $1-(-1)^{2k}=0$，即所有 $a_{2k}=0$，故 $\\sum_{n=1}^{\\infty}a_{2n}=0$！"
+        }
+      ],
+      "finalAnswer": "$0$。",
+      "takeaway": "冷门妙招：亦可不积分直接利用对称性 $f(x)+f(1-x)\\equiv 1$，两边配余弦级数比较系数立得 $a_n[1+(-1)^n]=0\\implies a_{2k}\\equiv 0$，3 秒秒杀！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-30",
+        "pdfPage": 33,
+        "itemRef": "冲刺例74",
+        "crossRef": "对照 err-01 例3.14"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_m1_special",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-075",
+      "section": "十、【数一独有多重线面积分】例 75–80（一二型线面积分 / 格林 / 高斯 / 斯托克斯）",
+      "kind": "example",
+      "title": "【冲刺例 75】【数一】第一型曲面积分 $\\iint_\\Sigma y^2\\,\\mathrm{d}S$ 投影法",
+      "examWeight": "core",
+      "problem": "（数一专项）设 $\\Sigma=\\{(x,y,z)\\mid x+y+z=1,\\;x\\ge 0,y\\ge 0,z\\ge 0\\}$，计算 $\\iint_\\Sigma y^2\\,\\mathrm{d}S$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：算平面面积微元 $\\mathrm{d}S=\\sqrt{3}\\,\\mathrm{d}x\\,\\mathrm{d}y$",
+          "detail": "$z=1-x-y\\implies \\mathrm{d}S=\\sqrt{1+z_x^2+z_y^2}\\,\\mathrm{d}x\\,\\mathrm{d}y=\\sqrt{3}\\,\\mathrm{d}x\\,\\mathrm{d}y$，投影域 $D=\\{(x,y)\\mid x\\ge 0,y\\ge 0,x+y\\le 1\\}$。"
+        },
+        {
+          "stepTitle": "第二步：化为二重积分直接算",
+          "detail": "$\\iint_\\Sigma y^2\\,\\mathrm{d}S=\\sqrt{3}\\int_0^1 y^2\\,\\mathrm{d}y\\int_0^{1-y}\\mathrm{d}x=\\sqrt{3}\\int_0^1 y^2(1-y)\\,\\mathrm{d}y=\\sqrt{3}(\\frac{1}{3}-\\frac{1}{4})=\\frac{\\sqrt{3}}{12}$。"
+        }
+      ],
+      "finalAnswer": "$\\frac{\\sqrt{3}}{12}$。",
+      "takeaway": "第一型曲面积分遇轮换对称平面 $x+y+z=1$，记住顺带结论 $\\iint_\\Sigma x^2=\\iint_\\Sigma y^2=\\iint_\\Sigma z^2=\\frac{\\sqrt{3}}{12}$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-31",
+        "pdfPage": 34,
+        "itemRef": "冲刺例75"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_m1_special",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-076",
+      "section": "十、【数一独有多重线面积分】例 75–80（一二型线面积分 / 格林 / 高斯 / 斯托克斯）",
+      "kind": "example",
+      "title": "【冲刺例 76】【数一】第二型曲线积分直接参数化消项计算",
+      "examWeight": "core",
+      "problem": "（数一专项）计算曲线积分 $\\int_L\\sin 2x\\,\\mathrm{d}x+2(x^2-1)y\\,\\mathrm{d}y$，其中 $L$ 为 $y=\\sin x$ 上从 $(\\pi,0)$ 到 $(0,0)$ 的一段。",
+      "steps": [
+        {
+          "stepTitle": "第一步：直接代入 $y=\\sin x,\\,\\mathrm{d}y=\\cos x\\,\\mathrm{d}x$（注意起终点方向！）",
+          "detail": "本题不闭合且易直接参数化，代入得被积式 $[\\sin 2x+2(x^2-1)\\sin x\\cos x]\\,\\mathrm{d}x=[\\sin 2x+(x^2-1)\\sin 2x]\\,\\mathrm{d}x=x^2\\sin 2x\\,\\mathrm{d}x$，下限 $\\pi$、上限 $0$！"
+        },
+        {
+          "stepTitle": "第二步：表格分部积分求精确值",
+          "detail": "$I=\\int_\\pi^0 x^2\\sin 2x\\,\\mathrm{d}x=\\left[-\\frac{x^2}{2}\\cos 2x+\\frac{x}{2}\\sin 2x+\\frac{1}{4}\\cos 2x\\right]_\\pi^0=\\frac{1}{4}-\\left(-\\frac{\\pi^2}{2}+\\frac{1}{4}\\right)=\\frac{\\pi^2}{2}$。"
+        }
+      ],
+      "finalAnswer": "$\\frac{\\pi^2}{2}$。",
+      "takeaway": "看清起点 $(\\pi,0)$ 到终点 $(0,0)$ 是**从大到小**！别下意识写成 $\\int_0^\\pi$ 丢掉负号！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-31",
+        "pdfPage": 34,
+        "itemRef": "冲刺例76"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_m1_special",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-077",
+      "section": "十、【数一独有多重线面积分】例 75–80（一二型线面积分 / 格林 / 高斯 / 斯托克斯）",
+      "kind": "example",
+      "title": "【冲刺例 77】【数一】由偏导反求势函数 $f(x,y)$ 算路径无关积分并求最小值",
+      "examWeight": "core",
+      "problem": "（数一专项）设 $f(x,y)$ 满足 $\\frac{\\partial f}{\\partial x}=(2x+1)e^{2x-y}$，且 $f(0,y)=y+1$，$L_t$ 是从 $(0,0)$ 到 $(1,t)$ 的光滑曲线，计算 $I(t)=\\int_{L_t}\\frac{\\partial f}{\\partial x}\\,\\mathrm{d}x+\\frac{\\partial f}{\\partial y}\\,\\mathrm{d}y$ 并求其最小值。",
+      "steps": [
+        {
+          "stepTitle": "第一步：对 $x$ 偏积分 $+$ 边界条件还原势函数 $f(x,y)$",
+          "detail": "固定 $y$ 对 $x$ 积分：由 $(xe^{2x})'=(2x+1)e^{2x}$ 直接得 $f(x,y)=xe^{2x-y}+C(y)$；代 $x=0$ 得 $C(y)=f(0,y)=y+1$，故 $f(x,y)=xe^{2x-y}+y+1$。"
+        },
+        {
+          "stepTitle": "第二步：全微分路径无关直用端点差并求极小值",
+          "detail": "$I(t)=\\int_{L_t}\\mathrm{d}f=f(1,t)-f(0,0)=(e^{2-t}+t+1)-1=e^{2-t}+t$。求导 $I'(t)=-e^{2-t}+1=0\\implies t=2$（且 $I''>0$），故 $I_{\\min}=I(2)=3$。"
+        }
+      ],
+      "finalAnswer": "$I(t)=e^{2-t}+t$；最小值为 $I_{\\min}=3$（在 $t=2$ 处取到）。",
+      "takeaway": "认出 $(2x+1)e^{2x}=(xe^{2x})'$ 免分部直接凑原函数，再用基本定理 $f(B)-f(A)$ 一步跳过曲线参数化！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-31",
+        "pdfPage": 34,
+        "itemRef": "冲刺例77"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_m1_special",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-078",
+      "section": "十、【数一独有多重线面积分】例 75–80（一二型线面积分 / 格林 / 高斯 / 斯托克斯）",
+      "kind": "example",
+      "title": "【冲刺例 78】【数一】截头圆锥面高斯公式双补面（顶面 $+$ 底面）",
+      "examWeight": "core",
+      "problem": "（数一专项）$S$ 为圆锥面 $z=\\sqrt{x^2+y^2}\\;(1\\le z\\le 2)$ 取下侧，计算 $\\iint_S(x^2y+2x-y)\\,\\mathrm{d}y\\mathrm{d}z+(y^2x+2y+x)\\,\\mathrm{d}z\\mathrm{d}x+(xyz+z)\\,\\mathrm{d}x\\mathrm{d}y$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：补顶面 $D_1$（上侧）与底面 $D_2$（下侧）封闭为外侧",
+          "detail": "圆锥面 $S$ 取下侧恰好构成圆台 $\\Omega$ 的外侧！补顶面 $D_1:z=2\\,(x^2+y^2\\le 4)$ 取上侧、底面 $D_2:z=1\\,(x^2+y^2\\le 1)$ 取下侧，由高斯公式得 $\\iint_{\\partial\\Omega}=\\iiint_\\Omega[(2xy+2)+(2xy+2)+(xy+1)]\\,\\mathrm{d}V=\\iiint_\\Omega(5xy+5)\\,\\mathrm{d}V$。"
+        },
+        {
+          "stepTitle": "第二步：对称消 $xy$ 算圆台体积，再减去两补面积分",
+          "detail": "圆台对称故 $\\iiint xy=0$，$V_\\Omega=\\int_1^2\\pi z^2\\,\\mathrm{d}z=\\frac{7\\pi}{3}$，故 $\\iint_{\\partial\\Omega}=\\frac{35\\pi}{3}$。在 $D_1$（$z=2,\\mathrm{d}z=0$ 上侧）：$\\iint_{D_1}(2xy+2)\\,\\mathrm{d}x\\mathrm{d}y=2\\cdot 4\\pi=8\\pi$；在 $D_2$（$z=1,\\mathrm{d}z=0$ 下侧）：$\\iint_{D_2}(xy+1)(-\\mathrm{d}x\\mathrm{d}y)=-\\pi$。故 $\\iint_S=\\frac{35\\pi}{3}-8\\pi-(-\\pi)=\\frac{14\\pi}{3}$！"
+        }
+      ],
+      "finalAnswer": "$\\frac{14\\pi}{3}$。",
+      "takeaway": "高斯公式双补面最大易错点在**底面 $D_2$ 的负号**：$D_2$ 为凑外侧取了**下侧**，算出来是 $-\\pi$，最后从封闭总积分里「减去 $-\\pi$」等于**加 $\\pi$**！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-32",
+        "pdfPage": 35,
+        "itemRef": "冲刺例78",
+        "crossRef": "对照 err-01 模块二 2.3"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_m1_special",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-079",
+      "section": "十、【数一独有多重线面积分】例 75–80（一二型线面积分 / 格林 / 高斯 / 斯托克斯）",
+      "kind": "example",
+      "title": "【冲刺例 79】【数一】斯托克斯公式算空间斜平面截抛物面闭曲线积分（含几何措辞补注）",
+      "examWeight": "core",
+      "problem": "（数一专项）已知有向曲线 $L$ 是旋转抛物面 $x^2+y^2=z$ 与平面 $2x-4y+z=4$ 的交线，从 $z$ 轴正向往负向看为逆时针方向，计算 $I=\\oint_L(y-z)\\,\\mathrm{d}x+(z-x)\\,\\mathrm{d}y+(x-y)\\,\\mathrm{d}z$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：选斜平面截片 $\\Sigma$ 套斯托克斯公式算旋度",
+          "detail": "取 $\\Sigma$ 为平面 $2x-4y+z=4$ 位于抛物面内部的**椭圆区域**（注：原 PDF 措辞误称「圆盘」，其在 $xOy$ 面投影才是圆盘）。由右手定则 $\\Sigma$ 取上侧，法向量 $\\boldsymbol{n}=\\frac{(2,-4,1)}{\\sqrt{21}}$；旋度 $\\nabla\\times\\boldsymbol{F}=(-2,-2,-2)$。"
+        },
+        {
+          "stepTitle": "第二步：点乘常法向化为投影圆面积",
+          "detail": "$(\\nabla\\times\\boldsymbol{F})\\cdot\\boldsymbol{n}=\\frac{-4+8-2}{\\sqrt{21}}=\\frac{2}{\\sqrt{21}}$；联立消 $z$ 得 $xOy$ 投影圆 $(x+1)^2+(y-2)^2\\le 9$（面积 $9\\pi$），且 $\\mathrm{d}S=\\sqrt{21}\\,\\mathrm{d}x\\mathrm{d}y$，故 $I=\\frac{2}{\\sqrt{21}}\\cdot\\sqrt{21}\\cdot 9\\pi=18\\pi$！"
+        }
+      ],
+      "finalAnswer": "$18\\pi$。",
+      "takeaway": "斯托克斯万能省算公式：只要 $\\Sigma$ 是平面 $Ax+By+Cz=D$（取上侧 $C>0$），直接 $\\mathrm{d}y\\mathrm{d}z=\\frac{A}{C}\\mathrm{d}x\\mathrm{d}y,\\;\\mathrm{d}z\\mathrm{d}x=\\frac{B}{C}\\mathrm{d}x\\mathrm{d}y$，根本不用开根号 $\\sqrt{21}$ 就能抵消！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-32",
+        "pdfPage": 35,
+        "itemRef": "冲刺例79"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_m1_special",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-ex-080",
+      "section": "十、【数一独有多重线面积分】例 75–80（一二型线面积分 / 格林 / 高斯 / 斯托克斯）",
+      "kind": "example",
+      "title": "【冲刺例 80】【数一】高斯公式 $+$ 奇偶对称算斜截圆柱体封闭曲面积分",
+      "examWeight": "core",
+      "problem": "（数一专项）设 $\\Omega$ 由柱面 $x^2+y^2=1$ 与平面 $z=0$ 及 $x+z=1$ 围成，$\\Sigma$ 为 $\\Omega$ 的外侧边界曲面，计算 $I=\\iint_\\Sigma 2xz\\,\\mathrm{d}y\\mathrm{d}z+xz\\cos y\\,\\mathrm{d}z\\mathrm{d}x+3yz\\sin x\\,\\mathrm{d}x\\mathrm{d}y$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：直接套高斯公式并用关于 $y$ 对称消奇项",
+          "detail": "$I=\\iiint_\\Omega(2z-xz\\sin y+3y\\sin x)\\,\\mathrm{d}V$。区域 $\\Omega:\\,x^2+y^2\\le 1,\\;0\\le z\\le 1-x$ 关于 $xOz$ 面对称（$y\\to -y$ 不变），后两项均为 $y$ 的奇函数，积分为 $0$！"
+        },
+        {
+          "stepTitle": "第二步：先对 $z$ 积分再在单位圆盘用极坐标",
+          "detail": "$I=\\iint_{x^2+y^2\\le 1}\\left(\\int_0^{1-x}2z\\,\\mathrm{d}z\\right)\\mathrm{d}\\sigma=\\iint_{x^2+y^2\\le 1}(1-2x+x^2)\\,\\mathrm{d}\\sigma=\\pi-0+\\frac{1}{2}\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^1 r^3\\,\\mathrm{d}r=\\pi+\\frac{\\pi}{4}=\\frac{5\\pi}{4}$。"
+        }
+      ],
+      "finalAnswer": "$\\frac{5\\pi}{4}$。",
+      "takeaway": "背死单位圆盘三大面积分数值：$\\iint_{D}1=\\pi$，$\\iint_D x^2=\\iint_D y^2=\\frac{\\pi}{4}$，$\\iint_D(x^2+y^2)=\\frac{\\pi}{2}$，考场直接写 $\\pi+\\frac{\\pi}{4}=\\frac{5\\pi}{4}$！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-33",
+        "pdfPage": 36,
+        "itemRef": "冲刺例80"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_sp02_m1_special",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-sp02-s-01",
+      "section": "冲刺复盘 · 高数 79 题速刷导航与标红进阶清单",
+      "kind": "summary",
+      "title": "猪狗冲刺高数 79 题分块通关策略与 6 道标红进阶题索引",
+      "examWeight": "core",
+      "overview": "本单元完整覆盖《猪狗冲刺 100 题》数一高数全部 **79 道母题**（例 1–69 与数一专项例 71–80；原书例 70 为数三经济学题已过滤）。其中原书标红的高难进阶题在高数部分共 **6 处**（例 11、24、30、40、44、55(2)、72），建议先稳刷黑色母题、再集中二刷标红进阶与数一冷门 71–74。",
+      "patterns": [
+        {
+          "typeName": "第一梯队 · 与 err-01 深度联动的概念防雷题（约 18 题）",
+          "triggers": "例 3, 7, 8, 12–15, 19, 21, 22, 35, 38, 41–44, 62, 65, 66",
+          "method": "与 `err-01` 万能反例库交叉互证：如例 22（二阶可导白送 $f'$ 连续）对照 `err-01` 例 1.5；例 73（沿抛物线 $x=y^2$ 破可微）升级 `err-01` 多元反例 3。",
+          "pitfall": "不要只记答案字母，逼自己说出每一个错项对应的极简反例。",
+          "relatedRefs": "m1-sp02-ex-012, m1-sp02-ex-022, m1-sp02-ex-065, m1-sp02-ex-073"
+        },
+        {
+          "typeName": "第二梯队 · 补齐 err-01 空白的计算与证明压轴大题（约 51 题）",
+          "triggers": "极限/渐近线（例1–6）、数列与中值证明（例9–11, 25–31）、积分解法与闸门（例32–37）、二重积分与 ODE（例45–60）、幂级数（例67–69）",
+          "method": "默认遮盖解析，动手算到底并与 SymPy 验算答案核对；重点攻克例 33（凑微分）、例 52（极坐标双次序）、例 59（ODE 稳定判据）、例 69（生成函数化 ODE）。",
+          "pitfall": "例 37(2) 换元积分限与例 67 补 $S(0)=2$ 和端点收敛域最容易失分。",
+          "relatedRefs": "m1-sp02-ex-033, m1-sp02-ex-036, m1-sp02-ex-052, m1-sp02-ex-067"
+        },
+        {
+          "typeName": "第三梯队 · 数一独有冷门（71–74）+ 多元积分（75–80）+ 标红题",
+          "triggers": "隐函数定理失效（例71）、二元泰勒（例72 标红）、傅里叶偶项（例74）、双补面高斯（例78）、斯托克斯（例79）",
+          "method": "数一高分分水岭就在此区！例 71–80 逐题亲手演算两遍，确保考场遇到任何数一专属压轴计算都能 10 分钟稳定拿满 12 分。",
+          "pitfall": "例 76 曲线积分反向下限 $\\pi\\to 0$ 与例 78 底面下侧负号务必二次核查！",
+          "relatedRefs": "m1-sp02-ex-071, m1-sp02-ex-072, m1-sp02-ex-078, m1-sp02-ex-079"
+        }
+      ],
+      "takeaway": "配合本分组的 `err-01`（易错防雷 50 题）与 `sprint-03`（线代概率冲刺 20 题），构成数一考前最后一轮 149 题全考纲闭环！",
+      "source": {
+        "book": "27猪哥&狗姐《猪狗冲刺100题（答案版）》",
+        "printedPage": "冲刺-1~33",
+        "pdfPage": 4,
+        "itemRef": "高数冲刺79题复盘导航"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    }
+  ]
+}

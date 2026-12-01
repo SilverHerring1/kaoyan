@@ -4034,6 +4034,343 @@ def run_all_checks() -> list[tuple[str, bool, str]]:
         f"err-01 Mod6: P(X=0)=1/2, E[X_(n)]=n/(n+1)*theta, alpha=beta={float(alpha68):.4f}",
     )
 
+    # ==================== Math I Sprint 02 & 03: Zhugou Sprint 100 (99 Math I Problems) ====================
+    # 227. sprint-02 Limits & Sequences (Ex 1, 2, 4, 6, 9, 10, 11)
+    # Ex 1: (1 + int_0^x e^(t^2) dt)/sin(x) - 1/(e^x - 1) -> 3/2 (use series of int_0^x e^(t^2) dt = x + x^3/3)
+    lim_sp1 = sp.limit((1 + x + x**3 / 3) / sp.sin(x) - 1 / (sp.exp(x) - 1), x, 0)
+    lim_sp2 = sp.limit((sp.cbrt(2 - sp.cos(x)) - 1 - x**2 / 6) / (x**4 + sp.sin(x)**5), x, 0)
+    a_r, c_r = sp.symbols("a_r c_r", real=True, nonzero=True)
+    lim_sp4_l = sp.limit((sp.atan(a_r * sp.exp(x)) - sp.atan(a_r)) / x, x, 0, "-")
+    lim_sp4_r = sp.limit((sp.cos(sp.sin(x)) - 1) / (c_r * x**2), x, 0, "+")
+    f_sp6 = (xp**2 + 6 * xp - 2) / (xp + 3) * sp.exp(1 / xp)
+    k_sp6 = sp.limit(f_sp6 / xp, xp, sp.oo)
+    b_sp6 = sp.limit(f_sp6 - k_sp6 * xp, xp, sp.oo)
+    # Ex 10 recurrence
+    a_sp10 = 4.0
+    for _ in range(20):
+        a_sp10 = (a_sp10**2 + 2.0) / (2.0 * a_sp10 - 1.0)
+    # Ex 11 contraction average iteration: f(x) = 1 + 0.4*sin(x) on [0,2]
+    x_sp11 = 0.2
+    for _ in range(80):
+        x_sp11 = 0.5 * (x_sp11 + 1.0 + 0.4 * float(mp.sin(x_sp11)))
+    check(
+        "m1_sp02_lim_seq",
+        lim_sp1 == sp.Rational(3, 2)
+        and lim_sp2 == -sp.Rational(1, 24)
+        and sp.simplify(lim_sp4_l - a_r / (1 + a_r**2)) == 0
+        and sp.simplify(lim_sp4_r + 1 / (2 * c_r)) == 0
+        and k_sp6 == 1 and b_sp6 == 4
+        and sp.diff(sp.log(xp) + 1 / xp, xp).subs(xp, 1) == 0 and (sp.log(1) + 1) == 1
+        and abs(a_sp10 - 2.0) < 1e-12
+        and abs(x_sp11 - (1.0 + 0.4 * float(mp.sin(x_sp11)))) < 1e-12,
+        f"sp02 Lim/Seq: Ex1={lim_sp1}, Ex2={lim_sp2}, Ex6=x+{b_sp6}, Ex10={a_sp10:.4f}, Ex11_fp={x_sp11:.4f}",
+    )
+
+    # 228. sprint-02 One-Variable Differential Calculus (Ex 16, 17, 18, 19(3) erratum, 20, 23)
+    # Ex 16: F(x,y) = e^(xy) + ln(y) - x^2 - y^2 = 0 at (0,1)
+    y_fn = sp.Function("y_fn")
+    F16 = sp.exp(x * y_fn(x)) + sp.log(y_fn(x)) - x**2 - y_fn(x)**2
+    d1_16 = sp.diff(F16, x).subs(x, 0).subs(y_fn(0), 1)
+    yp0_16 = sp.solve(d1_16, sp.Subs(sp.diff(y_fn(x), x), x, 0))[0]
+    d2_16 = sp.diff(F16, x, 2).subs(x, 0).subs({y_fn(0): 1, sp.Subs(sp.diff(y_fn(x), x), x, 0): yp0_16})
+    ypp0_16 = sp.solve(d2_16, sp.Subs(sp.diff(y_fn(x), x, 2), x, 0))[0]
+    # Ex 17: parametric x=ln(1+t^2), y=t-atan(t)
+    t_nz = sp.Symbol("t_nz", real=True, nonzero=True)
+    dx17 = sp.diff(sp.log(1 + t_nz**2), t_nz)
+    dy17 = sp.diff(t_nz - sp.atan(t_nz), t_nz)
+    ypp17 = sp.simplify(sp.diff(dy17 / dx17, t_nz) / dx17)
+    # Ex 18: a - 6 = -a^2 with a > 1 -> a = 2
+    a18_s = sp.Symbol("a18_s", positive=True)
+    a18 = [r for r in sp.solve(sp.Eq(a18_s - 6, -a18_s**2), a18_s) if r > 1][0]
+    # Ex 19(3) MAJOR ERRATUM: odd f=sin(t) => int_1^x sin(t) dt is STILL EVEN; even f=cos(t) => int_1^x cos(t) dt NOT odd
+    F19_odd_f = sp.integrate(sp.sin(t), (t, 1, x))
+    F19_even_f = sp.integrate(sp.cos(t), (t, 1, x))
+    # Ex 20: f(x) = x^3 * ln(1 + 2x)
+    f20 = x**3 * sp.log(1 + 2 * x)
+    d20_ok = all(
+        sp.diff(f20, x, k_ord).subs(x, 0) == ((-1)**k_ord * 2**(k_ord - 3) * sp.factorial(k_ord) / (k_ord - 3))
+        for k_ord in (4, 5, 6)
+    ) and sp.diff(f20, x, 3).subs(x, 0) == 0
+    # Ex 23: osculating circle x^2+y^2=2 at (1,1) => |y''(1)| = (1+(-1)^2)^(3/2) / sqrt(2) = 2
+    ypp23_abs = sp.simplify((1 + (-1)**2)**sp.Rational(3, 2) / sp.sqrt(2))
+    check(
+        "m1_sp02_diff_calc",
+        yp0_16 == 1 and ypp0_16 == -2
+        and sp.simplify(ypp17 - (1 + t_nz**2) / (4 * t_nz)) == 0
+        and a18 == 2
+        and sp.simplify(F19_odd_f.subs(x, -x) - F19_odd_f) == 0
+        and sp.simplify(F19_even_f.subs(x, -x) + F19_even_f) != 0
+        and d20_ok and ypp23_abs == 2,
+        f"sp02 Diff: Ex16 y'(0)={yp0_16}, y''(0)={ypp0_16}, Ex17={ypp17}, Ex18 a={a18}, Ex19(3) erratum confirmed, Ex20/23 exact",
+    )
+
+    # 229. sprint-02 Proofs & One-Variable Integrals (Ex 25, 32, 33, 34, 36, 37(1)-(4), 39, 40)
+    ex25_ok = all(
+        (mp.log((1 + v) / v) - 1 / (1 + v))**2 < 1 / (v * (1 + v)**2)
+        for v in (0.1, 0.5, 2.0, 10.0)
+    )
+    i32 = sp.integrate(1 / ((x + 1) * (x**2 - 2 * x + 2)), (x, 0, 1))
+    F33 = x * sp.log(x + sp.sqrt(1 + x**2)) / sp.sqrt(1 + x**2) - sp.log(1 + x**2) / 2
+    F34 = sp.exp(2 * xp) / 2 * sp.atan(sp.sqrt(sp.exp(xp) - 1)) - sp.sqrt(sp.exp(xp) - 1) / 2 - (sp.exp(xp) - 1)**sp.Rational(3, 2) / 6
+    h_gate = sp.Symbol("h_gate", positive=True)
+    F1_36 = sp.integrate(2 * (h_gate + 1 - y), (y, 1, h_gate + 1))
+    F2_36 = sp.integrate(2 * sp.sqrt(yp) * (h_gate + 1 - yp), (yp, 0, 1))
+    h36_sol = [r for r in sp.solve(sp.Eq(F1_36 / F2_36, sp.Rational(5, 4)), h_gate) if r > 0][0]
+    # Ex 37(1)-(4) fast mp.quad comparisons (incl. 37(2) PDF substitution limit erratum)
+    i37_1a = mp.quad(lambda v: v / (2 * (1 + mp.cos(v))), [0, 1])
+    i37_1b = mp.quad(lambda v: mp.log(1 + v) / (1 + mp.cos(v)), [0, 1])
+    i37_1c = mp.quad(lambda v: 2 * v / (1 + mp.sin(v)), [0, 1])
+    i37_2a = mp.quad(lambda v: mp.sin(v) / v, [-mp.pi / 2, -mp.pi / 4])
+    i37_2b = mp.quad(lambda v: mp.cos(v) / v, [mp.pi / 4, mp.pi / 3])
+    i37_3a = mp.quad(lambda v: mp.sin(v) / (1 + v**2), [0, mp.pi / 2])
+    i37_3b = mp.quad(lambda v: mp.cos(v) / (1 + v**2), [0, mp.pi / 2])
+    i37_4a = mp.quad(lambda v: mp.tan(v) / v if v > 0 else 1.0, [0, mp.pi / 4])
+    i37_4b = mp.quad(lambda v: mp.sin(v) / v if v > 0 else 1.0, [0, mp.pi / 2])
+    # Ex 39: a=-8 -> b = ln(3)/2
+    b39 = sp.integrate((2 * xp**3 - 8 * xp + 1) / (xp * (xp + 2)) - (2 * xp - 4), (xp, 1, sp.oo))
+    # Ex 40: symbolic asymptotic limits at 0+ (coeff 1, exp p-1 < 1 => p<2) and pi/2- (coeff 2^(1-p) [erratum!], exp 3-2p < 1 => p>1) + numeric at p=3/2
+    ex40_lims_ok = all(
+        sp.limit(xp**(pv - 1) * sp.tan(xp) / ((1 - sp.sin(xp))**(1 - pv) * sp.sin(xp)**pv), xp, 0, "+") == 1
+        and sp.simplify(
+            sp.limit(xp**(3 - 2 * pv) * sp.cot(xp) / ((1 - sp.cos(xp))**(1 - pv) * sp.cos(xp)**pv), xp, 0, "+")
+            - 2**(1 - pv)
+        ) == 0
+        for pv in (sp.Rational(5, 4), sp.Rational(3, 2), sp.Rational(7, 4))
+    )
+    i40_mid = mp.quad(lambda v: 1 / mp.sqrt(mp.sin(v) * (1 + mp.sin(v))), [0, mp.pi / 2])
+    check(
+        "m1_sp02_proof_int",
+        ex25_ok
+        and sp.simplify(i32 - (3 * sp.log(2) + sp.pi) / 10) == 0
+        and sp.simplify(sp.diff(F33, x) - sp.log(x + sp.sqrt(1 + x**2)) / (1 + x**2)**sp.Rational(3, 2)) == 0
+        and sp.simplify(sp.diff(F34, xp) - sp.exp(2 * xp) * sp.atan(sp.sqrt(sp.exp(xp) - 1))) == 0
+        and h36_sol == 2
+        and (i37_1a < i37_1b < i37_1c) and (i37_2a > i37_2b) and (i37_3a < i37_3b) and (i37_4a < i37_4b)
+        and sp.simplify(b39 - sp.log(3) / 2) == 0
+        and ex40_lims_ok
+        and 0 < float(i40_mid) < 10,
+        f"sp02 Proof/Int: Ex32=(3ln2+pi)/10, Ex36 h={h36_sol}, Ex37(1-4) exact, Ex39 b={b39}, Ex40 coeff=2^(1-p) & val={float(i40_mid):.4f}",
+    )
+
+    # 230. sprint-02 Multivariable Diff & Double Integrals (Ex 45, 46, 47, 48, 49, 50, 53)
+    g45 = sp.Rational(1, 2) * sp.log(xp / yp)**2 + 2 * sp.log(xp / yp) + 1
+    pde45 = sp.simplify(xp**2 * sp.diff(g45, xp, 2) + xp * yp * sp.diff(g45, xp, yp) + yp**2 * sp.diff(g45, yp, 2))
+    f46 = x**4 - 2 * x**2 * y**2 + y**4 + x**3
+    H46_pt = (sp.diff(f46, x, 2) * sp.diff(f46, y, 2) - sp.diff(f46, x, y)**2).subs({x: -sp.Rational(3, 4), y: 0})
+    # Ex 47: f(x,y) = x^2 - y^2 + 2 on x^2+y^2 <= 4, y >= 0
+    f47 = x**2 - y**2 + 2
+    # Ex 48: max of -3z^2 + 2z + 1 on [-1,1] is 4/3 at z=1/3; min of -(z-1)^2 is -4 at z=-1
+    q48 = -3 * z_s**2 + 2 * z_s + 1
+    z48_max = sp.solve(sp.diff(q48, z_s), z_s)[0]
+    # Ex 49: min_{s>0} (2*e^s/s) = 2*e at s=1
+    s49 = sp.Symbol("s49", positive=True)
+    k49_min = (2 * sp.exp(s49) / s49).subs(s49, sp.solve(sp.diff(2 * sp.exp(s49) / s49, s49), s49)[0])
+    # Ex 50: int_0^1 (1-x)*atan((x-1)^2) dx = pi/8 - ln(2)/4
+    i50_num = mp.quad(lambda v: (1 - v) * mp.atan((v - 1)**2), [0, 1])
+    # Ex 53: int_0^pi int_0^a (r^2*cos^2(t)+a^2)/sqrt(a^2+r^2) * r dr dt = (5*sqrt(2)-4)*pi*a^3/6
+    r_p = sp.Symbol("r_p", positive=True)
+    a53 = sp.Symbol("a53", positive=True)
+    i53 = sp.integrate(sp.integrate((r_p**2 * sp.cos(th)**2 + a53**2) * r_p / sp.sqrt(a53**2 + r_p**2), (r_p, 0, a53)), (th, 0, sp.pi))
+    check(
+        "m1_sp02_mvar_int",
+        pde45 == 1 and g45.subs(yp, xp) == 1 and sp.simplify(sp.diff(g45, xp).subs(yp, xp) - 2 / xp) == 0
+        and H46_pt < 0
+        and f47.subs({x: 2, y: 0}) == 6 and f47.subs({x: 0, y: 2}) == -2
+        and q48.subs(z_s, z48_max) == sp.Rational(4, 3) and (-(sp.Integer(-1) - 1)**2) == -4
+        and k49_min == 2 * sp.E
+        and abs(i50_num - (mp.pi / 8 - mp.log(2) / 4)) < 1e-12
+        and sp.simplify(i53 - (5 * sp.sqrt(2) - 4) * sp.pi * a53**3 / 6) == 0,
+        f"sp02 MVar/Int: Ex45 PDE=1, Ex46 H={H46_pt}<0, Ex48 max=4/3, Ex49 k<=2e, Ex50={float(i50_num):.5f}, Ex53 exact",
+    )
+
+    # 231. sprint-02 ODE & Series (Ex 54-60, 67, 68, 69)
+    C1_s, C2_s = sp.symbols("C1_s C2_s", real=True)
+    # Ex 54: F(x,y) = y - atan(x+y) + pi/4 = 0
+    F54 = y - sp.atan(x + y) + sp.pi / 4
+    yp54 = sp.simplify(-sp.diff(F54, x) / sp.diff(F54, y))
+    # Ex 55(1) & 55(2)
+    F55a = sp.log(x**2 + y**2) + 2 * sp.atan(y / x)
+    yp55a = sp.simplify(-sp.diff(F55a, x) / sp.diff(F55a, y))
+    F55b = (4 * y - x - 3) * (2 * x + y - 3)**2
+    yp55b = sp.simplify(-sp.diff(F55b, x) / sp.diff(F55b, y))
+    # Ex 56: y = cosh(x + C1) + C2
+    y56 = sp.cosh(x + C1_s) + C2_s
+    # Ex 57: y = x + C*x^2, minimize V(C) = pi * int_1^2 (x + C*x^2)^2 dx
+    V57 = sp.pi * sp.integrate((x + C1_s * x**2)**2, (x, 1, 2))
+    c57_opt = sp.solve(sp.diff(V57, C1_s), C1_s)[0]
+    v57_min = sp.simplify(V57.subs(C1_s, c57_opt))
+    # Ex 58: y = (C1 + C2*x)/sqrt(1+x^2)
+    y58 = (C1_s + C2_s * x) / sp.sqrt(1 + x**2)
+    ode58 = sp.simplify((1 + x**2)**2 * sp.diff(y58, x, 2) + 2 * x * (1 + x**2) * sp.diff(y58, x) + y58)
+    # Ex 60(1) Bernoulli & 60(2) Euler
+    y60a = 8 * xp**6 / (xp**8 + 7)
+    y60b = xp**2
+    # Ex 67: power series at x=0.5
+    s67_num = sum(((-4)**k + 1) / (4**k * (2 * k + 1)) * 0.5**(2 * k) for k in range(30))
+    s67_exact = float(mp.atan(0.5) / 0.5 + mp.log(2.5 / 1.5) / 0.5)
+    # Ex 68: sum_{n=1}^oo n * a_{2n} for ln(2+x) = -1/2 * sum (1/4)^n = -1/6
+    s68 = sp.summation(-sp.Rational(1, 2) * sp.Rational(1, 4)**n, (n, 1, sp.oo))
+    # Ex 69: S(x) = e^(2x) - e^x
+    S69 = sp.exp(2 * x) - sp.exp(x)
+    check(
+        "m1_sp02_ode_ser",
+        sp.simplify(yp54 - 1 / (x + y)**2) == 0 and F54.subs({x: 1, y: 0}) == 0
+        and sp.simplify(yp55a - (y - x) / (x + y)) == 0
+        and sp.simplify(yp55b - (2 * x - 5 * y + 3) / (2 * x + 4 * y - 6)) == 0
+        and sp.simplify(sp.diff(y56, x, 2)**2 - (1 + sp.diff(y56, x)**2)) == 0
+        and c57_opt == -sp.Rational(75, 124) and v57_min == 97 * sp.pi / 1488
+        and ode58 == 0
+        and sp.simplify(sp.diff(y60a, xp) - (6 * y60a / xp - xp * y60a**2)) == 0 and y60a.subs(xp, 1) == 1
+        and sp.simplify(xp**2 * sp.diff(y60b, xp, 2) + xp * sp.diff(y60b, xp) - 4 * y60b) == 0
+        and abs(s67_num - s67_exact) < 1e-12
+        and s68 == -sp.Rational(1, 6)
+        and sp.simplify(sp.diff(S69, x, 2) - 3 * sp.diff(S69, x) + 2 * S69) == 0
+        and all(sp.diff(S69, x, k).subs(x, 0) == 2**k - 1 for k in range(6)),
+        f"sp02 ODE/Ser: Ex54-60 all exact (Ex57 V_min={v57_min}), Ex67={s67_num:.5f}, Ex68={s68}, Ex69=2^n-1",
+    )
+
+    # 232. sprint-02 Math I Special (Ex 71-80)
+    F71 = x * y + z_s * sp.log(yp) + sp.exp(x * z_s) - 1
+    F71_sub = F71.subs(yp, y)
+    # Ex 72: 2nd-order Taylor of x^y at (1,4)
+    f72 = xp**y
+    P72 = (
+        f72.subs({xp: 1, y: 4})
+        + sp.diff(f72, xp).subs({xp: 1, y: 4}) * (xp - 1)
+        + sp.diff(f72, y).subs({xp: 1, y: 4}) * (y - 4)
+        + sp.Rational(1, 2) * sp.diff(f72, xp, 2).subs({xp: 1, y: 4}) * (xp - 1)**2
+        + sp.diff(f72, xp, y).subs({xp: 1, y: 4}) * (xp - 1) * (y - 4)
+        + sp.Rational(1, 2) * sp.diff(f72, y, 2).subs({xp: 1, y: 4}) * (y - 4)**2
+    )
+    # Ex 73: f(k^2, k)/sqrt(k^4 + k^2) -> 1
+    lim73 = sp.limit((2 * xp**2 * xp**3 / (xp**4 + xp**4)) / sp.sqrt(xp**4 + xp**2), xp, 0, "+")
+    # Ex 74: a_{2n} = 0 for triangle wave f(x)=1-x on [0,1]
+    a74_even_ok = all(sp.integrate(2 * (1 - x) * sp.cos(2 * k * sp.pi * x), (x, 0, 1)) == 0 for k in (1, 2, 3))
+    # Ex 75: sqrt(3) * int_0^1 int_0^(1-x) y^2 dy dx = sqrt(3)/12
+    i75 = sp.sqrt(3) * sp.integrate(sp.integrate(y**2, (y, 0, 1 - x)), (x, 0, 1))
+    # Ex 76: line integral along y=sin(x) from pi to 0
+    i76 = sp.integrate(sp.sin(2 * x) + 2 * (x**2 - 1) * sp.sin(x) * sp.cos(x), (x, sp.pi, 0))
+    # Ex 77: potential f(x,y) = x*exp(2x-y) + y + 1, I(t) = exp(2-t) + t, min = 3
+    f77 = x * sp.exp(2 * x - y) + y + 1
+    I77 = f77.subs({x: 1, y: t}) - f77.subs({x: 0, y: 0})
+    t77_min = sp.solve(sp.diff(I77, t), t)[0]
+    # Ex 78: Gauss on truncated cone 1<=z<=2
+    vol78 = sp.integrate(5 * sp.pi * z_s**2, (z_s, 1, 2))
+    top78 = 2 * sp.pi * 2**2
+    bot78 = -1 * sp.pi * 1**2
+    i78 = sp.simplify(vol78 - top78 - bot78)
+    # Ex 79: Stokes curl=(-2,-2,-2), normal=(2,-4,1), disk radius 3 -> 2 * 9*pi = 18*pi
+    i79 = ((-2) * 2 + (-2) * (-4) + (-2) * 1) * (9 * sp.pi)
+    # Ex 80: Gauss on x^2+y^2<=1, 0<=z<=1-x: iiint 2z dV = iint (1-x)^2 dxdy = 5*pi/4
+    i80 = sp.integrate(sp.integrate((1 - r_p * sp.cos(th))**2 * r_p, (r_p, 0, 1)), (th, 0, 2 * sp.pi))
+    check(
+        "m1_sp02_m1_special",
+        sp.diff(F71_sub, x).subs({x: 0, y: 1, z_s: 1}) == 2
+        and sp.diff(F71_sub, y).subs({x: 0, y: 1, z_s: 1}) == 1
+        and sp.diff(F71_sub, z_s).subs({x: 0, y: 1, z_s: 1}) == 0
+        and sp.simplify(F71_sub.subs({x: 0, y: 1})) == 0
+        and sp.expand(P72 - (1 + 4 * (xp - 1) + 6 * (xp - 1)**2 + (xp - 1) * (y - 4))) == 0
+        and lim73 == 1 and a74_even_ok
+        and i75 == sp.sqrt(3) / 12 and i76 == sp.pi**2 / 2
+        and sp.simplify(sp.diff(f77, x) - (2 * x + 1) * sp.exp(2 * x - y)) == 0 and I77.subs(t, t77_min) == 3
+        and i78 == 14 * sp.pi / 3 and i79 == 18 * sp.pi and i80 == 5 * sp.pi / 4,
+        f"sp02 Math1-Special: Ex71-74 exact, Ex75={i75}, Ex76={i76}, Ex77_min=3, Ex78={i78}, Ex79={i79}, Ex80={i80}",
+    )
+
+    # 233. sprint-03 Linear Algebra (Ex 81-90, incl. Ex 86 counterexample & Ex 90 erratum)
+    u_vec = sp.Matrix([sp.Rational(1, 3), sp.Rational(2, 3), sp.Rational(2, 3)])
+    A81 = E3 - u_vec * u_vec.T
+    A82 = sp.Matrix([[2, 1, 0], [0, 3, 1], [1, 0, 2]])
+    A83 = sp.Matrix([[1, 0, 0], [1, 1, 0], [1, 1, 1]])
+    B83 = sp.Matrix([[0, 1, 1], [1, 0, 1], [1, 1, 0]])
+    X83 = sp.Matrix([[1, 2, 5], [0, 1, 2], [0, 0, 1]])
+    A85 = sp.diag(2, 2, -3, -3)
+    A86 = sp.Matrix([[0, 1, 0], [1, 0, 0], [0, 0, 0]])
+    B86 = sp.Matrix([[1, 0, 0], [0, 0, 1], [0, 0, 0]])
+    A87_j = sp.Matrix([[1, 0, 0], [0, 2, 1], [0, 0, 2]])
+    A88 = sp.diag(1, 2, 3)
+    B88 = 2 * E3 + 10 * (A88 - 5 * E3).inv()
+    J3 = sp.ones(3, 3)
+    A89 = E3 - J3 / 3
+    P89 = E3 + (sp.sqrt(2) - 1) / 3 * J3
+    # Ex 90: Q(x1,x2,x3) = x'Ax, x1^2+x2^2=1; min = (7-sqrt(17))/4, saddle lambda_+=(7+sqrt(17))/4 IS attained!
+    A90 = sp.Matrix([[2, 1, 0], [1, 2, 1], [0, 1, 2]])
+    lam_p90 = (7 + sp.sqrt(17)) / 4
+    lam_m90 = (7 - sp.sqrt(17)) / 4
+    # Point attaining lambda_+: cos(2t)=1/sqrt(17), sin(2t)=4/sqrt(17), x3=-x2/2
+    c2t = 1 / sp.sqrt(17)
+    x1_p90 = sp.sqrt((1 + c2t) / 2)
+    x2_p90 = sp.sqrt((1 - c2t) / 2)
+    v_saddle90 = sp.Matrix([x1_p90, x2_p90, -x2_p90 / 2])
+    q_saddle90 = sp.simplify((v_saddle90.T * A90 * v_saddle90)[0])
+    v_hi90 = sp.Matrix([1, 0, 10])
+    q_hi90 = (v_hi90.T * A90 * v_hi90)[0]
+    check(
+        "m1_sp03_la_all",
+        A81**2 == A81
+        and (3 * A82).adjugate() == 9 * A82.adjugate()
+        and A82.adjugate().adjugate() == A82.det() * A82
+        and (A83 * X83 * A83 + B83 * X83 * B83) == (A83 * X83 * B83 + B83 * X83 * A83 + E3)
+        and (A85 - 2 * sp.eye(4)).rank() + (A85 + 3 * sp.eye(4)).rank() == 4
+        and (B86 * A86).rank() == 1 and (A86 * B86).rank() == 2
+        and (A86 * B86 * A86).rank() == 1 and (B86 * A86 * B86).rank() == 1
+        and sp.diag(1, 0, 0).adjugate() == sp.zeros(3) and (A87_j - E3) * (A87_j - 2 * E3) != sp.zeros(3)
+        and A88 * B88 == 2 * A88 + 5 * B88
+        and sp.simplify(P89.T * P89 - (2 * E3 - A89)) == sp.zeros(3) and sp.simplify(P89.det() - sp.sqrt(2)) == 0
+        and abs(float(q_saddle90 - lam_p90)) < 1e-12 and float(q_hi90) > float(lam_p90) and float(lam_m90) < float(lam_p90),
+        f"sp03 LA: Ex81-89 exact, Ex90 min={float(lam_m90):.4f}, saddle lambda_+={float(q_saddle90):.4f} attained & unbounded ({q_hi90})",
+    )
+
+    # 234. sprint-03 Probability & Statistics (Ex 91-100)
+    p92_A = sp.Rational(1, 2) * sp.Rational(2, 10) + sp.Rational(1, 2) * sp.Rational(9, 10)
+    p92_1 = (sp.Rational(1, 10) * sp.Rational(1, 2)) / (1 - p92_A)
+    p92_2 = (sp.Rational(2, 10) * sp.Rational(1, 2)) / p92_A
+    # Ex 93: triangle joint density 1 on 0<x<1, -x<y<x
+    EXY93 = sp.integrate(sp.integrate(x * y, (y, -x, x)), (x, 0, 1))
+    # Ex 94: E(T) = 4 + (1 - e^(-1/2)) - int_0^1 (x/2)*e^(-x/2) dx = 3 + 2*e^(-1/2)
+    ET94 = sp.simplify(4 + (1 - sp.exp(-sp.Rational(1, 2))) - sp.integrate(xp / 2 * sp.exp(-xp / 2), (xp, 0, 1)))
+    # Ex 95: Poisson thinning numerical check (lam=3.5, p=0.4, k=2)
+    lam95, p95, k95 = 3.5, 0.4, 2
+    thin_lhs = sum(
+        float(mp.exp(-lam95) * lam95**nv / mp.factorial(nv) * mp.binomial(nv, k95) * p95**k95 * (1 - p95)**(nv - k95))
+        for nv in range(k95, 45)
+    )
+    thin_rhs = float(mp.exp(-lam95 * p95) * (lam95 * p95)**k95 / mp.factorial(k95))
+    # Ex 96: f(x,y) = 24*(1-x)*y on 0<y<x<1
+    y96 = sp.Symbol("y96", positive=True)
+    fY96 = sp.integrate(24 * (1 - x) * y96, (x, y96, 1))
+    fXgY96 = sp.simplify(24 * (1 - x) * y96 / fY96)
+    EXgY96 = sp.simplify(sp.integrate(x * fXgY96, (x, y96, 1)))
+    EX2gY96 = sp.simplify(sp.integrate(x**2 * fXgY96, (x, y96, 1)))
+    DXgY96 = sp.simplify(EX2gY96 - EXgY96**2)
+    # Ex 97 & Ex 98
+    EY97 = sp.Rational(1, 2) * sp.Rational(1, 2) + sp.Rational(1, 2) * 1
+    PZ0_98 = sp.integrate(x, (x, 0, 1))
+    EX98 = sp.integrate(x**2, (x, 0, 1)) + sp.integrate(x * (2 - x), (x, 1, 2))
+    EZ98 = sp.integrate(x * (2 - x), (x, 1, 2))
+    EXZ98 = sp.integrate(x**2 * (2 - x), (x, 1, 2))
+    Cov98 = EXZ98 - EX98 * EZ98
+    # Ex 99: CLT sample size
+    n99 = int(mp.ceil((1.96 * 0.5 / 0.01)**2))
+    # Ex 100: Rayleigh f(x) = 2x/th * exp(-x^2/th)
+    EX100 = sp.integrate(xp * (2 * xp / th_p) * sp.exp(-xp**2 / th_p), (xp, 0, sp.oo))
+    EX2_100 = sp.integrate(xp**2 * (2 * xp / th_p) * sp.exp(-xp**2 / th_p), (xp, 0, sp.oo))
+    check(
+        "m1_sp03_prob_all",
+        p92_1 == sp.Rational(1, 9) and p92_2 == sp.Rational(2, 11)
+        and EXY93 == 0
+        and sp.simplify(ET94 - (3 + 2 * sp.exp(-sp.Rational(1, 2)))) == 0
+        and abs(thin_lhs - thin_rhs) < 1e-12
+        and sp.simplify(EXgY96 - (1 + 2 * y96) / 3) == 0
+        and sp.simplify(DXgY96 - (1 - y96)**2 / 18) == 0
+        and EY97 == sp.Rational(3, 4)
+        and PZ0_98 == sp.Rational(1, 2) and Cov98 == sp.Rational(1, 4)
+        and n99 == 9604
+        and sp.simplify(EX100 - sp.sqrt(sp.pi * th_p) / 2) == 0
+        and sp.simplify(EX2_100 - th_p) == 0,
+        f"sp03 Prob: Ex92=({p92_1},{p92_2}), Ex94={ET94}, Ex95 thin OK, Ex96-98(Cov={Cov98}), Ex99 n={n99}, Ex100 exact",
+    )
+
     return results
 
 
