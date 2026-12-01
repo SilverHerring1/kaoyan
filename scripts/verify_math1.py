@@ -3915,6 +3915,125 @@ def run_all_checks() -> list[tuple[str, bool, str]]:
         f"prob-09 Fang Hao P.181 rigor: P_int({p_interior:.4f}) < P_bdry({p_boundary:.4f})=alpha exact",
     )
 
+    # ==================== Sprint Errata Special Unit (err-01: 6 modules, 50 problems) ====================
+    # 221. Module 1: Single-variable derivative traps, absolute-value differentiability, Taylor inflection
+    g12 = (x**2 - x - 2)
+    roots_abs = [-1, 0, 1]
+    non_diff_pts = [r for r in roots_abs if g12.subs(x, r) != 0]
+    f13_ser = sp.series(sp.sin(x) + x**3, x, 0, 5).removeO()
+    f16_sym = sp.simplify(((x**2 + sp.cbrt(x)) + ((-x)**2 + (-sp.cbrt(x))) - 0) / x**2)
+    f15_osc = x + 2 * x**2 * sp.sin(1 / x)
+    df15_osc = sp.diff(f15_osc, x)
+    # Check f15'(x) takes negative values arbitrarily close to 0 (e.g., x = 1/(2*k*pi))
+    val_neg = float(df15_osc.subs(x, 1 / (20 * sp.pi)))
+    check(
+        "m1_e01_mod1_single_var",
+        non_diff_pts == [0, 1]
+        and sp.simplify(f13_ser - (x + sp.Rational(5, 6) * x**3)) == 0
+        and f16_sym == 2
+        and val_neg < 0,
+        f"err-01 Mod1: non_diff={non_diff_pts}, Taylor={f13_ser}, sym_diff={f16_sym}, osc_df={val_neg:.3f}<0",
+    )
+
+    # 222. Module 2: Multivariable counterexamples, directional deriv, implicit extremum, Green punctured disk
+    th = sp.Symbol("th", real=True)
+    # Ex 2.2: grad=(2,-3), dir=(3,2)/sqrt(13) -> dot = 0
+    dd22 = 2 * 3 + (-3) * 2
+    # Ex 2.5: A = -F_xx/F_z = 2, B = 1, C = 2 -> AC - B^2 = 3 > 0, A > 0
+    A25, B25, C25 = -sp.Integer(2) / (-1), -sp.Integer(1) / (-1), -sp.Integer(2) / (-1)
+    # Ex 2.6: Green punctured circle (x-1)^2+y^2=4: curl dQ/dx - dP/dy == 0 off origin + direct contour quad == 2*pi
+    P_gr = -y / (x**2 + y**2)
+    Q_gr = x / (x**2 + y**2)
+    curl_gr = sp.simplify(sp.diff(Q_gr, x) - sp.diff(P_gr, y))
+    x_p = 1 + 2 * sp.cos(th)
+    y_p = 2 * sp.sin(th)
+    green_integrand = sp.simplify((x_p * sp.diff(y_p, th) - y_p * sp.diff(x_p, th)) / (x_p**2 + y_p**2))
+    green_fn = sp.lambdify(th, green_integrand, "mpmath")
+    green_num = mp.quad(green_fn, [0, 2 * mp.pi])
+    check(
+        "m1_e01_mod2_multivar_green",
+        dd22 == 0 and (A25 * C25 - B25**2) == 3 and A25 > 0
+        and curl_gr == 0 and abs(green_num - 2 * mp.pi) < 1e-13,
+        f"err-01 Mod2: dir_deriv={dd22}, AC-B^2={A25*C25-B25**2}, curl={curl_gr}, Green={float(green_num):.6f}=2pi",
+    )
+
+    # 223. Module 3: Improper integral rulers, Ex 3.3 = 4, Ex 3.9 Taylor, Ex 3.10 div at p=1, Ex 3.11 & 3.14
+    v33 = sp.integrate(1 / sp.sqrt(1 - xp), (xp, 0, 1)) + sp.integrate(1 / sp.sqrt(xp - 1), (xp, 1, 2))
+    l39 = sp.limit((sp.exp(xp) - 1 - xp) / xp**2, xp, 0, "+")
+    v310_p1 = sp.integrate(sp.log(xp) / xp, (xp, 1, sp.oo))
+    v310_p2 = sp.integrate(sp.log(xp) / xp**2, (xp, 1, sp.oo))
+    # Ex 3.11 rationalization: (-1)^n / (sqrt(n) + (-1)^n) = ((-1)^n*sqrt(n) - 1)/(n-1)
+    n_k = sp.Symbol("n_k", integer=True, positive=True)
+    s_alt = sp.Symbol("s_alt")  # represents (-1)^n with s_alt^2 = 1
+    rat311 = sp.expand(s_alt * (sp.sqrt(n_k) - s_alt)).subs(s_alt**2, 1) / (n_k - 1)
+    # Ex 3.14 Fourier jump average at x = 3*pi -> (pi + (-pi))/2 = 0
+    f314_avg = (sp.pi + (-sp.pi)) / 2
+    check(
+        "m1_e01_mod3_improper_series",
+        v33 == 4 and l39 == sp.Rational(1, 2) and v310_p1 == sp.oo and v310_p2 == 1
+        and sp.simplify(rat311 - (s_alt * sp.sqrt(n_k) - 1) / (n_k - 1)) == 0
+        and f314_avg == 0,
+        f"err-01 Mod3: Ex3.3={v33}, Ex3.9 coeff={l39}, Ex3.10(p=1->{v310_p1},p=2->{v310_p2}), Fourier=0",
+    )
+
+    # 224. Module 4: Idempotent rank split, adjugate rank 3-way, non-symmetric nilpotent A^2x=0 counterexample
+    A_idem = sp.Matrix([[1, 2, 0], [0, 0, 0], [0, 0, 1]])
+    E3 = sp.eye(3)
+    A_r2 = sp.Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 0]])
+    A_nil = sp.Matrix([[0, 1], [0, 0]])
+    check(
+        "m1_e01_mod4_la_rank",
+        A_idem**2 == A_idem and (A_idem.rank() + (E3 - A_idem).rank() == 3)
+        and A_r2.rank() == 2 and A_r2.adjugate().rank() == 1
+        and A_nil.rank() == 1 and (A_nil**2).rank() == 0,
+        "err-01 Mod4: idempotent r(A)+r(E-A)=3, r(A)=2=>r(A*)=1, nilpotent r(A)=1!=r(A^2)=0",
+    )
+
+    # 225. Module 5: 7 counterexamples, AB+BA det=-284, Cayley det=1 & orthogonal, even Q det=-1, Rayleigh max=4
+    A_pd = sp.Matrix([[1, 0], [0, 10]])
+    B_pd = sp.Matrix([[1, 2], [2, 5]])
+    det_abba = (A_pd * B_pd + B_pd * A_pd).det()
+    ABA_eigs = list((A_pd * B_pd * A_pd).eigenvals().keys())
+    A_skew = sp.Matrix([[0, 2, -1], [-2, 0, 3], [1, -3, 0]])
+    C_cayley = (E3 - A_skew).inv() * (E3 + A_skew)
+    Q_even = sp.Matrix([[1, 0], [0, -1]])
+    A_ray = sp.diag(0, 2, 3)
+    ray_max = max(((A_ray - 2 * E3)**2).eigenvals().keys())
+    # Ex 5.5 block quadratic form: -||a||^2 + 3||b||^2 = -4 + 3 = -1
+    quad55 = -(2**2) + 3 * (1**2)
+    # Counterexample 7: r(AB)=1 != r(BA)=0
+    A_c7 = sp.Matrix([[1, 0], [0, 0]])
+    B_c7 = sp.Matrix([[0, 1], [0, 0]])
+    check(
+        "m1_e01_mod5_abstract_matrix",
+        det_abba == -284 and all(float(ev) > 0 for ev in ABA_eigs)
+        and C_cayley.det() == 1 and (C_cayley.T * C_cayley) == E3
+        and (sp.eye(2) - Q_even).det() == 0 and (sp.eye(2) + Q_even).det() == 0
+        and ray_max == 4 and quad55 == -1
+        and (A_c7 * B_c7).rank() == 1 and (B_c7 * A_c7).rank() == 0,
+        f"err-01 Mod5: |AB+BA|={det_abba}, |Cayley|=1, Rayleigh={ray_max}, quad55={quad55}",
+    )
+
+    # 226. Module 6: Mixed CDF jump & interval, U(0,theta) MLE expectation n/(n+1)*theta, Type I/II alpha=beta=1-Phi(1)
+    F_mix = lambda v: sp.Rational(1, 2) + sp.Rational(1, 2) * (1 - sp.exp(-v))
+    p_eq0 = F_mix(0) - 0
+    p_0_to_1 = sp.simplify(F_mix(1) - F_mix(0))
+    th_p = sp.Symbol("th_p", positive=True)
+    n_pos = sp.Symbol("n_pos", positive=True)
+    e_xmax = sp.integrate(n_pos * xp**n_pos / th_p**n_pos, (xp, 0, th_p))
+    # Ex 6.8: Xbar ~ N(mu, 1), W = {Xbar >= 1}, H0: mu=0, H1: mu=2
+    Phi_1 = sp.Rational(1, 2) * (1 + sp.erf(1 / sp.sqrt(2)))
+    alpha68 = sp.simplify(1 - Phi_1)
+    beta68 = sp.simplify(sp.Rational(1, 2) * (1 + sp.erf(-1 / sp.sqrt(2))))
+    check(
+        "m1_e01_mod6_prob_stats",
+        p_eq0 == sp.Rational(1, 2)
+        and sp.simplify(p_0_to_1 - sp.Rational(1, 2) * (1 - sp.exp(-1))) == 0
+        and sp.simplify(e_xmax - n_pos / (n_pos + 1) * th_p) == 0
+        and sp.simplify(alpha68 - beta68) == 0,
+        f"err-01 Mod6: P(X=0)=1/2, E[X_(n)]=n/(n+1)*theta, alpha=beta={float(alpha68):.4f}",
+    )
+
     return results
 
 

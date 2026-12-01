@@ -1,0 +1,1215 @@
+import { escapeHtml, showToast, speakText } from './app.js';
+
+// ============================================================================
+// Copy Button Utility (modern-web-guidance: copy-button)
+// - Uses Invoker Commands (`command="--copy"` + `commandfor="<id>"`) with
+//   single-path fallback when `CommandEvent` is unavailable.
+// - Async Clipboard API with last-resort `execCommand` fallback.
+// - Live region bubble sits outside the button and toggles via opacity.
+// ============================================================================
+const copyTimers = new WeakMap();
+let lastCopyAnnounced = '';
+let copyHandlersBound = false;
+
+function legacyCopy(text) {
+  const previousFocus = document.activeElement;
+  const field = Object.assign(document.createElement('textarea'), { value: text });
+  field.setAttribute('readonly', '');
+  field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+  document.body.append(field);
+  field.select();
+  try {
+    return document.execCommand('copy');
+  } finally {
+    field.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
+
+function reportCopy(button, ok) {
+  const tip = button.nextElementSibling;
+  clearTimeout(copyTimers.get(button));
+  button.removeAttribute('data-copied');
+  button.removeAttribute('data-failed');
+  let message = ok ? '已复制' : '复制失败';
+  if (message === lastCopyAnnounced) message += '\u00A0';
+  lastCopyAnnounced = message;
+
+  if (tip) tip.textContent = '';
+  void button.offsetWidth;
+  button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+  if (tip) {
+    requestAnimationFrame(() => {
+      tip.textContent = message;
+    });
+  }
+  copyTimers.set(
+    button,
+    setTimeout(() => {
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      if (tip) tip.textContent = '';
+    }, 2000)
+  );
+}
+
+async function performCopy(button, target) {
+  const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+  if (!text) return;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else if (!legacyCopy(text)) {
+      throw new Error('Copy failed');
+    }
+    reportCopy(button, true);
+  } catch {
+    if (legacyCopy(text)) {
+      reportCopy(button, true);
+    } else {
+      reportCopy(button, false);
+    }
+  }
+}
+
+function ensureCopyCommandHandler() {
+  if (copyHandlersBound) return;
+  copyHandlersBound = true;
+  if ('CommandEvent' in window) {
+    document.addEventListener(
+      'command',
+      (event) => {
+        if (event.command === '--copy' && event.source && event.target) {
+          performCopy(event.source, event.target);
+        }
+      },
+      true
+    );
+  } else {
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented) return;
+      const button = event.target.closest('button[command="--copy"]');
+      if (!button) return;
+      const targetId = button.getAttribute('commandfor');
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (target) performCopy(button, target);
+    });
+  }
+}
+
+// ============================================================================
+// Polite Error Announcer & Post-Interaction Validation Helpers
+// (modern-web-guidance: validate-input-after-interaction)
+// ============================================================================
+let politeAnnouncer = null;
+let announceTimer = 0;
+
+function announcePolite(msg) {
+  if (!politeAnnouncer) {
+    politeAnnouncer = document.createElement('div');
+    politeAnnouncer.setAttribute('aria-live', 'polite');
+    politeAnnouncer.className = 'visually-hidden';
+    document.body.append(politeAnnouncer);
+  }
+  clearTimeout(announceTimer);
+  politeAnnouncer.textContent = '';
+  announceTimer = setTimeout(() => {
+    politeAnnouncer.textContent = msg;
+  }, 250);
+}
+
+function linkErrorDesc(inputEl, errorId, shown) {
+  const ids = (inputEl.getAttribute('aria-describedby') || '')
+    .split(/\s+/)
+    .filter((id) => id && id !== errorId);
+  if (shown) ids.push(errorId);
+  if (ids.length) inputEl.setAttribute('aria-describedby', ids.join(' '));
+  else inputEl.removeAttribute('aria-describedby');
+}
+
+function normalizeAnswer(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/[“”"'`.,;:!?—–-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function countEnglishWords(text) {
+  const clean = String(text || '').replace(/\{[^}]+\}/g, 'slot');
+  const matches = clean.match(/[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*/g);
+  return matches ? matches.length : 0;
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// ============================================================================
+// Slot Resolution & Rendering Helpers
+// ============================================================================
+function resolveTemplateText(template, fillMap, useExample) {
+  if (!useExample) return template;
+  return template.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, key) => {
+    return fillMap && Object.prototype.hasOwnProperty.call(fillMap, key) && fillMap[key]
+      ? fillMap[key]
+      : match;
+  });
+}
+
+function renderTemplateHtml(template, fillMap, useExample, highlightSlots = true) {
+  const parts = [];
+  const regex = /\{([a-zA-Z0-9_]+)\}/g;
+  let lastIdx = 0;
+  let m;
+  while ((m = regex.exec(template)) !== null) {
+    if (m.index > lastIdx) {
+      parts.push(escapeHtml(template.slice(lastIdx, m.index)));
+    }
+    const key = m[1];
+    const filled = useExample && fillMap?.[key] ? fillMap[key] : `{${key}}`;
+    if (highlightSlots) {
+      const cls = useExample && fillMap?.[key] ? 'writing-slot is-filled' : 'writing-slot is-placeholder';
+      parts.push(`<span class="${cls}" title="可替换槽位：${escapeHtml(key)}">${escapeHtml(filled)}</span>`);
+    } else {
+      parts.push(escapeHtml(filled));
+    }
+    lastIdx = m.index + m[0].length;
+  }
+  if (lastIdx < template.length) {
+    parts.push(escapeHtml(template.slice(lastIdx)));
+  }
+  return parts.join('');
+}
+
+function renderInlineClozeHtml(sentence, resolvedText, savedAnswers, checkedMap) {
+  const blanks = sentence.blanks || [];
+  if (!blanks.length) {
+    return escapeHtml(resolvedText);
+  }
+  // Find non-overlapping occurrences of each blank in order
+  let cursor = 0;
+  const segments = [];
+  blanks.forEach((blank, bIdx) => {
+    const re = new RegExp(escapeRegExp(blank), 'i');
+    const rest = resolvedText.slice(cursor);
+    const match = re.exec(rest);
+    if (!match) return;
+    const start = cursor + match.index;
+    const matchedText = match[0];
+    if (start > cursor) {
+      segments.push({ type: 'text', value: resolvedText.slice(cursor, start) });
+    }
+    segments.push({ type: 'blank', index: bIdx, expected: matchedText });
+    cursor = start + matchedText.length;
+  });
+  if (cursor < resolvedText.length) {
+    segments.push({ type: 'text', value: resolvedText.slice(cursor) });
+  }
+
+  return segments
+    .map((seg) => {
+      if (seg.type === 'text') return escapeHtml(seg.value);
+      const key = `${sentence.id}::${seg.index}`;
+      const val = savedAnswers.get(key) || '';
+      const status = checkedMap.get(key); // undefined | 'correct' | 'wrong'
+      const widthCh = Math.max(8, Math.min(28, seg.expected.length + 3));
+      const stateClass = status === 'correct' ? 'is-correct' : status === 'wrong' ? 'is-wrong' : '';
+      const ariaInvalid = status === 'wrong' ? 'true' : 'false';
+      const errId = `err-${sentence.id}-${seg.index}`;
+      const descAttr = status === 'wrong' ? `aria-describedby="${errId}"` : '';
+      const badge =
+        status === 'correct'
+          ? `<span class="cloze-mark is-ok" aria-label="正确">✓</span>`
+          : status === 'wrong'
+            ? `<span id="${errId}" class="cloze-mark is-err"><span role="img" aria-label="错误">✕</span> 应为 ${escapeHtml(seg.expected)}</span>`
+            : '';
+      return `<span class="cloze-wrap"><input type="text" class="cloze-input ${stateClass}" style="width:${widthCh}ch" data-cloze-sid="${escapeHtml(sentence.id)}" data-cloze-idx="${seg.index}" data-expected="${escapeHtml(seg.expected)}" value="${escapeHtml(val)}" autocomplete="off" spellcheck="false" aria-label="第 ${seg.index + 1} 处核心骨架填空" aria-invalid="${ariaInvalid}" ${descAttr} placeholder="输入骨架词组...">${badge}</span>`;
+    })
+    .join('');
+}
+
+// ============================================================================
+// Main View Initializer
+// ============================================================================
+export function initWritingView(store) {
+  ensureCopyCommandHandler();
+
+  const panel = document.getElementById('panel-writing');
+  if (!panel) return { render() {} };
+
+  const state = {
+    subMode: 'big', // 'big' | 'small' | 'models'
+    drillLevel: 'L0', // 'L0' | 'L1' | 'L2'
+    useExample: true,
+    useAlt: false,
+    showClicheDiff: false,
+    // Big Essay selections
+    bigOpeningId: 'chart_dual',
+    bigFrameIds: ['big-r-clause', 'big-r-inversion', 'big-r-contrast'],
+    bigControversy: false,
+    bigDimIds: ['society', 'tech'],
+    bigMeasureIds: ['policy', 'industry'],
+    // Small Essay selections
+    smallGenreId: 'letter_passive',
+    smallClusterIds: ['event_info', 'event_flow', 'event_gain'],
+    // Models filter
+    modelFilter: 'all', // 'all' | 'big' | 'small'
+    // Transient typing drill answers (never trigger red before interaction)
+    clozeValues: new Map(), // `${sid}::${idx}` -> user input
+    clozeStatus: new Map(), // `${sid}::${idx}` -> 'correct' | 'wrong'
+    dictationValues: new Map(), // sid -> user textarea
+    dictationResult: new Map(), // sid -> { score, missing, revealed }
+  };
+
+  function getWritingData() {
+    return store.writingData;
+  }
+
+  function getDynamicBigFills(data) {
+    const dims = (data.big.dimensions || []).filter((d) => state.bigDimIds.includes(d.id));
+    const d1 = dims[0] || data.big.dimensions[0];
+    const d2 = dims[1] || d1;
+    return {
+      driver_clause: d1.driverClause,
+      dim_benefit: d1.benefitPhrase,
+      dim_benefit_1: d1.benefitPhrase,
+      dim_benefit_2: d2.benefitPhrase,
+      policy_goal: d1.measurePhrase,
+      inst_goal: d2.measurePhrase,
+      media_goal: d1.benefitPhrase,
+      personal_goal: d2.measurePhrase,
+    };
+  }
+
+  function getActiveBigSentences(data) {
+    const opening = data.big.openings.find((o) => o.id === state.bigOpeningId) || data.big.openings[0];
+    const dynFills = getDynamicBigFills(data);
+    const frames = data.big.reasonFrames.filter((f) => state.bigFrameIds.includes(f.id));
+    const measures = data.big.ending.measures.filter((m) => state.bigMeasureIds.includes(m.id)).map((m) => m.sentence);
+
+    const p1 = opening.sentences.map((s) => ({
+      sentence: s,
+      fills: s.exampleFill,
+      group: '第一段 · 切题与数据/画面/材料描述',
+    }));
+
+    const p2List = [
+      { sentence: data.big.reasonTransition, fills: {}, group: '第二段 · 原因分析（通用万能骨架）' },
+    ];
+    if (state.bigControversy) {
+      p2List.push({
+        sentence: data.big.controversyBlock,
+        fills: { ...data.big.controversyBlock.exampleFill },
+        group: '第二段 · 争议双面权衡',
+      });
+    }
+    frames.forEach((f) => {
+      p2List.push({
+        sentence: f,
+        fills: { ...f.exampleFill, ...dynFills },
+        group: '第二段 · 原因分析（通用万能骨架）',
+      });
+    });
+
+    const p3 = [
+      { sentence: data.big.ending.summary, fills: data.big.ending.summary.exampleFill, group: '第三段 · 总结、措施与展望' },
+      ...measures.map((m) => ({
+        sentence: m,
+        fills: { ...m.exampleFill, ...dynFills },
+        group: '第三段 · 总结、措施与展望',
+      })),
+      { sentence: data.big.ending.outlook, fills: data.big.ending.outlook.exampleFill, group: '第三段 · 总结、措施与展望' },
+    ];
+
+    return { opening, p1, p2: p2List, p3 };
+  }
+
+  function getActiveSmallParts(data) {
+    const genre = data.small.genres.find((g) => g.id === state.smallGenreId) || data.small.genres[0];
+    const allowedClusters = data.small.bodyClusters.filter((c) => c.forGenres.includes(genre.id));
+    let selectedClusters = allowedClusters.filter((c) => state.smallClusterIds.includes(c.id));
+    if (!selectedClusters.length && allowedClusters.length) {
+      selectedClusters = allowedClusters.slice(0, 2);
+      state.smallClusterIds = selectedClusters.map((c) => c.id);
+    }
+    const bodySentences = [];
+    for (const c of selectedClusters) {
+      for (const s of c.sentences) {
+        bodySentences.push({ sentence: s, clusterLabel: c.label, fills: s.exampleFill });
+      }
+    }
+    const openFills = Object.assign({}, ...genre.opening.map((o) => o.exampleFill));
+    const headerResolved = resolveTemplateText(genre.header, openFills, state.useExample);
+    return { genre, allowedClusters, selectedClusters, bodySentences, headerResolved };
+  }
+
+  function getSentenceText(sentence, fills) {
+    const raw = state.useAlt && sentence.alt ? sentence.alt : sentence.primary;
+    return resolveTemplateText(raw, fills, state.useExample);
+  }
+
+  function renderSentenceCard(sentence, fills, badgeText = '') {
+    const mastered = store.writingMastered.has(sentence.id);
+    const rawTemplate = state.useAlt && sentence.alt ? sentence.alt : sentence.primary;
+    const resolvedPlain = resolveTemplateText(rawTemplate, fills, state.useExample);
+
+    let bodyHtml = '';
+    if (state.drillLevel === 'L0') {
+      bodyHtml = `
+        <p class="writing-en-line" lang="en">${renderTemplateHtml(rawTemplate, fills, state.useExample, true)}</p>
+        <p class="writing-cn-line">${escapeHtml(sentence.cn)}</p>
+      `;
+    } else if (state.drillLevel === 'L1') {
+      // L1 cloze works on primary template so blanks always match verbatim
+      const clozeSource = resolveTemplateText(sentence.primary, fills, state.useExample);
+      bodyHtml = `
+        <div class="writing-cloze-line" lang="en">${renderInlineClozeHtml(sentence, clozeSource, state.clozeValues, state.clozeStatus)}</div>
+        <p class="writing-cn-line">${escapeHtml(sentence.cn)}</p>
+        <div class="writing-drill-actions">
+          <button type="button" class="btn btn-sm btn-solid" data-action="check-cloze" data-sid="${escapeHtml(sentence.id)}">核对本句</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-action="peek-cloze" data-sid="${escapeHtml(sentence.id)}">填入答案</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-action="clear-cloze" data-sid="${escapeHtml(sentence.id)}">重置挖空</button>
+        </div>
+      `;
+    } else {
+      const val = state.dictationValues.get(sentence.id) || '';
+      const res = state.dictationResult.get(sentence.id);
+      const errId = `dict-err-${sentence.id}`;
+      const isErr = res && res.score < 80;
+      bodyHtml = `
+        <div class="writing-dictation-cue">
+          <span class="badge-chip badge-sky">中文提示</span>
+          <span>${escapeHtml(sentence.cn)}</span>
+        </div>
+        <div class="writing-dictation-hints">
+          核心骨架提示：${(sentence.blanks || []).map((b) => `<code>${escapeHtml(b.slice(0, 3))}...</code>`).join(' · ')}
+        </div>
+        <label for="dict-${escapeHtml(sentence.id)}" class="visually-hidden">根据中文提示默写英文整句</label>
+        <textarea
+          id="dict-${escapeHtml(sentence.id)}"
+          class="writing-dictation-input ${res ? (isErr ? 'is-wrong' : 'is-correct') : ''}"
+          rows="2"
+          data-dict-sid="${escapeHtml(sentence.id)}"
+          aria-invalid="${isErr ? 'true' : 'false'}"
+          ${isErr ? `aria-describedby="${errId}"` : ''}
+          placeholder="在此默写完整英文句子，完成后点击「核对默写」..."
+        >${escapeHtml(val)}</textarea>
+        <div class="writing-drill-actions">
+          <button type="button" class="btn btn-sm btn-solid" data-action="check-dictation" data-sid="${escapeHtml(sentence.id)}">核对默写</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-action="reveal-dictation" data-sid="${escapeHtml(sentence.id)}">查看参考句</button>
+        </div>
+        ${res ? `
+          <div id="${errId}" class="writing-dict-feedback ${isErr ? 'is-err' : 'is-ok'}">
+            ${res.revealed
+              ? `<strong>参考脱模句：</strong><span lang="en">${escapeHtml(resolvedPlain)}</span>`
+              : `<span role="img" aria-label="${isErr ? '需完善' : '达标'}">${isErr ? '✕' : '✓'}</span> 关键词命中率 <strong>${res.score}%</strong>${res.missing.length ? `（漏词：${escapeHtml(res.missing.slice(0, 6).join(', '))}）` : '，结构与核心词已全部覆盖！'}<div class="writing-dict-ref"><strong>参考句：</strong><span lang="en">${escapeHtml(resolvedPlain)}</span></div>`
+            }
+          </div>
+        ` : ''}
+      `;
+    }
+
+    return `
+      <article class="writing-sentence-card ${mastered ? 'is-mastered' : ''}" data-sentence-id="${escapeHtml(sentence.id)}">
+        <div class="writing-sc-head">
+          <div class="writing-sc-meta">
+            <span class="writing-sc-label">${escapeHtml(sentence.label)}</span>
+            ${badgeText ? `<span class="badge-chip badge-indigo">${escapeHtml(badgeText)}</span>` : ''}
+          </div>
+          <div class="writing-sc-tools">
+            <button type="button" class="icon-btn" data-action="speak-sentence" data-text="${escapeHtml(resolvedPlain)}" aria-label="朗读本句">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+              </svg>
+            </button>
+            <button type="button" class="btn btn-xs ${mastered ? 'btn-mastered-on' : 'btn-ghost'}" data-action="toggle-master" data-sid="${escapeHtml(sentence.id)}" aria-pressed="${mastered}">
+              ${mastered ? '✓ 已背会' : '标记已背'}
+            </button>
+          </div>
+        </div>
+        ${bodyHtml}
+        ${state.showClicheDiff && sentence.clicheAvoided ? `
+          <div class="writing-cliche-note">
+            <strong>防雷同拆解：</strong>${escapeHtml(sentence.clicheAvoided)}
+          </div>
+        ` : ''}
+        ${sentence.tip && state.drillLevel === 'L0' ? `
+          <div class="writing-tip-line">考场用法：${escapeHtml(sentence.tip)}</div>
+        ` : ''}
+      </article>
+    `;
+  }
+
+  function renderBigWorkspace(data) {
+    const { opening, p1, p2, p3 } = getActiveBigSentences(data);
+    const p1Text = p1.map((x) => getSentenceText(x.sentence, x.fills)).join(' ');
+    const p2Text = p2.map((x) => getSentenceText(x.sentence, x.fills)).join(' ');
+    const p3Text = p3.map((x) => getSentenceText(x.sentence, x.fills)).join(' ');
+    const fullText = [p1Text, p2Text, p3Text].filter(Boolean).join('\n\n');
+    const words = countEnglishWords(fullText);
+    const [minW, maxW] = data.big.targetRange || [160, 200];
+    const wordStatus = words >= minW && words <= maxW + 12 ? 'ok' : words < minW ? 'low' : 'high';
+    const wordHint = wordStatus === 'ok' ? '字数黄金区间' : wordStatus === 'low' ? `建议再增约 ${minW - words} 词` : `略偏长，可精简至 ${maxW} 词内`;
+
+    const activeDims = data.big.dimensions.filter((d) => state.bigDimIds.includes(d.id));
+
+    return `
+      <div class="writing-grid">
+        <div class="writing-builder-col">
+          <!-- Step 1: Opening Mode -->
+          <section class="card writing-step-card">
+            <div class="writing-step-head">
+              <span class="writing-step-num">1</span>
+              <div>
+                <h3 class="writing-step-title">切换第一段题型（仅换首段，二三段全题型通用）</h3>
+                <p class="writing-step-sub">${escapeHtml(opening.examHint)}</p>
+              </div>
+            </div>
+            <div class="module-filter-bar" role="group" aria-label="大作文首段题型选择">
+              ${data.big.openings
+                .map(
+                  (op) => `
+                  <button type="button" class="module-pill" data-big-opening="${escapeHtml(op.id)}" aria-pressed="${state.bigOpeningId === op.id}">
+                    <span>${escapeHtml(op.label)}</span>
+                    <span class="count-badge">${escapeHtml(op.badge)}</span>
+                  </button>`
+                )
+                .join('')}
+            </div>
+            <div class="writing-sentence-list">
+              ${p1.map((x) => renderSentenceCard(x.sentence, x.fills, opening.label)).join('')}
+            </div>
+          </section>
+
+          <!-- Step 2: Reasoning Engines + 6 Universal Dimensions -->
+          <section class="card writing-step-card">
+            <div class="writing-step-head">
+              <span class="writing-step-num">2</span>
+              <div>
+                <h3 class="writing-step-title">组合第二段原因引擎（任选 2–3 条）+ 注入六大维度语料</h3>
+                <p class="writing-step-sub">保留原讲义「七选三防雷同 + 六大方面万能语料」精髓，一键切换即可实时注入右栏预览。</p>
+              </div>
+            </div>
+
+            <div class="writing-sublabel">选择论证引擎（建议勾选 3 条，当前已选 ${state.bigFrameIds.length} 条）：</div>
+            <div class="module-filter-bar" role="group" aria-label="第二段论证引擎选择">
+              ${data.big.reasonFrames
+                .map(
+                  (f) => `
+                  <button type="button" class="module-pill" data-big-frame="${escapeHtml(f.id)}" aria-pressed="${state.bigFrameIds.includes(f.id)}">
+                    <span>${escapeHtml(f.label.replace(/^论证引擎 \d+ · /, ''))}</span>
+                  </button>`
+                )
+                .join('')}
+              <button type="button" class="module-pill" data-action="toggle-controversy" aria-pressed="${state.bigControversy}">
+                <span>+ 争议双面权衡</span>
+              </button>
+            </div>
+
+            <div class="writing-sublabel">注入六大万能维度（选 1–2 个，实时替换句中驱动力与收益槽位）：</div>
+            <div class="module-filter-bar" role="group" aria-label="六大万能维度语料选择">
+              ${data.big.dimensions
+                .map(
+                  (d) => `
+                  <button type="button" class="module-pill" data-big-dim="${escapeHtml(d.id)}" aria-pressed="${state.bigDimIds.includes(d.id)}">
+                    <span>${escapeHtml(d.label)}</span>
+                  </button>`
+                )
+                .join('')}
+            </div>
+
+            <details class="writing-vocab-drawer">
+              <summary class="disclosure-summary">
+                <span class="disclosure-title">
+                  <span class="badge-chip badge-emerald">语料库</span>
+                  展开当前已选维度高频防拼错词组（${activeDims.map((d) => d.short).join(' + ')}）
+                </span>
+                <span class="disclosure-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="writing-dim-vocab-grid">
+                ${activeDims
+                  .map(
+                    (d) => `
+                    <div class="writing-dim-box">
+                      <div class="writing-dim-title">${escapeHtml(d.label)}</div>
+                      <ul class="writing-dim-chips">
+                        ${d.vocab.map((v) => `<li><strong lang="en">${escapeHtml(v.en)}</strong><span>${escapeHtml(v.cn)}</span></li>`).join('')}
+                      </ul>
+                    </div>`
+                  )
+                  .join('')}
+              </div>
+            </details>
+
+            <div class="writing-sentence-list">
+              ${p2.map((x) => renderSentenceCard(x.sentence, x.fills)).join('')}
+            </div>
+          </section>
+
+          <!-- Step 3: Ending & Stakeholder Measures -->
+          <section class="card writing-step-card">
+            <div class="writing-step-head">
+              <span class="writing-step-num">3</span>
+              <div>
+                <h3 class="writing-step-title">组合第三段收束与措施（4 选 2 角度，零中式空话）</h3>
+                <p class="writing-step-sub">总结重申 + 双主体措施 + 务实展望，彻底淘汰 <code>Only in this way can we embrace a brighter future</code>。</p>
+              </div>
+            </div>
+            <div class="module-filter-bar" role="group" aria-label="第三段措施主体选择">
+              ${data.big.ending.measures
+                .map(
+                  (m) => `
+                  <button type="button" class="module-pill" data-big-measure="${escapeHtml(m.id)}" aria-pressed="${state.bigMeasureIds.includes(m.id)}">
+                    <span>${escapeHtml(m.label)}</span>
+                  </button>`
+                )
+                .join('')}
+            </div>
+            <div class="writing-sentence-list">
+              ${p3.map((x) => renderSentenceCard(x.sentence, x.fills)).join('')}
+            </div>
+          </section>
+        </div>
+
+        <!-- Sticky Live Preview Column -->
+        <aside class="writing-preview-col">
+          <section class="card writing-preview-card">
+            <div class="writing-preview-head">
+              <div>
+                <div class="writing-preview-kicker">实时拼装成篇预览 · 方案 A 脱模版</div>
+                <h3 class="writing-preview-title">英语一大作文（Part B · 20 分）</h3>
+              </div>
+              <div class="writing-word-pill is-${wordStatus}">
+                <strong>${words} 词</strong>
+                <span>${wordHint}</span>
+              </div>
+            </div>
+
+            <div class="writing-preview-actions">
+              <span class="copy">
+                <button type="button" class="btn btn-sm btn-solid copy-button" command="--copy" commandfor="writingBigPreviewBody">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                  </svg>
+                  <span>复制全文</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+              <button type="button" class="btn btn-sm btn-ghost" data-action="speak-sentence" data-text="${escapeHtml(fullText)}">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                </svg>
+                <span>整篇朗读</span>
+              </button>
+            </div>
+
+            <div id="writingBigPreviewBody" class="writing-preview-prose" lang="en">
+              <p>${p1.map((x) => renderTemplateHtml(state.useAlt && x.sentence.alt ? x.sentence.alt : x.sentence.primary, x.fills, state.useExample, true)).join(' ')}</p>
+              <p>${p2.map((x) => renderTemplateHtml(state.useAlt && x.sentence.alt ? x.sentence.alt : x.sentence.primary, x.fills, state.useExample, true)).join(' ')}</p>
+              <p>${p3.map((x) => renderTemplateHtml(state.useAlt && x.sentence.alt ? x.sentence.alt : x.sentence.primary, x.fills, state.useExample, true)).join(' ')}</p>
+            </div>
+
+            <div class="writing-preview-legend">
+              <span><i class="legend-dot is-filled"></i> 彩色高亮：可随考题替换的主题/数据/维度槽位</span>
+              <span><i class="legend-dot is-bone"></i> 深色正文：全题型复用脱模骨架</span>
+            </div>
+          </section>
+        </aside>
+      </div>
+    `;
+  }
+
+  function renderSmallWorkspace(data) {
+    const { genre, allowedClusters, bodySentences, headerResolved } = getActiveSmallParts(data);
+    const p1Text = genre.opening.map((s) => getSentenceText(s, s.exampleFill)).join(' ');
+    const p2Text = bodySentences.map((x) => getSentenceText(x.sentence, x.fills)).join(' ');
+    const p3Text = getSentenceText(genre.closing, genre.closing.exampleFill);
+    const bodyOnlyText = [p1Text, p2Text, p3Text].filter(Boolean).join('\n\n');
+    const fullText = [headerResolved, p1Text, p2Text, p3Text, genre.footer].filter(Boolean).join('\n\n');
+    const words = countEnglishWords(bodyOnlyText);
+    const [minW, maxW] = data.small.targetRange || [90, 125];
+    const wordStatus = words >= minW && words <= maxW ? 'ok' : words < minW ? 'low' : 'high';
+    const wordHint = wordStatus === 'ok' ? '正文约 100 词达标' : wordStatus === 'low' ? `可再选 1 句功能块` : `略偏长，建议精简为 2–3 句`;
+
+    return `
+      <!-- Salutation & Format Decision Quick Guide -->
+      <details class="card disclosure-card writing-salutation-card">
+        <summary class="disclosure-summary">
+          <span class="disclosure-title">
+            <span class="badge-chip badge-amber">格式红线</span>
+            小作文 4 类称呼 / 表头 / 落款速查决策表（错格式直接掉档！）
+          </span>
+          <span class="disclosure-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="writing-salutation-grid">
+          ${data.small.salutations
+            .map(
+              (s) => `
+              <div class="writing-sal-item">
+                <div class="writing-sal-case">${escapeHtml(s.case)}</div>
+                <div class="writing-sal-rule"><strong>称呼/格式：</strong>${escapeHtml(s.rule)}</div>
+                <div class="writing-sal-sign"><strong>落款：</strong>${escapeHtml(s.signoff)}</div>
+                <div class="writing-sal-ex">真题示例：${escapeHtml(s.example)}</div>
+              </div>`
+            )
+            .join('')}
+        </div>
+      </details>
+
+      <div class="writing-grid">
+        <div class="writing-builder-col">
+          <!-- Step 1: Genre Decision Tree -->
+          <section class="card writing-step-card">
+            <div class="writing-step-head">
+              <span class="writing-step-num">1</span>
+              <div>
+                <h3 class="writing-step-title">第一步：选定文体与首尾结构（4 类全覆盖）</h3>
+                <p class="writing-step-sub">${escapeHtml(genre.examHint)}</p>
+              </div>
+            </div>
+            <div class="module-filter-bar" role="group" aria-label="小作文体裁切换">
+              ${data.small.genres
+                .map(
+                  (g) => `
+                  <button type="button" class="module-pill" data-small-genre="${escapeHtml(g.id)}" aria-pressed="${state.smallGenreId === g.id}">
+                    <span>${escapeHtml(g.label)}</span>
+                    <span class="count-badge">${escapeHtml(g.badge)}</span>
+                  </button>`
+                )
+                .join('')}
+            </div>
+
+            <div class="writing-sentence-list">
+              ${genre.opening.map((s) => renderSentenceCard(s, s.exampleFill, '首段')).join('')}
+            </div>
+          </section>
+
+          <!-- Step 2: Functional Body Clusters -->
+          <section class="card writing-step-card">
+            <div class="writing-step-head">
+              <span class="writing-step-num">2</span>
+              <div>
+                <h3 class="writing-step-title">第二步：弱化题型、按功能勾选正文模块（任选 2–3 块）</h3>
+                <p class="writing-step-sub">覆盖原讲义 50 个高频核心功能句，脱模浓缩为拼写友好的外刊商务句，书信与 Notice 跨体裁通用！</p>
+              </div>
+            </div>
+            <div class="module-filter-bar" role="group" aria-label="小作文第二段功能句选择">
+              ${allowedClusters
+                .map(
+                  (c) => `
+                  <button type="button" class="module-pill" data-small-cluster="${escapeHtml(c.id)}" aria-pressed="${state.smallClusterIds.includes(c.id)}">
+                    <span>${escapeHtml(c.label)}</span>
+                  </button>`
+                )
+                .join('')}
+            </div>
+
+            <div class="writing-sentence-list">
+              ${bodySentences.map((x) => renderSentenceCard(x.sentence, x.fills, x.clusterLabel)).join('')}
+              ${renderSentenceCard(genre.closing, genre.closing.exampleFill, '尾段收束')}
+            </div>
+          </section>
+        </div>
+
+        <!-- Sticky Live Preview -->
+        <aside class="writing-preview-col">
+          <section class="card writing-preview-card">
+            <div class="writing-preview-head">
+              <div>
+                <div class="writing-preview-kicker">实时格式化成篇 · ${escapeHtml(genre.label)}</div>
+                <h3 class="writing-preview-title">英语一小作文（Part A · 10 分）</h3>
+              </div>
+              <div class="writing-word-pill is-${wordStatus}">
+                <strong>${words} 词</strong>
+                <span>${wordHint}</span>
+              </div>
+            </div>
+
+            <div class="writing-preview-actions">
+              <span class="copy">
+                <button type="button" class="btn btn-sm btn-solid copy-button" command="--copy" commandfor="writingSmallPreviewBody">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                  </svg>
+                  <span>复制全文</span>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+              <button type="button" class="btn btn-sm btn-ghost" data-action="speak-sentence" data-text="${escapeHtml(bodyOnlyText)}">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                </svg>
+                <span>朗读正文</span>
+              </button>
+            </div>
+
+            <div id="writingSmallPreviewBody" class="writing-preview-prose is-letter" lang="en">
+              <div class="writing-letter-header">${escapeHtml(headerResolved).replace(/\n/g, '<br>')}</div>
+              <p>${genre.opening.map((s) => renderTemplateHtml(state.useAlt && s.alt ? s.alt : s.primary, s.exampleFill, state.useExample, true)).join(' ')}</p>
+              <p>${bodySentences.map((x) => renderTemplateHtml(state.useAlt && x.sentence.alt ? x.sentence.alt : x.sentence.primary, x.fills, state.useExample, true)).join(' ')}</p>
+              <p>${renderTemplateHtml(state.useAlt && genre.closing.alt ? genre.closing.alt : genre.closing.primary, genre.closing.exampleFill, state.useExample, true)}</p>
+              <div class="writing-letter-footer">${escapeHtml(genre.footer).replace(/\n/g, '<br>')}</div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    `;
+  }
+
+  function renderModelsWorkspace(data) {
+    const filtered = (data.models || []).filter((m) =>
+      state.modelFilter === 'all' ? true : m.category === state.modelFilter
+    );
+    return `
+      <section class="card writing-models-bar">
+        <div class="module-filter-bar" role="group" aria-label="范文类型筛选">
+          <button type="button" class="module-pill" data-model-filter="all" aria-pressed="${state.modelFilter === 'all'}">
+            <span>全部真题脱模范文</span>
+            <span class="count-badge">${data.models.length}</span>
+          </button>
+          <button type="button" class="module-pill" data-model-filter="big" aria-pressed="${state.modelFilter === 'big'}">
+            <span>英语一大作文</span>
+            <span class="count-badge">${data.models.filter((m) => m.category === 'big').length}</span>
+          </button>
+          <button type="button" class="module-pill" data-model-filter="small" aria-pressed="${state.modelFilter === 'small'}">
+            <span>英语一小作文</span>
+            <span class="count-badge">${data.models.filter((m) => m.category === 'small').length}</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="writing-models-list">
+        ${filtered
+          .map((m, idx) => {
+            const targetId = `writingModelBody-${m.id}`;
+            const plain = m.paragraphs.join('\n\n');
+            return `
+              <details class="card writing-model-card" ${idx === 0 ? 'open' : ''}>
+                <summary class="disclosure-summary writing-model-summary">
+                  <span class="disclosure-title">
+                    <span class="badge-chip ${m.category === 'big' ? 'badge-indigo' : 'badge-emerald'}">${escapeHtml(m.year)}</span>
+                    <span class="badge-chip badge-sky">${escapeHtml(m.genre)}</span>
+                    <strong>${escapeHtml(m.title)}</strong>
+                    <span class="writing-model-wc">${m.wordCount} 词（目标 ${escapeHtml(m.targetWords)}）</span>
+                  </span>
+                  <span class="disclosure-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="writing-model-content">
+                  <div class="writing-model-tags">
+                    ${m.slotsUsed.map((t) => `<span class="writing-slot-tag">${escapeHtml(t)}</span>`).join('')}
+                  </div>
+                  <div class="writing-preview-actions">
+                    <span class="copy">
+                      <button type="button" class="btn btn-sm btn-solid copy-button" command="--copy" commandfor="${escapeHtml(targetId)}">
+                        <span>复制范文</span>
+                      </button>
+                      <span class="copy-tip" role="status"></span>
+                    </span>
+                    <button type="button" class="btn btn-sm btn-ghost" data-action="speak-sentence" data-text="${escapeHtml(plain)}">
+                      <span>朗读范文</span>
+                    </button>
+                  </div>
+                  <div id="${escapeHtml(targetId)}" class="writing-preview-prose ${m.category === 'small' ? 'is-letter' : ''}" lang="en">
+                    ${m.paragraphs.map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')}
+                  </div>
+                  <div class="writing-cliche-note">
+                    <strong>防雷同脱模点评：</strong>${escapeHtml(m.deTemplateNotes)}
+                  </div>
+                </div>
+              </details>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
+  function validateClozeInput(inputEl, announce = false) {
+    const sid = inputEl.dataset.clozeSid;
+    const idx = inputEl.dataset.clozeIdx;
+    const expected = inputEl.dataset.expected || '';
+    const key = `${sid}::${idx}`;
+    const raw = inputEl.value;
+    state.clozeValues.set(key, raw);
+
+    if (!raw.trim()) {
+      state.clozeStatus.delete(key);
+      inputEl.classList.remove('is-correct', 'is-wrong');
+      inputEl.setAttribute('aria-invalid', 'false');
+      return null;
+    }
+
+    const ok = normalizeAnswer(raw) === normalizeAnswer(expected);
+    state.clozeStatus.set(key, ok ? 'correct' : 'wrong');
+    inputEl.classList.toggle('is-correct', ok);
+    inputEl.classList.toggle('is-wrong', !ok);
+    inputEl.setAttribute('aria-invalid', ok ? 'false' : 'true');
+
+    const wrap = inputEl.closest('.cloze-wrap');
+    const errId = `err-${sid}-${idx}`;
+    if (wrap) {
+      let mark = wrap.querySelector('.cloze-mark');
+      if (!mark) {
+        mark = document.createElement('span');
+        wrap.appendChild(mark);
+      }
+      if (ok) {
+        mark.id = '';
+        mark.className = 'cloze-mark is-ok';
+        mark.setAttribute('aria-label', '正确');
+        mark.textContent = '✓';
+        linkErrorDesc(inputEl, errId, false);
+      } else {
+        mark.id = errId;
+        mark.className = 'cloze-mark is-err';
+        mark.removeAttribute('aria-label');
+        mark.innerHTML = `<span role="img" aria-label="错误">✕</span> 应为 ${escapeHtml(expected)}`;
+        linkErrorDesc(inputEl, errId, true);
+        if (announce) announcePolite(`填写有误，正确骨架词组为 ${expected}`);
+      }
+    }
+    return ok;
+  }
+
+  function render() {
+    const data = getWritingData();
+    if (!data) {
+      panel.innerHTML = `<div class="panel-body"><section class="card empty-state"><p class="empty-title">写作工坊数据加载中...</p></section></div>`;
+      return;
+    }
+
+    const totalTrainable = data.meta?.totalTrainableSentences || 49;
+    const masteredCount = store.writingMastered.size;
+    const pct = totalTrainable ? Math.min(100, Math.round((masteredCount / totalTrainable) * 100)) : 0;
+
+    panel.innerHTML = `
+      <div class="panel-body">
+        <!-- Workshop Hero & Mode Switcher -->
+        <section class="card writing-hero-card">
+          <div class="writing-hero-top">
+            <div>
+              <div class="writing-hero-badges">
+                <span class="badge-chip badge-indigo">${escapeHtml(data.meta.style)}</span>
+                <span class="badge-chip badge-emerald">已背会 ${masteredCount} / ${totalTrainable} 句（${pct}%）</span>
+              </div>
+              <h2 class="writing-hero-title">考研英语一 · 防雷同脱模写作工坊</h2>
+              <p class="writing-hero-desc">保留高性价比最大公约数骨架（不增背诵量），彻底铲除万人撞车套话，改用拼写友好的 <em>Guardian / Economist</em> 自然外刊句式，支持实时积木拼装、字数监控与三档打字默写。</p>
+            </div>
+            <div class="writing-progress-box">
+              <div class="writing-progress-label">骨架句掌握度 <strong>${pct}%</strong></div>
+              <div class="progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="写作模板掌握进度">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="writing-toolbar">
+            <div class="module-filter-bar" role="group" aria-label="写作工坊子模式切换">
+              <button type="button" class="module-pill" data-sub-mode="big" aria-pressed="${state.subMode === 'big'}">
+                <span>大作文组装工坊</span>
+                <span class="count-badge">20 分</span>
+              </button>
+              <button type="button" class="module-pill" data-sub-mode="small" aria-pressed="${state.subMode === 'small'}">
+                <span>小作文决策工坊</span>
+                <span class="count-badge">10 分</span>
+              </button>
+              <button type="button" class="module-pill" data-sub-mode="models" aria-pressed="${state.subMode === 'models'}">
+                <span>近年真题套写对照</span>
+                <span class="count-badge">${data.models.length} 篇</span>
+              </button>
+            </div>
+
+            ${state.subMode !== 'models' ? `
+              <div class="writing-drill-bar">
+                <div class="writing-seg-group" role="group" aria-label="三档背诵默写强度">
+                  <button type="button" class="btn btn-xs ${state.drillLevel === 'L0' ? 'btn-solid' : 'btn-ghost'}" data-drill-level="L0" aria-pressed="${state.drillLevel === 'L0'}">L0 原文熟读</button>
+                  <button type="button" class="btn btn-xs ${state.drillLevel === 'L1' ? 'btn-solid' : 'btn-ghost'}" data-drill-level="L1" aria-pressed="${state.drillLevel === 'L1'}">L1 骨架挖空打字</button>
+                  <button type="button" class="btn btn-xs ${state.drillLevel === 'L2' ? 'btn-solid' : 'btn-ghost'}" data-drill-level="L2" aria-pressed="${state.drillLevel === 'L2'}">L2 中文整句默写</button>
+                </div>
+                <div class="writing-toggle-group">
+                  <button type="button" class="btn btn-xs ${state.useExample ? 'btn-accent-soft' : 'btn-ghost'}" data-action="toggle-example" aria-pressed="${state.useExample}">
+                    ${state.useExample ? '当前：范例代入' : '当前：纯槽位骨架'}
+                  </button>
+                  <button type="button" class="btn btn-xs ${state.useAlt ? 'btn-accent-soft' : 'btn-ghost'}" data-action="toggle-alt" aria-pressed="${state.useAlt}">
+                    ${state.useAlt ? '句式：备选替换版' : '句式：专属主推版'}
+                  </button>
+                  <button type="button" class="btn btn-xs ${state.showClicheDiff ? 'btn-accent-soft' : 'btn-ghost'}" data-action="toggle-cliche" aria-pressed="${state.showClicheDiff}">
+                    防雷同对照
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </section>
+
+        ${state.subMode === 'big'
+          ? renderBigWorkspace(data)
+          : state.subMode === 'small'
+            ? renderSmallWorkspace(data)
+            : renderModelsWorkspace(data)}
+      </div>
+    `;
+  }
+
+  // Event delegation (single listener on panel — zero duplicate bindings)
+  panel.addEventListener('click', (e) => {
+    const data = getWritingData();
+    if (!data) return;
+
+    const subBtn = e.target.closest('[data-sub-mode]');
+    if (subBtn) {
+      state.subMode = subBtn.dataset.subMode;
+      render();
+      return;
+    }
+
+    const drillBtn = e.target.closest('[data-drill-level]');
+    if (drillBtn) {
+      state.drillLevel = drillBtn.dataset.drillLevel;
+      render();
+      return;
+    }
+
+    const openBtn = e.target.closest('[data-big-opening]');
+    if (openBtn) {
+      state.bigOpeningId = openBtn.dataset.bigOpening;
+      render();
+      return;
+    }
+
+    const frameBtn = e.target.closest('[data-big-frame]');
+    if (frameBtn) {
+      const id = frameBtn.dataset.bigFrame;
+      if (state.bigFrameIds.includes(id)) {
+        if (state.bigFrameIds.length > 1) {
+          state.bigFrameIds = state.bigFrameIds.filter((x) => x !== id);
+        } else {
+          showToast('第二段至少保留 1 条论证引擎');
+        }
+      } else {
+        state.bigFrameIds = [...state.bigFrameIds, id];
+      }
+      render();
+      return;
+    }
+
+    const dimBtn = e.target.closest('[data-big-dim]');
+    if (dimBtn) {
+      const id = dimBtn.dataset.bigDim;
+      if (state.bigDimIds.includes(id)) {
+        if (state.bigDimIds.length > 1) {
+          state.bigDimIds = state.bigDimIds.filter((x) => x !== id);
+        } else {
+          showToast('至少保留 1 个核心维度语料');
+        }
+      } else {
+        // Keep up to 2 active dimensions for crisp slot injection
+        state.bigDimIds = state.bigDimIds.length >= 2 ? [state.bigDimIds[1], id] : [...state.bigDimIds, id];
+      }
+      render();
+      return;
+    }
+
+    const measureBtn = e.target.closest('[data-big-measure]');
+    if (measureBtn) {
+      const id = measureBtn.dataset.bigMeasure;
+      if (state.bigMeasureIds.includes(id)) {
+        if (state.bigMeasureIds.length > 1) {
+          state.bigMeasureIds = state.bigMeasureIds.filter((x) => x !== id);
+        } else {
+          showToast('第三段至少保留 1 个措施主体');
+        }
+      } else {
+        state.bigMeasureIds = [...state.bigMeasureIds, id];
+      }
+      render();
+      return;
+    }
+
+    const genreBtn = e.target.closest('[data-small-genre]');
+    if (genreBtn) {
+      const gid = genreBtn.dataset.smallGenre;
+      state.smallGenreId = gid;
+      const g = data.small.genres.find((x) => x.id === gid);
+      if (g?.defaultClusters) state.smallClusterIds = [...g.defaultClusters];
+      render();
+      return;
+    }
+
+    const clusterBtn = e.target.closest('[data-small-cluster]');
+    if (clusterBtn) {
+      const cid = clusterBtn.dataset.smallCluster;
+      if (state.smallClusterIds.includes(cid)) {
+        if (state.smallClusterIds.length > 1) {
+          state.smallClusterIds = state.smallClusterIds.filter((x) => x !== cid);
+        } else {
+          showToast('小作文正文至少保留 1 个功能块');
+        }
+      } else {
+        state.smallClusterIds = [...state.smallClusterIds, cid];
+      }
+      render();
+      return;
+    }
+
+    const mfBtn = e.target.closest('[data-model-filter]');
+    if (mfBtn) {
+      state.modelFilter = mfBtn.dataset.modelFilter;
+      render();
+      return;
+    }
+
+    const actBtn = e.target.closest('[data-action]');
+    if (!actBtn) return;
+    const action = actBtn.dataset.action;
+
+    if (action === 'toggle-example') {
+      state.useExample = !state.useExample;
+      render();
+    } else if (action === 'toggle-alt') {
+      state.useAlt = !state.useAlt;
+      render();
+    } else if (action === 'toggle-cliche') {
+      state.showClicheDiff = !state.showClicheDiff;
+      render();
+    } else if (action === 'toggle-controversy') {
+      state.bigControversy = !state.bigControversy;
+      render();
+    } else if (action === 'speak-sentence') {
+      const text = actBtn.dataset.text || '';
+      if (text) speakText(text);
+    } else if (action === 'toggle-master') {
+      const sid = actBtn.dataset.sid;
+      if (sid) store.toggleWritingMastered(sid);
+    } else if (action === 'check-cloze') {
+      const sid = actBtn.dataset.sid;
+      const card = panel.querySelector(`.writing-sentence-card[data-sentence-id="${CSS.escape(sid)}"]`);
+      if (!card) return;
+      const inputs = [...card.querySelectorAll('.cloze-input')];
+      let okCount = 0;
+      let firstWrong = null;
+      for (const inp of inputs) {
+        if (!inp.value.trim()) {
+          // Explicit check click counts as submit attempt: mark empty blank wrong
+          const key = `${inp.dataset.clozeSid}::${inp.dataset.clozeIdx}`;
+          state.clozeValues.set(key, '');
+          state.clozeStatus.set(key, 'wrong');
+          inp.classList.add('is-wrong');
+          inp.classList.remove('is-correct');
+          inp.setAttribute('aria-invalid', 'true');
+          const wrap = inp.closest('.cloze-wrap');
+          const errId = `err-${inp.dataset.clozeSid}-${inp.dataset.clozeIdx}`;
+          if (wrap) {
+            let mark = wrap.querySelector('.cloze-mark');
+            if (!mark) {
+              mark = document.createElement('span');
+              wrap.appendChild(mark);
+            }
+            mark.id = errId;
+            mark.className = 'cloze-mark is-err';
+            mark.innerHTML = `<span role="img" aria-label="错误">✕</span> 应为 ${escapeHtml(inp.dataset.expected || '')}`;
+            linkErrorDesc(inp, errId, true);
+          }
+          if (!firstWrong) firstWrong = inp;
+          continue;
+        }
+        const ok = validateClozeInput(inp, false);
+        if (ok) okCount += 1;
+        else if (!firstWrong) firstWrong = inp;
+      }
+      if (okCount === inputs.length && inputs.length > 0) {
+        showToast('本句核心骨架全部拼写正确！');
+        announcePolite('本句核心骨架全部拼写正确');
+      } else {
+        if (firstWrong) firstWrong.focus();
+        announcePolite(`本句答对 ${okCount} / ${inputs.length} 处，请核对标红骨架词组`);
+      }
+    } else if (action === 'peek-cloze') {
+      const sid = actBtn.dataset.sid;
+      const card = panel.querySelector(`.writing-sentence-card[data-sentence-id="${CSS.escape(sid)}"]`);
+      if (!card) return;
+      for (const inp of card.querySelectorAll('.cloze-input')) {
+        const key = `${inp.dataset.clozeSid}::${inp.dataset.clozeIdx}`;
+        const exp = inp.dataset.expected || '';
+        inp.value = exp;
+        state.clozeValues.set(key, exp);
+        validateClozeInput(inp, false);
+      }
+    } else if (action === 'clear-cloze') {
+      const sid = actBtn.dataset.sid;
+      const card = panel.querySelector(`.writing-sentence-card[data-sentence-id="${CSS.escape(sid)}"]`);
+      if (!card) return;
+      for (const inp of card.querySelectorAll('.cloze-input')) {
+        const key = `${inp.dataset.clozeSid}::${inp.dataset.clozeIdx}`;
+        state.clozeValues.delete(key);
+        state.clozeStatus.delete(key);
+      }
+      render();
+    } else if (action === 'check-dictation' || action === 'reveal-dictation') {
+      const sid = actBtn.dataset.sid;
+      const card = panel.querySelector(`.writing-sentence-card[data-sentence-id="${CSS.escape(sid)}"]`);
+      const ta = card?.querySelector('.writing-dictation-input');
+      const userVal = ta ? ta.value : '';
+      state.dictationValues.set(sid, userVal);
+
+      if (action === 'reveal-dictation') {
+        state.dictationResult.set(sid, { score: 100, missing: [], revealed: true });
+        render();
+        return;
+      }
+
+      // Compute keyword coverage against the sentence's resolved primary text
+      const refText = card?.querySelector('[data-action="speak-sentence"]')?.dataset.text || '';
+      const stopWords = new Set(['the', 'a', 'an', 'of', 'in', 'to', 'and', 'for', 'on', 'at', 'is', 'are', 'that', 'this', 'with', 'as', 'by', 'be']);
+      const refTokens = normalizeAnswer(refText)
+        .split(' ')
+        .filter((w) => w.length >= 3 && !stopWords.has(w));
+      const uniqueRef = [...new Set(refTokens)];
+      const userSet = new Set(normalizeAnswer(userVal).split(' ').filter(Boolean));
+      const hit = uniqueRef.filter((w) => userSet.has(w));
+      const missing = uniqueRef.filter((w) => !userSet.has(w));
+      const score = uniqueRef.length ? Math.round((hit.length / uniqueRef.length) * 100) : 0;
+      state.dictationResult.set(sid, { score, missing, revealed: false });
+      announcePolite(`默写关键词命中率 ${score}%`);
+      render();
+    }
+  });
+
+  // Post-interaction validation on blur & Enter (never premature red errors while typing!)
+  panel.addEventListener(
+    'blur',
+    (e) => {
+      if (e.target.matches('.cloze-input')) {
+        validateClozeInput(e.target, true);
+      } else if (e.target.matches('.writing-dictation-input')) {
+        state.dictationValues.set(e.target.dataset.dictSid, e.target.value);
+      }
+    },
+    true
+  );
+
+  panel.addEventListener('input', (e) => {
+    if (e.target.matches('.cloze-input')) {
+      const key = `${e.target.dataset.clozeSid}::${e.target.dataset.clozeIdx}`;
+      state.clozeValues.set(key, e.target.value);
+      // Graceful recovery: clear error immediately if the user fixes it while editing
+      if (state.clozeStatus.get(key) === 'wrong') {
+        if (normalizeAnswer(e.target.value) === normalizeAnswer(e.target.dataset.expected || '')) {
+          validateClozeInput(e.target, false);
+        }
+      }
+    } else if (e.target.matches('.writing-dictation-input')) {
+      state.dictationValues.set(e.target.dataset.dictSid, e.target.value);
+    }
+  });
+
+  panel.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.matches('.cloze-input')) {
+      e.preventDefault();
+      validateClozeInput(e.target, true);
+    }
+  });
+
+  return { render };
+}

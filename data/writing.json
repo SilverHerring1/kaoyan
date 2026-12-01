@@ -1,0 +1,1587 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "style": "方案 A · 稳健自然外刊风（防雷同脱模润色）",
+    "sources": [
+      "1.27考研英语大作文模板（英一英二通用）.pdf（88 页，AI 归来）——保留最大公约数逻辑骨架",
+      "2.27考研英语小作文模板（英一英二通用）.pdf（34 页，AI 归来）——保留主被动书信/Notice/Minutes 决策树与 50 句功能体系"
+    ],
+    "principles": [
+      "保留高性价比通用结构（只换首段、二三段通用），不额外增加背诵负担",
+      "彻底铲除万人撞车套话（如 As is vividly depicted / With the rapid development / Definitely no one can deny / spare no pains / Only in this way can we embrace a brighter future）",
+      "改用拼写友好、复用站内词库的 The Guardian / Economist 社论句式，每句均提供主推版 + 轻量替换版 + 避雷对照"
+    ],
+    "totalTrainableSentences": 49,
+    "totalModels": 9
+  },
+  "big": {
+    "targetRange": [
+      160,
+      200
+    ],
+    "openings": [
+      {
+        "id": "chart_dynamic",
+        "label": "单图表 · 动态趋势",
+        "badge": "表格 / 折线 / 柱状",
+        "examHint": "如 2025 英一表格（家电拥有量）、2023 英二折线（健康素养）、2019 英二多方向变化",
+        "sampleTopic": "household appliance ownership in China",
+        "sentences": [
+          {
+            "id": "big-o-dyn-1",
+            "label": "首句 · 总体趋势",
+            "primary": "The {chart_type} tracks shifts in {topic} between {start_year} and {end_year}, pointing to {overall_trend}.",
+            "alt": "Data in the {chart_type} reveal how {topic} evolved from {start_year} to {end_year}, marked by {overall_trend}.",
+            "cn": "该图表追踪了某年份至某年份间某主题的变化，显示出某种总体趋势。",
+            "blanks": [
+              "tracks shifts in",
+              "pointing to"
+            ],
+            "clicheAvoided": "替换大众套话 `As is clearly shown in the chart above, ... has undergone dramatic changes`；用主动动词 `tracks shifts in` + 分词短语 `pointing to`，地道紧凑且不易拼错。",
+            "exampleFill": {
+              "chart_type": "table",
+              "topic": "household appliance ownership in China",
+              "start_year": "2014",
+              "end_year": "2023",
+              "overall_trend": "a broad expansion across major categories"
+            },
+            "tip": "主语直接用 The table / chart / line graph；多方向变化可将 overall_trend 换为 `divergent paths across categories`。"
+          },
+          {
+            "id": "big-o-dyn-2",
+            "label": "次句 · 关键数据对比",
+            "primary": "Specifically, {item_a} climbed {pace_a} from {val_a1} to {val_a2}, whereas {item_b} registered {pace_b} from {val_b1} to {val_b2}.",
+            "alt": "Most notably, {item_a} nearly doubled from {val_a1} to {val_a2}; over the same decade, {item_b} edged up from {val_b1} to {val_b2}.",
+            "cn": "具体而言，A 项从某数值快速/稳步攀升至某数值，而 B 项同期则录得小幅上升/下降。",
+            "blanks": [
+              "Specifically",
+              "climbed",
+              "whereas",
+              "registered"
+            ],
+            "clicheAvoided": "避免整段连用 `increased from ... to ...` 流水账；用 `climbed / registered / edged up` 搭配转折连词 `whereas`，兼顾增速副词与变化层次。",
+            "exampleFill": {
+              "item_a": "air-conditioner ownership per 100 households",
+              "pace_a": "sharply",
+              "val_a1": "75.2 units",
+              "val_a2": "145.9 units",
+              "item_b": "washing-machine ownership",
+              "pace_b": "a steadier gain",
+              "val_b1": "83.7",
+              "val_b2": "98.2"
+            },
+            "tip": "若只有 1 条折线（单方向），把后半句改为时间分段对比：from 2012 to 2016 ... before accelerating to ...。"
+          },
+          {
+            "id": "big-o-dyn-3",
+            "label": "尾句 · 提炼社会现象",
+            "primary": "Taken together, these figures underscore that {phenomenon}.",
+            "alt": "Behind these numbers lies a wider shift: {phenomenon}.",
+            "cn": "综合来看，这些数据凸显出某种正在加速的社会现象。",
+            "blanks": [
+              "Taken together",
+              "underscore that"
+            ],
+            "clicheAvoided": "替换烂大街的 `The purpose of the chart is to remind us that ...` 和 `It is apparent from the statistics that ...`；复用站内核心外刊动词 `underscore`（凸显/强调）。",
+            "exampleFill": {
+              "phenomenon": "Chinese families are upgrading both their living standards and everyday convenience"
+            },
+            "tip": "若首段已超过 65 词且趋势一目了然，可用最凝练的 `Behind these numbers lies a wider shift: ...` 收束，防止头重脚轻。"
+          }
+        ]
+      },
+      {
+        "id": "chart_static",
+        "label": "单图表 · 静态占比",
+        "badge": "柱状 / 饼图格局",
+        "examHint": "如 2026 英二（儿童户外活动看法）、2025 英二（老人休闲）、2024 英二（劳动实践收获）",
+        "sampleTopic": "respondents' views on children's outdoor activities",
+        "sentences": [
+          {
+            "id": "big-o-sta-1",
+            "label": "首句 · 格局总览（3D 法）",
+            "primary": "The {chart_type} breaks down {topic}, highlighting a clear preference for {top_item}.",
+            "alt": "The survey results in the {chart_type} reveal a marked gap in {topic}, with {top_item} taking the lead.",
+            "cn": "该图表细分了某主题的分布格局，凸显出人们对首要选项的明显偏好。",
+            "blanks": [
+              "breaks down",
+              "highlighting a clear preference for"
+            ],
+            "clicheAvoided": "摒弃 `The bar chart above presents the distribution of ...` 教科书模板味；`breaks down`（按项拆分数据）是《经济学人》图表新闻最高频动词。",
+            "exampleFill": {
+              "chart_type": "bar chart",
+              "topic": "parents' perceived benefits of outdoor activities for children",
+              "top_item": "nurturing curiosity and observational skills"
+            },
+            "tip": "3D 静态视角：分布（breaks down）、主导（taking the lead）、差距（a marked gap）。"
+          },
+          {
+            "id": "big-o-sta-2",
+            "label": "次句 · 首位与次位数据",
+            "primary": "At the top of the list stands {item_1} at {pct_1}, closely followed by {item_2} at {pct_2}, while {item_3} accounts for a smaller share of {pct_3}.",
+            "alt": "{item_1} and {item_2} command the largest shares at {pct_1} and {pct_2} respectively, well ahead of {item_3} ({pct_3}).",
+            "cn": "位居榜首的是 A 项（占比 X%），紧随其后的是 B 项（占比 Y%），而 C 项占比较小（Z%）。",
+            "blanks": [
+              "At the top of the list",
+              "closely followed by",
+              "accounts for"
+            ],
+            "clicheAvoided": "避免把四五个百分比平铺直叙写成一长串 `A, B, C and D account for ... respectively`；用头尾对比 + 倒装 `At the top of the list stands ...` 既自然又抓重点。",
+            "exampleFill": {
+              "item_1": "satisfying curiosity",
+              "pct_1": "54.6%",
+              "item_2": "sharpening observational skills",
+              "pct_2": "54.5%",
+              "item_3": "parent-child interaction",
+              "pct_3": "33.2%"
+            },
+            "tip": "静态图只挑 2～3 个核心极值写，切忌面面俱到导致第一段超 80 词。"
+          },
+          {
+            "id": "big-o-sta-3",
+            "label": "尾句 · 折射普遍共识",
+            "primary": "This breakdown reflects a growing consensus that {phenomenon}.",
+            "alt": "Such proportions signal that {phenomenon}.",
+            "cn": "这一占比分布反映出一种日益增强的共识：某事正受到普遍重视。",
+            "blanks": [
+              "breakdown",
+              "reflects a growing consensus that"
+            ],
+            "clicheAvoided": "替换 `Despite its apparent simplicity, the chart highlights the core information that ...` 的生硬中式过渡，更贴近外刊数据评论语感。",
+            "exampleFill": {
+              "phenomenon": "families increasingly value hands-on exploration alongside academic study"
+            },
+            "tip": "态度类静态图（如 2026 英一/英二）用 `growing consensus` 或 `mixed yet pragmatic attitude` 极为精准。"
+          }
+        ]
+      },
+      {
+        "id": "chart_dual",
+        "label": "双图表 / 图文组合",
+        "badge": "2024–2026 英一主力",
+        "examHint": "如 2026 英一（养老机器人接受度饼图 + 担忧柱状图）、2024 英一（公园漫画 + 数量柱状图）",
+        "sampleTopic": "public perceptions of elderly-care robots",
+        "sentences": [
+          {
+            "id": "big-o-dual-1",
+            "label": "首句 · 左右双图合写",
+            "primary": "The two charts capture a nuanced picture of {topic}: the {left_chart} gauges {left_focus}, while the {right_chart} pinpoints {right_focus}.",
+            "alt": "Taken side by side, the {left_chart} outlines {left_focus}, whereas the {right_chart} details {right_focus}.",
+            "cn": "两幅图表勾勒出某主题的立体图景：左图衡量了甲维度，右图则指明了乙维度。",
+            "blanks": [
+              "capture a nuanced picture of",
+              "gauges",
+              "pinpoints"
+            ],
+            "clicheAvoided": "替换千人一面的 `The chart on the left shows ..., while the chart on the right lists ...`；用 `capture a nuanced picture` + `gauges`（衡量态度）+ `pinpoints`（精准指出痛点）拉高词品。",
+            "exampleFill": {
+              "topic": "public perceptions of elderly-care robots",
+              "left_chart": "pie chart",
+              "left_focus": "consumers' overall acceptance",
+              "right_chart": "bar chart",
+              "right_focus": "their leading reservations"
+            },
+            "tip": "遇到 2024 英一「左漫画+右图表」时，直接将 `left_chart` 换为 `cartoon`、`gauges` 换为 `depicts` 即可无缝复用！"
+          },
+          {
+            "id": "big-o-dual-2",
+            "label": "次句 · 左图概况 + 右图核心",
+            "primary": "Over {left_stat} express {left_stance}, yet {right_top} tops the list of concerns at {right_pct_1}, ahead of {right_second} at {right_pct_2}.",
+            "alt": "Although {left_stat} show openness to {left_stance}, {right_top} ({right_pct_1}) and {right_second} ({right_pct_2}) remain major sticking points.",
+            "cn": "超过某比例的受访者表现出甲态度，然而乙痛点以最高占比居担忧首位，高于丙项。",
+            "blanks": [
+              "tops the list of concerns",
+              "ahead of"
+            ],
+            "clicheAvoided": "把两张图的数据用 `yet` 形成「总体欢迎 + 核心顾虑」的逻辑张力，天然衔接第二段「为什么受欢迎 / 为什么仍有顾虑」的深度分析。",
+            "exampleFill": {
+              "left_stat": "seven in ten respondents (72.1% combined)",
+              "left_stance": "full or partial willingness to adopt such robots",
+              "right_top": "safety",
+              "right_pct_1": "46.3%",
+              "right_second": "affordability",
+              "right_pct_2": "24.9%"
+            },
+            "tip": "2026 英一双图把 39.3% 完全接受 + 32.8% 部分接受合并概括为 `over seven in ten (72.1% combined)`，数据提炼感立现！"
+          },
+          {
+            "id": "big-o-dual-3",
+            "label": "尾句 · 点破张力与主题",
+            "primary": "Clearly, {topic_short} has entered the mainstream agenda, though {key_tension} still governs public trust.",
+            "alt": "These findings point to a clear tension: growing demand for {topic_short} paired with unresolved doubts over {key_tension}.",
+            "cn": "显然，该议题已进入主流视野，但某一关键痛点仍决定着公众信任度。",
+            "blanks": [
+              "mainstream agenda",
+              "governs public trust"
+            ],
+            "clicheAvoided": "替换空泛的 `has drawn growing attention from the public`；用 `mainstream agenda` + `governs public trust` 精准点题，给阅卷人耳目一新的感觉。",
+            "exampleFill": {
+              "topic_short": "robot-assisted eldercare",
+              "key_tension": "product safety and cost"
+            },
+            "tip": "若左右双图不存在矛盾（如 2024 公园漫画+数量增长），改用 `Clearly, expanded {topic_short} is already translating into everyday convenience.`。"
+          }
+        ]
+      },
+      {
+        "id": "picture",
+        "label": "图画漫画（防反押题）",
+        "badge": "单图 / 对话 / 双图对比",
+        "examHint": "如 2023 英一（龙舟文化）、2022 英一（校园讲座对话）、2020 英一（习惯对比）",
+        "sampleTopic": "preserving traditional culture among young people",
+        "sentences": [
+          {
+            "id": "big-o-pic-1",
+            "label": "首句 · 画面主体与动作",
+            "primary": "The cartoon captures a revealing scene: in {setting}, {subject} {action}, with {detail}.",
+            "alt": "In a simple yet telling sketch, {subject} is seen {action} in {setting}, {detail}.",
+            "cn": "这幅漫画定格了一个耐人寻味的场景：在某环境中，主体正在做某动作，并带有某表情/细节。",
+            "blanks": [
+              "captures a revealing scene",
+              "with"
+            ],
+            "clicheAvoided": "彻底铲除每年数万考生雷同的 `As is vividly/symbolically depicted in the cartoon above, ...` 和机械的 `lovely as well as cute`；保留原讲义「环境+主体+动作+细节」四步拆分法，但语感自然得多。",
+            "exampleFill": {
+              "setting": "a bustling riverside village",
+              "subject": "local residents and eager young spectators",
+              "action": "gather to watch a spirited dragon-boat race",
+              "detail": "excitement written across their faces"
+            },
+            "tip": "若为双图对比，将冒号后改为 `on the left, ...; on the right, by contrast, ...`；若为对话图，用间接转述 `one remarks that ..., whereas the other counters that ...`。"
+          },
+          {
+            "id": "big-o-pic-2",
+            "label": "次句 · 标题/对话转述（可选）",
+            "primary": "The caption beneath the drawing adds weight to the scene, noting that {caption_paraphrase}.",
+            "alt": "Their brief exchange sharpens the contrast: one dismisses {view_a}, whereas the other insists that {view_b}.",
+            "cn": "画下文字/人物对话进一步点明画面深意，指出某种现象或两种态度反差。",
+            "blanks": [
+              "adds weight to",
+              "noting that"
+            ],
+            "clicheAvoided": "替换生硬的 `A profound statement is placed below the picture:`；优先用转述而非照抄口语对话。",
+            "exampleFill": {
+              "caption_paraphrase": "such traditional festivals are regaining vitality in the modern village"
+            },
+            "tip": "如果画面已有足够细节且无文字，可跳过本句直接接尾句点题。"
+          },
+          {
+            "id": "big-o-pic-3",
+            "label": "尾句 · 揭示寓意",
+            "primary": "Beneath its lighthearted surface, the illustration underscores why {theme_statement}.",
+            "alt": "Simple as the sketch appears, it points directly to a vital truth: {theme_statement}.",
+            "cn": "在轻松的画面背后，这幅漫画凸显了为何某品质/现象至关重要。",
+            "blanks": [
+              "Beneath its lighthearted surface",
+              "underscores why"
+            ],
+            "clicheAvoided": "替换烂大街的 `The primary intention of the drawing is to remind the whole society that ... is so indispensable that ...`（冗长且模板感极重）。",
+            "exampleFill": {
+              "theme_statement": "keeping cultural traditions alive depends on active participation across generations"
+            },
+            "tip": "图画类万能核心公式：品质/精神 + `matters far more than ...` / `remains indispensable to ...`。"
+          }
+        ]
+      },
+      {
+        "id": "text",
+        "label": "文字材料（新大纲预案）",
+        "badge": "阅读节选 + 表明立场",
+        "examHint": "新考纲样题 1（坦诚面对不确定性赢得信任）、样题 2（儿童沉迷屏幕背后是失去线下社交）",
+        "sampleTopic": "communicating uncertainty transparently to build trust",
+        "sentences": [
+          {
+            "id": "big-o-txt-1",
+            "label": "首句 · 精炼转述背景与作者观点",
+            "primary": "In the excerpt, the author challenges the assumption that {common_myth}, arguing instead that {author_claim}.",
+            "alt": "Addressing a widespread concern over {topic_short}, the passage contends that {author_claim}.",
+            "cn": "在节选材料中，作者质疑了某种常见假设，转而主张某一核心观点。",
+            "blanks": [
+              "challenges the assumption that",
+              "arguing instead that"
+            ],
+            "clicheAvoided": "替换平淡模板 `With the rapid advancement of society and technology, ... The author believes that ...`；用 `challenges the assumption that ... arguing instead that ...` 一句压缩背景+作者立场，高级且不抄原文。",
+            "exampleFill": {
+              "common_myth": "admitting uncertainty undermines professional credibility",
+              "author_claim": "honesty about what we do not know actually fosters deeper trust"
+            },
+            "tip": "转述铁律：换动词、换词性、合并两句为一句，绝不连续照抄题干超过 5 个词。"
+          },
+          {
+            "id": "big-o-txt-2",
+            "label": "次句 · 明确个人立场（题干必答）",
+            "primary": "I largely share this assessment, as {stance_reason}.",
+            "alt": "While I agree with the author's core insight, a balanced view must also recognize that {stance_nuance}.",
+            "cn": "我在很大程度上认同这一判断，因为某核心理由。（或部分同意：认同核心洞见，但还需看到另一面。）",
+            "blanks": [
+              "largely share this assessment"
+            ],
+            "clicheAvoided": "替换中式直译 `I fully agree with the author's viewpoint.`；用 `largely share this assessment`（同意）或 `agree with the core insight, yet ...`（辩证），自然显学术气质。",
+            "exampleFill": {
+              "stance_reason": "credibility in modern workplaces rests as much on integrity as on technical certainty"
+            },
+            "tip": "文字题干必问 `whether or to what extent you agree`，本句绝不可省！"
+          }
+        ]
+      }
+    ],
+    "reasonTransition": {
+      "id": "big-r-trans",
+      "label": "第二段 · 承上启下过渡句",
+      "primary": "Several interconnected factors help explain this trend.",
+      "alt": "Behind this shift lie a handful of practical, economic, and social drivers.",
+      "cn": "多个相互关联的因素共同解释了这一趋势。",
+      "blanks": [
+        "interconnected factors",
+        "help explain"
+      ],
+      "clicheAvoided": "彻底替换烂大街的 `There are several/a host of reasons accounting for this phenomenon from my perspective.`，短小干练、完全外刊化。",
+      "exampleFill": {},
+      "tip": "第二段开头只需 8–12 词起承转合，把字数留给后面三条有血有肉的论证！"
+    },
+    "reasonFrames": [
+      {
+        "id": "big-r-clause",
+        "label": "论证引擎 1 · 核心驱动（从句/动词升级）",
+        "primary": "First, {driver_clause} plays a pivotal role in {dim_benefit}.",
+        "alt": "First and foremost, {driver_clause} directly translates into {dim_benefit}.",
+        "cn": "首先，某核心驱动因素在促进某维度福祉/发展方面起着关键作用。",
+        "blanks": [
+          "plays a pivotal role in"
+        ],
+        "clicheAvoided": "对应原讲义方案三，去掉了冗长撞车的 `Definitely no one can deny the fact that ...` 前缀，直接主谓落笔，动词用站内高频词 `pivotal` / `translates into`。",
+        "exampleFill": {
+          "driver_clause": "rising living standards and targeted public investment",
+          "dim_benefit": "wider access to reliable public services and everyday convenience"
+        },
+        "tip": "把「六大维度语料」直接注入 `{dim_benefit}` 即可秒出高分句！"
+      },
+      {
+        "id": "big-r-inversion",
+        "label": "论证引擎 2 · 递进双益（Not only 倒装）",
+        "primary": "Equally important, not only does {topic_action} bolster {dim_benefit_1}, but it also eases {dim_benefit_2}.",
+        "alt": "Moreover, {topic_action} does more than bolster {dim_benefit_1}; it also fosters {dim_benefit_2}.",
+        "cn": "同样重要的是，某举措不仅强化了维度一的好处，也缓解/促进了维度二的问题。",
+        "blanks": [
+          "Equally important",
+          "not only does",
+          "bolster"
+        ],
+        "clicheAvoided": "对应原讲义方案四，保留阅卷老师一眼识别的倒装加分点，但把空洞的 `increase / enable them to` 换为外刊动词 `bolster / eases / fosters`。",
+        "exampleFill": {
+          "topic_action": "wider adoption of smart care tools",
+          "dim_benefit_1": "seniors' daily safety and independence",
+          "dim_benefit_2": "the practical strain placed on working families"
+        },
+        "tip": "注意主语单复数：单数/动名词用 `does`，复数名词（如 `outdoor activities`）用 `do`！"
+      },
+      {
+        "id": "big-r-contrast",
+        "label": "论证引擎 3 · 对比凸显（Compared with + 分词结果）",
+        "primary": "Compared with {baseline}, {topic_short} offers {comparative_edge}, thereby fostering {dim_benefit}.",
+        "alt": "Unlike {baseline}, {topic_short} delivers {comparative_edge}, making it far easier to achieve {dim_benefit}.",
+        "cn": "与传统/旧方式相比，该主题提供了更突出的优势，从而促进了某维度目标。",
+        "blanks": [
+          "Compared with",
+          "thereby fostering"
+        ],
+        "clicheAvoided": "对应原讲义方案六，结构极稳；即使题目未给出对比对象，也可主动构造 `traditional approaches / passive routines / short-term fixes` 制造对比！",
+        "exampleFill": {
+          "baseline": "conventional reliance on family care alone",
+          "topic_short": "intelligent assistance",
+          "comparative_edge": "round-the-clock monitoring and timely alerts",
+          "dim_benefit": "a more sustainable balance between work and caregiving"
+        },
+        "tip": "用 `, thereby doing` 代替累赘的 `, which is making it easier to ...`，简洁优雅。"
+      },
+      {
+        "id": "big-r-example",
+        "label": "论证引擎 4 · 身边实证（去 Kevin 化微案例）",
+        "primary": "A telling case can be seen in {micro_case}, where {case_action} has visibly {case_outcome}.",
+        "alt": "In everyday life, {micro_case} illustrates this point well: {case_action}, which in turn {case_outcome}.",
+        "cn": "一个颇具说服力的缩影体现在某具体场景中，那里的某做法已明显带来某积极结果。",
+        "blanks": [
+          "A telling case can be seen in",
+          "visibly"
+        ],
+        "clicheAvoided": "对应原讲义方案一，但坚决淘汰全网泛滥的 `For instance, my roommate, Kevin, is passionate about ...`！改用社区/医院/校园/家庭的真实观察视角，立刻像一篇真实专栏文章。",
+        "exampleFill": {
+          "micro_case": "many urban neighborhoods",
+          "case_action": "upgrading community clinics and smart-care pilots",
+          "case_outcome": "improved residents' sense of security and daily satisfaction"
+        },
+        "tip": "备 2 个万能微场景（社区生活 / 高校校园）即可覆盖 90% 考研真题。"
+      },
+      {
+        "id": "big-r-conditional",
+        "label": "论证引擎 5 · 反面假设（务实版虚拟语气）",
+        "primary": "Finally, were {actor} to overlook {topic_short}, {consequence_target} would struggle to {missing_benefit}.",
+        "alt": "Without sustained progress in {topic_short}, {consequence_target} would face mounting strain in trying to {missing_benefit}.",
+        "cn": "最后，倘若相关方忽视了某主题，对应群体/社会将难以实现某关键目标。",
+        "blanks": [
+          "were",
+          "to overlook",
+          "would struggle to"
+        ],
+        "clicheAvoided": "对应原讲义方案五，保留虚拟语气语法亮点（倒装 `were ... to ...` 或含蓄虚拟 `Without ...`），同时删掉极其夸张中式的 `confronted with an unpromising and fruitless future`！",
+        "exampleFill": {
+          "actor": "society",
+          "topic_short": "affordable and safe eldercare",
+          "consequence_target": "an aging population",
+          "missing_benefit": "maintain both dignity and long-term well-being"
+        },
+        "tip": "家电/消费类中性题不必硬扣帽子，换用 `Without ...` 务实收尾更显克制。"
+      }
+    ],
+    "controversyBlock": {
+      "id": "big-r-controversy",
+      "label": "争议/双面题切换骨架（利弊权衡）",
+      "primary": "Proponents point out that {topic_short} {merit}, whereas critics caution that it may also {risk}; a discerning response therefore requires weighing real gains against potential pitfalls.",
+      "alt": "While supporters credit {topic_short} with {merit}, skeptics warn that unchecked reliance could {risk}, calling for a measured approach.",
+      "cn": "支持者指出其核心收益，而批评者提醒其潜在风险；因此理性的应对之道在于权衡实益与隐患。",
+      "blanks": [
+        "Proponents point out that",
+        "critics caution that",
+        "discerning"
+      ],
+      "clicheAvoided": "替换撞车套话 `Every coin has two sides / discard the dross and select the essence`；复用站内高频阅读词 `discerning`（有辨识力的）。",
+      "exampleFill": {
+        "topic_short": "digital technology",
+        "merit": "broadens access to knowledge and cuts everyday friction",
+        "risk": "erode face-to-face connection and fuel distraction"
+      },
+      "tip": "仅在题目明显呈现正反冲突（如 2026 养老机器人接受 vs 担忧、网络利弊、AI 替代）时启用。"
+    },
+    "dimensions": [
+      {
+        "id": "society",
+        "label": "社会民生与治理",
+        "short": "社会/民生",
+        "tone": "sky",
+        "driverClause": "steady upgrades in public services and community infrastructure",
+        "benefitPhrase": "higher living standards, social cohesion, and everyday convenience",
+        "measurePhrase": "expand accessible public facilities and strengthen grassroots governance",
+        "vocab": [
+          {
+            "en": "public services & infrastructure",
+            "cn": "公共服务与基础设施"
+          },
+          {
+            "en": "people's well-being / livelihood",
+            "cn": "民生福祉"
+          },
+          {
+            "en": "elderly care services",
+            "cn": "养老服务（26英一）"
+          },
+          {
+            "en": "social cohesion & equity",
+            "cn": "社会凝聚力与公平"
+          },
+          {
+            "en": "everyday convenience",
+            "cn": "日常便利"
+          },
+          {
+            "en": "aging society",
+            "cn": "老龄化社会"
+          }
+        ]
+      },
+      {
+        "id": "economy",
+        "label": "经济收入与消费",
+        "short": "经济/消费",
+        "tone": "amber",
+        "driverClause": "rising disposable incomes and a more mature domestic market",
+        "benefitPhrase": "sustained economic vitality and healthier household consumption",
+        "measurePhrase": "encourage fair competition, targeted subsidies, and industrial upgrading",
+        "vocab": [
+          {
+            "en": "disposable income",
+            "cn": "可支配收入（25英一）"
+          },
+          {
+            "en": "sustained growth",
+            "cn": "持续增长"
+          },
+          {
+            "en": "consumer demand",
+            "cn": "消费需求"
+          },
+          {
+            "en": "industrial upgrading",
+            "cn": "产业升级"
+          },
+          {
+            "en": "affordability & value",
+            "cn": "可负担性与性价比"
+          },
+          {
+            "en": "employment prospects",
+            "cn": "就业前景"
+          }
+        ]
+      },
+      {
+        "id": "tech",
+        "label": "科技创新与安全",
+        "short": "科技/智能",
+        "tone": "indigo",
+        "driverClause": "rapid advances in digital tools and intelligent manufacturing",
+        "benefitPhrase": "greater operational efficiency and more reliable smart services",
+        "measurePhrase": "enforce clear safety standards, privacy safeguards, and core R&D",
+        "vocab": [
+          {
+            "en": "technological innovation",
+            "cn": "科技创新"
+          },
+          {
+            "en": "digital transformation",
+            "cn": "数字化转型"
+          },
+          {
+            "en": "smart / intelligent devices",
+            "cn": "智能设备"
+          },
+          {
+            "en": "safety standards & regulation",
+            "cn": "安全标准与监管（26英一）"
+          },
+          {
+            "en": "data privacy protection",
+            "cn": "隐私保护"
+          },
+          {
+            "en": "technical reliability",
+            "cn": "技术可靠性"
+          }
+        ]
+      },
+      {
+        "id": "personal",
+        "label": "个人成长与健康",
+        "short": "个人/健康",
+        "tone": "emerald",
+        "driverClause": "growing awareness of holistic growth and physical and mental health",
+        "benefitPhrase": "sharper practical skills, resilience, and lifelong self-improvement",
+        "measurePhrase": "cultivate healthy routines, curiosity, and independent thinking",
+        "vocab": [
+          {
+            "en": "physical and mental well-being",
+            "cn": "身心健康（26英二）"
+          },
+          {
+            "en": "practical / hands-on skills",
+            "cn": "实践动手能力（24英二）"
+          },
+          {
+            "en": "curiosity & critical thinking",
+            "cn": "好奇心与批判性思维"
+          },
+          {
+            "en": "psychological resilience",
+            "cn": "心理韧性"
+          },
+          {
+            "en": "work-life balance",
+            "cn": "工作与生活平衡"
+          },
+          {
+            "en": "lifelong learning",
+            "cn": "终身学习"
+          }
+        ]
+      },
+      {
+        "id": "culture",
+        "label": "文化传承与交流",
+        "short": "文化/交流",
+        "tone": "purple",
+        "driverClause": "renewed appreciation for cultural heritage and open exchange",
+        "benefitPhrase": "stronger cultural identity, mutual understanding, and creative vitality",
+        "measurePhrase": "blend digital preservation with inclusive cultural outreach",
+        "vocab": [
+          {
+            "en": "cultural heritage / inheritance",
+            "cn": "文化遗产与传承（23英一）"
+          },
+          {
+            "en": "cultural confidence & identity",
+            "cn": "文化自信与认同"
+          },
+          {
+            "en": "digital preservation",
+            "cn": "数字化保护"
+          },
+          {
+            "en": "mutual understanding",
+            "cn": "相互理解"
+          },
+          {
+            "en": "cultural diversity & inclusion",
+            "cn": "文化多元与包容"
+          },
+          {
+            "en": "people-to-people exchange",
+            "cn": "人文交流"
+          }
+        ]
+      },
+      {
+        "id": "nature",
+        "label": "自然生态与环保",
+        "short": "自然/环保",
+        "tone": "teal",
+        "driverClause": "heightened public commitment to green living and sustainability",
+        "benefitPhrase": "a healthier ecological balance and closer connection with nature",
+        "measurePhrase": "promote low-carbon habits, resource conservation, and green spaces",
+        "vocab": [
+          {
+            "en": "sustainable development",
+            "cn": "可持续发展"
+          },
+          {
+            "en": "ecological balance",
+            "cn": "生态平衡"
+          },
+          {
+            "en": "green transition / lifestyle",
+            "cn": "绿色转型/生活方式"
+          },
+          {
+            "en": "connection with nature",
+            "cn": "亲近自然（26英二）"
+          },
+          {
+            "en": "carbon reduction",
+            "cn": "碳减排"
+          },
+          {
+            "en": "livable urban environment",
+            "cn": "宜居城市环境（24英一）"
+          }
+        ]
+      }
+    ],
+    "ending": {
+      "summary": {
+        "id": "big-e-sum",
+        "label": "第三段首句 · 总结重申",
+        "primary": "Overall, these trends make clear that {topic_short} is not a passing fad, but a lasting priority.",
+        "alt": "In short, {topic_short} warrants sustained attention rather than short-term enthusiasm.",
+        "cn": "总体而言，这些趋势清楚表明某主题并非一时风潮，而是一项长期要务。",
+        "blanks": [
+          "make clear that",
+          "not a passing fad",
+          "lasting priority"
+        ],
+        "clicheAvoided": "替换烂大街的 `All in all, it is not difficult to draw the conclusion that enough attention must be paid to ...`；沿用原讲义 `not an option, but a necessity` 的金句逻辑，改写为外刊味十足的 `not a passing fad, but a lasting priority`。",
+        "exampleFill": {
+          "topic_short": "safe and accessible eldercare technology"
+        },
+        "tip": "若题目偏负面问题（如网瘾、焦虑），可换用 alt 版 `warrants sustained attention and practical safeguards`。"
+      },
+      "measures": [
+        {
+          "id": "policy",
+          "label": "政府与监管",
+          "sentence": {
+            "id": "big-e-m-policy",
+            "label": "措施 A · 政府与政策监管",
+            "primary": "To sustain this momentum, policymakers should put clear standards and targeted incentives in place to {policy_goal}.",
+            "alt": "On the policy front, authorities should combine clear regulation with sustained funding to {policy_goal}.",
+            "cn": "为保持这一势头，政策制定者应建立明确标准并推出精准激励，以实现某目标。",
+            "blanks": [
+              "sustain this momentum",
+              "clear standards",
+              "targeted incentives"
+            ],
+            "clicheAvoided": "替换撞车率最高的 `For one thing, it is imperative for the authorities to make strict laws to ...`；`put ... in place` 是外刊治理类报道最地道的动作表达。",
+            "exampleFill": {
+              "policy_goal": "guarantee safety standards and widen public access"
+            },
+            "tip": "适用于几乎所有宏观社会、科技、环保、基础设施类考题。"
+          }
+        },
+        {
+          "id": "industry",
+          "label": "企业与高校/机构",
+          "sentence": {
+            "id": "big-e-m-industry",
+            "label": "措施 B · 企业与高校机构",
+            "primary": "At the same time, enterprises and institutions need to prioritize quality, affordability, and user trust in {inst_goal}.",
+            "alt": "Meanwhile, providers and schools should invest steadily in better design and practical guidance to {inst_goal}.",
+            "cn": "与此同时，企业与机构需要在某领域将质量、可负担性与用户信任置于首位。",
+            "blanks": [
+              "prioritize quality",
+              "user trust"
+            ],
+            "clicheAvoided": "替换生硬的 `enterprises ought to spare no pains to enhance product quality`；去掉 `spare no pains to`（中式考场高频模板词）。",
+            "exampleFill": {
+              "inst_goal": "delivering reliable, people-centered solutions"
+            },
+            "tip": "消费、科技、教育类题目百搭（学校类把 enterprises 换为 universities）。"
+          }
+        },
+        {
+          "id": "media",
+          "label": "媒体与社会倡导",
+          "sentence": {
+            "id": "big-e-m-media",
+            "label": "措施 C · 媒体与公共倡导",
+            "primary": "Public media and community groups can likewise foster wider awareness by highlighting {media_goal}.",
+            "alt": "Equally useful, mainstream and digital media should use relatable stories to encourage {media_goal}.",
+            "cn": "公共媒体与社区组织同样可以通过宣传某实践来提升公众认知。",
+            "blanks": [
+              "foster wider awareness",
+              "highlighting"
+            ],
+            "clicheAvoided": "替换冗长的 `New media platforms, ranging from short video apps to social media, should appeal to users to ...`。",
+            "exampleFill": {
+              "media_goal": "practical success stories and informed public debate"
+            },
+            "tip": "文化传承、环保、健康素养、关爱老人等话题极佳。"
+          }
+        },
+        {
+          "id": "individual",
+          "label": "个人与家庭践行",
+          "sentence": {
+            "id": "big-e-m-individual",
+            "label": "措施 D · 个人与家庭行动",
+            "primary": "At the personal level, individuals and families should adopt a proactive yet discerning attitude toward {personal_goal}.",
+            "alt": "Ultimately, everyday choices matter: families and young people can turn awareness into lasting habits by {personal_goal}.",
+            "cn": "在个人层面，个体与家庭应当对某事采取积极而理性的态度。",
+            "blanks": [
+              "At the personal level",
+              "proactive yet discerning"
+            ],
+            "clicheAvoided": "替换空喊口号的 `We should spare no pains to ... and make the global village better`。",
+            "exampleFill": {
+              "personal_goal": "balancing convenience with real human care"
+            },
+            "tip": "图画品质类（坚持/习惯/阅读/户外活动）及文字材料题必选！"
+          }
+        }
+      ],
+      "outlook": {
+        "id": "big-e-out",
+        "label": "全篇尾句 · 务实展望",
+        "primary": "With coordinated effort across these fronts, {topic_short} can translate into lasting benefits for both individuals and society.",
+        "alt": "If such steps take hold, a healthier balance between {balance_a} and {balance_b} will be firmly within reach.",
+        "cn": "随着各方面协同发力，该议题必将转化为惠及个人与社会的长远红利。",
+        "blanks": [
+          "coordinated effort",
+          "translate into",
+          "lasting benefits"
+        ],
+        "clicheAvoided": "彻底淘汰全网撞车王 `Only in this way can we embrace a brighter and more promising future.`！复用站内高频词组 `translate into`（转化为），稳健克制、外刊感拉满。",
+        "exampleFill": {
+          "topic_short": "these advances",
+          "balance_a": "technological convenience",
+          "balance_b": "human warmth"
+        },
+        "tip": "倒装如需保留，前文第二段已有 `not only does` / `were ... to`，结尾用干净的陈述句收束反而更显高级。"
+      }
+    }
+  },
+  "small": {
+    "targetRange": [
+      90,
+      125
+    ],
+    "salutations": [
+      {
+        "case": "1. 题干给出具体姓名（朋友 / 熟人）",
+        "rule": "Dear + 名（First Name），如 Dear Paul, / Dear David,",
+        "signoff": "Yours sincerely, / Best regards, + Li Ming",
+        "example": "2025 英一（Paul）、2026 英一（Jack）、2023 英二（David）"
+      },
+      {
+        "case": "2. 题干只给身份职衔（教授 / 编辑 / 经理）",
+        "rule": "Dear Professor, / Dear Editor, / Dear Sir or Madam,",
+        "signoff": "Yours sincerely, + Li Ming（正式公务落款）",
+        "example": "2022 英一（a professor at a British university）"
+      },
+      {
+        "case": "3. 群发信件（留学生 / 全体新生 / 社团成员）",
+        "rule": "Dear International Students, / Dear Friends, / Dear Fellow Students,",
+        "signoff": "Yours sincerely, / Warm regards, + Li Ming",
+        "example": "2022 英二（international students）、2019 英一（students）"
+      },
+      {
+        "case": "4. 非书信类（Notice 通知 / Minutes 会议纪要）",
+        "rule": "Notice 居中标题 + 右上角日期 + 右下角署名；Minutes 写全 Date / Time / Location / Objective / Attendees + Recorded by",
+        "signoff": "Student Union / Recorded by: Li Ming",
+        "example": "2023 英一（Notice 招募）、2020 英一（Notice 赛事）、新大纲 Minutes"
+      }
+    ],
+    "genres": [
+      {
+        "id": "letter_passive",
+        "label": "被动回复信（熟人 / 邮件）",
+        "badge": "近两年英一高频",
+        "examHint": "如 2026 英一（回复家书展兴趣）、2025 英一（回复创新手工展与帮忙）",
+        "header": "Dear {recipient},",
+        "footer": "Best regards,\nLi Ming",
+        "defaultClusters": [
+          "event_info",
+          "event_flow",
+          "event_gain"
+        ],
+        "opening": [
+          {
+            "id": "sm-o-pas-1",
+            "label": "首段第 1 句 · 自然回信寒暄",
+            "primary": "Thank you for reaching out—it is great to hear of your interest in {topic}.",
+            "alt": "Thanks so much for your note; I was delighted to learn that you would like to know more about {topic}.",
+            "cn": "感谢来信——很高兴得知你对某活动/主题感兴趣。",
+            "blanks": [
+              "reaching out",
+              "hear of your interest in"
+            ],
+            "clicheAvoided": "替换僵硬套话 `Thanks for your email. I am very glad to hear that you are interested in ...`；破折号衔接更像真实英文邮件。",
+            "exampleFill": {
+              "recipient": "Paul",
+              "topic": "our upcoming craft-making exhibition"
+            },
+            "tip": "如果对方来信提及困难/坏消息，替换为 `I was sorry to hear about {issue}, and I hope things are improving.`。"
+          },
+          {
+            "id": "sm-o-pas-2",
+            "label": "首段第 2 句 · 切入写信意图",
+            "primary": "I am writing to share a few key details about {detail_focus} and {second_purpose}.",
+            "alt": "Below is a brief overview of {detail_focus}, along with how we can {second_purpose}.",
+            "cn": "写信是想与你分享某事的关键细节，并完成题干第二项要求。",
+            "blanks": [
+              "share a few key details about"
+            ],
+            "clicheAvoided": "替换死板的 `I am writing this letter in order to provide further details about the plan.`；`share a few key details` 自然流畅。",
+            "exampleFill": {
+              "detail_focus": "the exhibition schedule",
+              "second_purpose": "coordinate your generous offer to help"
+            },
+            "tip": "务必把题干两个要点都在首段或次段显性回应，避免漏点扣分！"
+          }
+        ],
+        "closing": {
+          "id": "sm-c-pas",
+          "label": "尾段 · 期待回复/相聚",
+          "primary": "Please let me know if any part of the plan needs adjustment—I look forward to seeing you there.",
+          "alt": "Do feel free to write back with any thoughts or questions, and I look forward to catching up soon.",
+          "cn": "若计划有任何需要调整之处请随时告知——期待届时相见。",
+          "blanks": [
+            "needs adjustment",
+            "look forward to seeing you"
+          ],
+          "clicheAvoided": "替换千篇一律的 `I would be grateful if you could reply at your earliest convenience. I am looking forward to hearing from you soon.`。",
+          "exampleFill": {},
+          "tip": "熟人邮件切忌过度官腔；简短真诚的一句话收尾最加分。"
+        }
+      },
+      {
+        "id": "letter_active",
+        "label": "主动公务信（邀请/建议/自荐/投诉）",
+        "badge": "正式场景通用",
+        "examHint": "如 2022 英一（致英国教授邀请函）、2018 英一（邀请外教）、建议信/申请信",
+        "header": "Dear {recipient},",
+        "footer": "Yours sincerely,\nLi Ming",
+        "defaultClusters": [
+          "event_info",
+          "event_theme",
+          "event_audience"
+        ],
+        "opening": [
+          {
+            "id": "sm-o-act-1",
+            "label": "首段 · 身份交代 + 正式意图",
+            "primary": "As {identity}, I am writing to {action_purpose} {topic}.",
+            "alt": "Writing on behalf of {org_name}, I would like to {action_purpose} {topic}.",
+            "cn": "作为某身份（或代表某组织），我致信旨在发出邀请/提出建议/申请某职位。",
+            "blanks": [
+              "As",
+              "I am writing to"
+            ],
+            "clicheAvoided": "合并原讲义两句碎句（`I am a student from... It is my honor to...`），用干净的 `As ..., I am writing to ...` 一句直切主题，省词又得体。",
+            "exampleFill": {
+              "recipient": "Professor",
+              "identity": "a student organizer in the Engineering Department",
+              "org_name": "our university's student organizing committee",
+              "action_purpose": "warmly invite you to lead a student team in",
+              "topic": "our upcoming International Innovation Contest"
+            },
+            "tip": "意图动词池：`warmly invite you to` / `offer several practical suggestions on` / `apply for` / `draw your attention to`。"
+          }
+        ],
+        "closing": {
+          "id": "sm-c-act",
+          "label": "尾段 · 礼貌致谢与候复",
+          "primary": "Thank you for your time and consideration, and I would greatly appreciate a brief reply whenever convenient.",
+          "alt": "Should you require any further information, please do not hesitate to get in touch; I look forward to your reply.",
+          "cn": "感谢您的宝贵时间与考虑，方便时烦请惠复。",
+          "blanks": [
+            "time and consideration",
+            "greatly appreciate"
+          ],
+          "clicheAvoided": "比生硬的 `Your prompt reply will be highly appreciated.` 更礼貌克制，不会给教授/长辈催促感。",
+          "exampleFill": {},
+          "tip": "给教授/机构写信切忌用 `reply as soon as possible` 这类催促语气！"
+        }
+      },
+      {
+        "id": "notice",
+        "label": "Notice（通知 / 招募告示）",
+        "badge": "2023 / 2020 英一",
+        "examHint": "校园竞赛通知、教授调研助理招募、志愿活动告示（第二段直接复用书信功能句！）",
+        "header": "Notice\nDecember 20, 2026",
+        "footer": "The Student Union",
+        "defaultClusters": [
+          "event_info",
+          "ability_recruit",
+          "event_gain"
+        ],
+        "opening": [
+          {
+            "id": "sm-o-not-1",
+            "label": "首段 · 发布通知与目的",
+            "primary": "To {notice_aim}, {host_org} will launch {topic}, and all interested students are welcome to apply.",
+            "alt": "{host_org} is pleased to announce {topic}, aimed at {notice_aim_gerund}. Key details are outlined below.",
+            "cn": "为实现某目的，某组织将启动某活动/项目，欢迎所有感兴趣的同学报名。",
+            "blanks": [
+              "launch",
+              "all interested students are welcome"
+            ],
+            "clicheAvoided": "替换冗长套话 `It is a pleasure to inform everyone that ... This notice serves the purpose of ... The relevant matters are hereby notified as follows.`；一句交代目的、主体与号召。",
+            "exampleFill": {
+              "notice_aim": "enrich campus cultural life and support student research",
+              "notice_aim_gerund": "enriching campus life and broadening students' horizons",
+              "host_org": "the Student Union",
+              "topic": "the Annual Campus Innovation Project"
+            },
+            "tip": "Notice 格式铁律：标题 Notice 居中、日期放右上角、落款放右下角，严禁写 Dear XXX！"
+          }
+        ],
+        "closing": {
+          "id": "sm-c-not",
+          "label": "尾段 · 报名方式与截止时间",
+          "primary": "Interested applicants should email a brief application to campus@university.edu by {deadline}; we look forward to your active participation.",
+          "alt": "To sign up, please send your name and department to campus@university.edu before {deadline}, and arrive on time once confirmed.",
+          "cn": "有意报名者请于截止日期前发送简短申请至指定邮箱；期待大家积极参与。",
+          "blanks": [
+            "Interested applicants should email",
+            "active participation"
+          ],
+          "clicheAvoided": "替换口语化且不正式的 `Put it into practice! Please email us at 123456@qq.com`（考场用 `campus@university.edu` 更规范得体）。",
+          "exampleFill": {
+            "deadline": "next Friday"
+          },
+          "tip": "永远不要在考研小作文里写 `123456@qq.com` 或 `scan the QR code`（国外阅卷场景中规范校内邮箱最安全）。"
+        }
+      },
+      {
+        "id": "minutes",
+        "label": "Minutes（会议纪要 · 新题型）",
+        "badge": "新大纲必防格式",
+        "examHint": "尚未考过但一直在考纲内：记住 5 行固定表头 + 议程讨论决议 4 步，10 分钟拿下！",
+        "header": "Minutes of Meeting\nDate: December 20, 2026  |  Time: 10:00–11:30 a.m.\nLocation: Conference Room A111\nObjective: {objective}\nAttendees: {attendees}",
+        "footer": "Recorded by: Li Ming",
+        "defaultClusters": [
+          "minutes_open",
+          "minutes_discuss",
+          "minutes_decide"
+        ],
+        "opening": [
+          {
+            "id": "sm-o-min-1",
+            "label": "纪要导语 · 会议开场与目标",
+            "primary": "The meeting opened with brief remarks from {chair}, outlining the agenda to {agenda_goal}.",
+            "alt": "Chaired by {chair}, the session was convened to review recent progress and {agenda_goal}.",
+            "cn": "会议在主持人的简短开场白中拉开序幕，明确了本次议程目标。",
+            "blanks": [
+              "opened with brief remarks",
+              "outlining the agenda"
+            ],
+            "clicheAvoided": "替换机械拼接 `The meeting commenced with a warm welcome ... The meeting aimed to ... Many students participated in the discussion.`，紧凑正式符合真实英文纪要规范。",
+            "exampleFill": {
+              "objective": "Planning the Upcoming Campus Cultural Festival",
+              "attendees": "Student Union Representatives & Faculty Advisors",
+              "chair": "the committee chair",
+              "agenda_goal": "finalize plans for the upcoming campus event"
+            },
+            "tip": "纪要时态统一用**一般过去时**（opened / noted / agreed / resolved）！"
+          }
+        ],
+        "closing": {
+          "id": "sm-c-min",
+          "label": "纪要收尾 · 致谢与后续跟进",
+          "primary": "The session concluded with appreciation for everyone's input, and follow-up details will be circulated via email.",
+          "alt": "Before adjourning, the chair thanked all attendees for their constructive proposals and confirmed that action items would be shared by email.",
+          "cn": "会议在感谢各方建言中结束，后续细节将通过邮件同步。",
+          "blanks": [
+            "concluded with appreciation",
+            "circulated via email"
+          ],
+          "clicheAvoided": "比生硬的 `The date and location of the next meeting will be announced...` 更安全（哪怕是一次性会议，`follow-up details will be circulated` 也完全成立！）。",
+          "exampleFill": {},
+          "tip": "若题干明确是一次性会议，不要硬写 `next meeting`，改写 `follow-up details` 绝不踩雷。"
+        }
+      }
+    ],
+    "bodyClusters": [
+      {
+        "id": "event_info",
+        "label": "1. 活动时间与地点",
+        "forGenres": [
+          "letter_passive",
+          "letter_active",
+          "notice"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-info-1",
+            "label": "时间地点（标准紧凑版）",
+            "primary": "The {event} is scheduled for {time_date} in {venue}.",
+            "alt": "We plan to host the {event} in {venue} on {time_date}.",
+            "cn": "该活动定于某时间在某地点举行。",
+            "blanks": [
+              "is scheduled for"
+            ],
+            "clicheAvoided": "替换略显稚嫩的 `The meeting will be held in ... at ... on ...`；`is scheduled for` 简洁干练。",
+            "exampleFill": {
+              "event": "exhibition",
+              "time_date": "Sunday afternoon from 2:00 to 5:00 p.m.",
+              "venue": "the Student Activity Center"
+            },
+            "tip": ""
+          }
+        ]
+      },
+      {
+        "id": "event_theme",
+        "label": "2. 主题与宗旨",
+        "forGenres": [
+          "letter_passive",
+          "letter_active",
+          "notice"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-theme-1",
+            "label": "主题 + 目的合写（分词升级）",
+            "primary": "Centered on the theme of \"{theme}\", the {event} seeks to {purpose}.",
+            "alt": "Bringing together participants under the banner of \"{theme}\", the {event} aims to {purpose}.",
+            "cn": "围绕某主题，该活动旨在达成某目标。",
+            "blanks": [
+              "Centered on the theme of",
+              "seeks to"
+            ],
+            "clicheAvoided": "把原讲义 5–8 句合并为最加分的过去分词短语前置结构，一句话同时交代主题与目的。",
+            "exampleFill": {
+              "theme": "Heritage and Everyday Creativity",
+              "event": "event",
+              "purpose": "spark fresh dialogue across disciplines"
+            },
+            "tip": ""
+          }
+        ]
+      },
+      {
+        "id": "event_audience",
+        "label": "3. 参与对象与嘉宾",
+        "forGenres": [
+          "letter_passive",
+          "letter_active",
+          "notice"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-aud-1",
+            "label": "面向人群 + 受邀嘉宾",
+            "primary": "Open to {audience}, the program will also bring together {guests} to share practical insights.",
+            "alt": "Both {audience} are eligible to join, alongside {guests} invited to lead the discussions.",
+            "cn": "该项目面向某群体开放，并将汇聚某领域嘉宾分享真知灼见。",
+            "blanks": [
+              "Open to",
+              "bring together",
+              "practical insights"
+            ],
+            "clicheAvoided": "精炼原讲义 9–12 句，删掉浮夸堆砌的 `eminent scholars, renowned entrepreneurs, and senior media representatives`。",
+            "exampleFill": {
+              "audience": "students of all majors, both domestic and international",
+              "guests": "faculty advisors and industry mentors"
+            },
+            "tip": ""
+          }
+        ]
+      },
+      {
+        "id": "event_flow",
+        "label": "4. 流程与特色环节",
+        "forGenres": [
+          "letter_passive",
+          "letter_active",
+          "notice"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-flow-1",
+            "label": "三段式活动亮点",
+            "primary": "Following a brief opening, the program will feature {highlight_1}, {highlight_2}, and an interactive Q&A session.",
+            "alt": "Highlights include {highlight_1} and {highlight_2}, wrapped up by an open discussion where participants can swap ideas.",
+            "cn": "简短开幕后，活动将包含亮点环节一、亮点环节二及互动问答。",
+            "blanks": [
+              "Following a brief opening",
+              "will feature",
+              "interactive Q&A"
+            ],
+            "clicheAvoided": "替换冗长的 `The event will commence with ... followed by ... and will conclude with ...`；动词 `feature` 极富外刊信息密度。",
+            "exampleFill": {
+              "highlight_1": "hands-on craft demonstrations",
+              "highlight_2": "a curated gallery tour"
+            },
+            "tip": ""
+          }
+        ]
+      },
+      {
+        "id": "event_gain",
+        "label": "5. 收获、奖励与邀请",
+        "forGenres": [
+          "letter_passive",
+          "letter_active",
+          "notice"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-gain-1",
+            "label": "体验收获 + 激励机制",
+            "primary": "Beyond offering a chance to {benefit}, the {event} will award certificates and modest prizes to standout contributors.",
+            "alt": "Participants will not only {benefit}, but also connect with like-minded peers across campus.",
+            "cn": "除了提供某收获机会外，活动还将为优秀参与者颁发证书与奖品。",
+            "blanks": [
+              "Beyond offering a chance to",
+              "standout contributors"
+            ],
+            "clicheAvoided": "替换空洞中式的 `This will be a memorable experience and the prizes will be very valuable.`；`Beyond offering ...` 衔接丝滑。",
+            "exampleFill": {
+              "benefit": "explore traditional techniques firsthand",
+              "event": "exhibition"
+            },
+            "tip": ""
+          }
+        ]
+      },
+      {
+        "id": "recommend",
+        "label": "6. 推荐景点/书籍/活动",
+        "forGenres": [
+          "letter_passive",
+          "letter_active"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-rec-1",
+            "label": "核心推荐理由（特色 + 对比）",
+            "primary": "What makes {target} especially worthwhile is its {feature_1} and {feature_2}, which offer a far richer glimpse into {domain}.",
+            "alt": "While other options have their appeal, I strongly recommend {target} for its {feature_1} and {feature_2}.",
+            "cn": "让某推荐对象尤为值得一去/一读的，是其特色一与特色二，能让你更深入领略某领域。",
+            "blanks": [
+              "especially worthwhile",
+              "richer glimpse into"
+            ],
+            "clicheAvoided": "升级原讲义 `is one of the most popular/famous ... in the world`（过于笼统）；用 `richer glimpse into` 精准写出推荐价值。",
+            "exampleFill": {
+              "target": "the city museum's special exhibit",
+              "feature_1": "vivid historical artifacts",
+              "feature_2": "interactive audio guides",
+              "domain": "local craft traditions"
+            },
+            "tip": ""
+          }
+        ]
+      },
+      {
+        "id": "ability_recruit",
+        "label": "7. 职责、自荐与招募要求",
+        "forGenres": [
+          "letter_passive",
+          "letter_active",
+          "notice"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-recr-1",
+            "label": "岗位职责与候选人要求（招募/协作）",
+            "primary": "Selected volunteers will help {duty}; applicants should show strong {skill_1}, reliable {skill_2}, and genuine enthusiasm—no prior experience is required, as full guidance will be provided.",
+            "alt": "As part of the team, you would assist with {duty}; solid {skill_1} and {skill_2} are especially valued.",
+            "cn": "入选者将协助完成某职责；申请者需具备扎实技能与热情（无需经验，提供培训）。",
+            "blanks": [
+              "Selected volunteers will help",
+              "reliable",
+              "full guidance will be provided"
+            ],
+            "clicheAvoided": "合并原讲义 31–33 句 + 万能培训句，直接适配 2023 招募 Notice 和 2025 回复帮忙信。",
+            "exampleFill": {
+              "duty": "welcome visitors and coordinate on-site logistics",
+              "skill_1": "communication skills",
+              "skill_2": "teamwork"
+            },
+            "tip": ""
+          },
+          {
+            "id": "sm-b-self-1",
+            "label": "个人优势展示（自荐/申请）",
+            "primary": "Over the past few years, I have built solid experience in {field}, combining strong {strength_1} with a collaborative approach to solving practical problems.",
+            "alt": "Having worked closely on similar projects in {field}, I bring dependable {strength_1} and quick adaptability under pressure.",
+            "cn": "过去几年中，我在某领域积累了扎实经验，兼具某核心优势与团队协作解题能力。",
+            "blanks": [
+              "built solid experience in",
+              "collaborative approach"
+            ],
+            "clicheAvoided": "替换套话堆砌 `I am a highly self-motivated and resilient individual, capable of maintaining focus...`；平实有力，像真实英文求职信。",
+            "exampleFill": {
+              "field": "campus event organization",
+              "strength_1": "planning and bilingual communication"
+            },
+            "tip": ""
+          }
+        ]
+      },
+      {
+        "id": "gratitude_apology",
+        "label": "8. 感谢、道歉与万能建议询问",
+        "forGenres": [
+          "letter_passive",
+          "letter_active"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-ga-1",
+            "label": "真挚致谢 / 补救道歉",
+            "primary": "I truly appreciate your generous {help_thing}, without which {would_not_have}.",
+            "alt": "I sincerely apologize for {mistake} and am ready to {remedy} right away to make things right.",
+            "cn": "由衷感谢您的慷慨帮助，若非如此我便难以取得某成果。（备选：真诚致歉并立即采取补救。）",
+            "blanks": [
+              "truly appreciate",
+              "without which"
+            ],
+            "clicheAvoided": "凝练原讲义 34–40 句，`without which` 非限定性定语从句一步拉满语法分。",
+            "exampleFill": {
+              "help_thing": "guidance during my stay",
+              "would_not_have": "I could never have settled in so smoothly",
+              "mistake": "the delay in returning your book",
+              "remedy": "send it back by express mail"
+            },
+            "tip": ""
+          },
+          {
+            "id": "sm-b-uni-1",
+            "label": "万能建议与询问（原 41–50 句浓缩）",
+            "primary": "Given {situation}, it would be practical to {suggestion}; could you also let me know whether {question}?",
+            "alt": "One small suggestion is to {suggestion}, which would make it much easier to {outcome}.",
+            "cn": "鉴于某情况，采取某建议会颇为实用；另外能否告知我某细节？",
+            "blanks": [
+              "Given",
+              "it would be practical to",
+              "let me know whether"
+            ],
+            "clicheAvoided": "将原讲义高频 41–46 万能句脱模为自然商务英语，建议信、询问信、投诉信皆可信手拈来。",
+            "exampleFill": {
+              "situation": "the tight timeline ahead",
+              "suggestion": "confirm the guest list a week in advance",
+              "question": "any display equipment needs to be reserved",
+              "outcome": "keep the schedule running smoothly"
+            },
+            "tip": ""
+          }
+        ]
+      },
+      {
+        "id": "minutes_open",
+        "label": "纪要 · 发言要点",
+        "forGenres": [
+          "minutes"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-min-1",
+            "label": "核心汇报 / 观点陈述",
+            "primary": "The speaker highlighted {main_point}, noting that {supporting_detail}.",
+            "alt": "Several representatives stressed {main_point} and pointed to {supporting_detail}.",
+            "cn": "发言人重点阐述了某核心议题，并指出相关支撑细节。",
+            "blanks": [
+              "highlighted",
+              "noting that"
+            ],
+            "clicheAvoided": "替换中式僵硬的 `The chairman expressed the opinion that ...`；用 `highlighted ... noting that ...` 契合真实英文纪要语体。",
+            "exampleFill": {
+              "main_point": "the need to make the festival more interactive for freshmen",
+              "supporting_detail": "hands-on booths drew the highest turnout last year"
+            },
+            "tip": ""
+          }
+        ]
+      },
+      {
+        "id": "minutes_discuss",
+        "label": "纪要 · 讨论与共识",
+        "forGenres": [
+          "minutes"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-min-2",
+            "label": "互动讨论与多数赞同",
+            "primary": "Attendees then exchanged practical suggestions on {issue}, and the majority backed the proposal to {agreed_direction}.",
+            "alt": "Following an active discussion of {issue}, participants reached broad consensus on {agreed_direction}.",
+            "cn": "参会者随后就某议题交换了务实建议，大多数人支持某方向提案。",
+            "blanks": [
+              "exchanged practical suggestions",
+              "backed the proposal"
+            ],
+            "clicheAvoided": "替换生硬的 `The majority of those attendees were in favour of the statement.`，更流畅紧凑。",
+            "exampleFill": {
+              "issue": "venue layout and publicity",
+              "agreed_direction": "pair student-run workshops with online registration"
+            },
+            "tip": ""
+          }
+        ]
+      },
+      {
+        "id": "minutes_decide",
+        "label": "纪要 · 最终决议",
+        "forGenres": [
+          "minutes"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-min-3",
+            "label": "落地分工决议",
+            "primary": "As a concrete step, the meeting resolved to {decision} and assigned {owner} to coordinate preparations before {deadline}.",
+            "alt": "It was agreed that {owner} would oversee {decision}, with a progress check set for {deadline}.",
+            "cn": "作为具体落实措施，会议决定执行某事项，并指派责任方在截止日期前统筹推进。",
+            "blanks": [
+              "resolved to",
+              "assigned",
+              "coordinate preparations"
+            ],
+            "clicheAvoided": "正式纪要高频动词 `resolved to` + `assigned ... to ...`，一眼专业！",
+            "exampleFill": {
+              "decision": "launch volunteer recruitment next Monday",
+              "owner": "the outreach team",
+              "deadline": "December 28"
+            },
+            "tip": ""
+          }
+        ]
+      }
+    ]
+  },
+  "models": [
+    {
+      "id": "mod-big-2026-en1",
+      "category": "big",
+      "year": "2026 考研英语一",
+      "genre": "双图表（饼图 + 柱状图）",
+      "title": "公众对养老机器人的接受度与主要担忧",
+      "targetWords": "160–200 词",
+      "paragraphs": [
+        "The two charts capture a nuanced picture of elderly-care robots: the pie chart gauges public acceptance, while the bar chart pinpoints leading reservations. Over seven in ten respondents (72.1% combined) express full or partial willingness to adopt them, yet safety tops concerns at 46.3%, ahead of price at 24.9%. Clearly, robot-assisted eldercare has entered the mainstream agenda, though reliability still governs public trust.",
+        "Several interconnected factors explain this trend. First, rapid demographic aging and growing strain on working families play a pivotal role in driving demand for reliable care services. Equally important, not only does smart assistance bolster seniors' daily safety and independence, but it also eases the burden on caregivers. Compared with relying on family support alone, smart devices offer round-the-clock monitoring, thereby fostering a healthier balance between work and caregiving.",
+        "Overall, smart eldercare is not a passing fad, but a lasting priority. Policymakers should put clear safety standards and targeted subsidies in place to widen access. Meanwhile, enterprises need to prioritize reliability and transparent pricing. With coordinated effort across these fronts, such technology can translate into lasting benefits for both families and society."
+      ],
+      "slotsUsed": [
+        "双图表首段",
+        "社会+科技双维度",
+        "从句+倒装+对比三引擎",
+        "政策+企业双措施"
+      ],
+      "deTemplateNotes": "全程零 `As is vividly depicted` / `Definitely no one can deny` / `spare no pains` / `Only in this way`；将 39.3% 与 32.8% 精炼合并为 `Over seven in ten (72.1% combined)`，字数严格落在 160–200 词黄金区间。",
+      "wordCount": 188
+    },
+    {
+      "id": "mod-big-2025-en1",
+      "category": "big",
+      "year": "2025 考研英语一",
+      "genre": "单图表 · 动态表格",
+      "title": "2014–2023 中国每百户居民主要耐用消费品拥有量",
+      "targetWords": "160–200 词",
+      "paragraphs": [
+        "The table tracks shifts in household appliance ownership per 100 households in China between 2014 and 2023, pointing to broad expansion across categories. Specifically, air-conditioner ownership climbed sharply from 75.2 to 145.9 units, nearly doubling, whereas refrigerators and washing machines registered steadier gains, reaching 103.4 and 98.2 units respectively. Taken together, these figures underscore that Chinese families are steadily upgrading their living standards.",
+        "Several interconnected factors explain this trend. First, rising disposable incomes and a mature domestic market play a pivotal role in expanding purchasing power. Equally important, not only do modern appliances bolster daily convenience and hygiene, but they also free up time for family life and personal growth. A telling case can be seen in smaller towns and rural areas, where wider logistics networks and trade-in subsidies have visibly made energy-saving products far more accessible.",
+        "Overall, household consumption upgrading is not a passing fad, but a lasting driver of better living. Policymakers should keep green-upgrade incentives in place while strengthening consumer protection. Meanwhile, manufacturers need to prioritize energy efficiency and after-sales service. With coordinated effort across these fronts, higher-quality living can translate into lasting gains for families and the wider economy."
+      ],
+      "slotsUsed": [
+        "动态表格首段",
+        "经济+社会双维度",
+        "从句+倒装+微例三引擎",
+        "政策+企业双措施"
+      ],
+      "deTemplateNotes": "精准应对 2025 英一中性消费题材：不硬套「虚拟语气扣帽子」，改用「乡镇物流与以旧换新微例」自然落地，字数精准落在 160–200 词黄金区间。",
+      "wordCount": 197
+    },
+    {
+      "id": "mod-big-2024-en1",
+      "category": "big",
+      "year": "2024 考研英语一",
+      "genre": "图画 + 柱状图组合",
+      "title": "城市公园数量增长与居民健身体验",
+      "targetWords": "160–200 词",
+      "paragraphs": [
+        "The illustration and chart capture a welcoming shift in urban life: on the left, residents exercise happily in a new park, while the bar chart on the right tracks the city's parks climbing from 406 in 2020 to 670 in 2022. Taken side by side, these visuals underscore how sustained public investment in green spaces is elevating everyday quality of life.",
+        "Several interconnected factors explain this progress. First, growing awareness of physical and mental well-being plays a pivotal role in driving demand for accessible outdoor spaces. Equally important, not only does building neighborhood parks bolster community vitality and ecological balance, but it also gives residents an affordable place to unwind. Compared with dense commercial districts, well-planned green spaces deliver lasting health returns, thereby fostering stronger social cohesion.",
+        "Overall, livable urban spaces are not a luxury, but a lasting civic priority. Municipal authorities should pair continued funding with steady maintenance so facilities remain safe and inclusive. At the personal level, citizens should care for shared parks and make outdoor exercise routine. With coordinated effort, urban renewal can translate into lasting well-being for generations."
+      ],
+      "slotsUsed": [
+        "图文合写首段",
+        "自然+个人+社会三维度",
+        "从句+倒装+对比三引擎",
+        "政府+个人双措施"
+      ],
+      "deTemplateNotes": "一图一表题切忌分别长篇大论导致首段臃肿：一句合写左画右表 + 一句点题，利落收束第一段，全篇严控 180–195 词！",
+      "wordCount": 182
+    },
+    {
+      "id": "mod-big-text-sample",
+      "category": "big",
+      "year": "新大纲样题",
+      "genre": "文字材料评述",
+      "title": "坦诚表达不确定性反而更能赢得职场信任",
+      "targetWords": "160–200 词",
+      "paragraphs": [
+        "In the excerpt, the author challenges the assumption that admitting uncertainty undermines professional credibility, arguing instead that transparency fosters deeper trust. I largely share this assessment, as lasting credibility rests as much on integrity as on technical certainty.",
+        "Several interconnected factors explain why candor pays off. First, open communication plays a pivotal role in preventing costly misjudgments and building genuine collaboration. Equally important, not only does acknowledging limits bolster a team's habit of verifying facts, but it also eases pressure to defend flawed assumptions. Compared with projecting false certainty, admitting a gap invites constructive input, thereby fostering stronger mutual understanding. Were professionals to hide every doubt behind overconfidence, organizations would struggle to spot emerging risks early.",
+        "Overall, intellectual honesty is not a weakness, but a lasting professional asset. Leaders should reward accurate reporting and open inquiry rather than penalizing candid questions. At the personal level, individuals can pair humility with clear follow-through whenever an answer remains incomplete. With such habits in place, transparency can translate into stronger trust across every field."
+      ],
+      "slotsUsed": [
+        "文字转述+立场首段",
+        "个人+交流维度",
+        "从句+倒装+对比+虚拟四选三",
+        "机构+个人双措施"
+      ],
+      "deTemplateNotes": "首段 38 词精准完成「反驳常见假设 + 转述作者主张 + 明确同意程度」，零抄袭原段长句，完全贴合新大纲文字评述评分标准。",
+      "wordCount": 171
+    },
+    {
+      "id": "mod-sm-2026-en1",
+      "category": "small",
+      "year": "2026 考研英语一",
+      "genre": "被动回复信（介绍 + 邀请）",
+      "title": "回复 Jack 关于中国家庭手写家书展的来信",
+      "targetWords": "约 100 词",
+      "paragraphs": [
+        "Dear Jack,",
+        "Thank you for reaching out—it is great to hear of your interest in our exhibition on Chinese handwritten family letters. I am writing to share key details and warmly invite you to attend.",
+        "The exhibition is scheduled for this Sunday afternoon, from 2:00 to 5:00 p.m., in the university library hall. Centered on \"Voices Across Generations,\" it will feature family letters from the past century, bilingual background notes, and a short discussion on kinship. Beyond offering a rich glimpse into Chinese heritage, it will let you exchange ideas with local students.",
+        "Please let me know if you can make it—I look forward to welcoming you there.",
+        "Best regards,\nLi Ming"
+      ],
+      "slotsUsed": [
+        "被动回复首尾",
+        "时间地点",
+        "主题宗旨",
+        "流程亮点",
+        "收获价值"
+      ],
+      "deTemplateNotes": "正文约 110 词，自然回应来信 + 介绍家书展 + 诚挚邀请，毫无模板拼贴感。",
+      "wordCount": 111
+    },
+    {
+      "id": "mod-sm-2025-en1",
+      "category": "small",
+      "year": "2025 考研英语一",
+      "genre": "被动回复信（计划 + 协作安排）",
+      "title": "回复 Paul 关于创新手工艺品展及帮忙事宜",
+      "targetWords": "约 100 词",
+      "paragraphs": [
+        "Dear Paul,",
+        "Thanks for your note—I was delighted to learn you are keen to help with our innovative craft-making exhibition. Below is a brief overview of our plan and how you could get involved.",
+        "The exhibition is scheduled for next Saturday from 2:00 to 5:00 p.m. in the Student Activity Center. It will feature student-made eco-crafts, live making booths, and a design vote. Since many international visitors will attend, your help welcoming guests and guiding our English introduction desk would be invaluable—no advance preparation is needed, as we will hold a quick briefing on Friday.",
+        "Please let me know if this works for you—I look forward to working together.",
+        "Best regards,\nLi Ming"
+      ],
+      "slotsUsed": [
+        "被动回复首尾",
+        "时间地点",
+        "流程亮点",
+        "协作分工"
+      ],
+      "deTemplateNotes": "正文约 110 词，精准切中 2025 英一两项核心要求（介绍展览方案 + 合理安排 Paul 协助分工），用 `briefing` 和 `works for you` 呈现自然地道英文书信质感。",
+      "wordCount": 113
+    },
+    {
+      "id": "mod-sm-2022-en1",
+      "category": "small",
+      "year": "2022 考研英语一",
+      "genre": "主动公务信（正式邀请函）",
+      "title": "致英国大学教授：邀请带队参加国际创新大赛",
+      "targetWords": "约 100 词",
+      "paragraphs": [
+        "Dear Professor,",
+        "As a student organizer in the Engineering Department, I am writing to warmly invite you to lead a student team in our upcoming International Innovation Contest.",
+        "The contest is scheduled for December 31 in our university auditorium. Centered on the theme of \"Technology for Sustainable Living,\" the program will feature prototype showcases, robotics challenges, and an interactive panel with faculty mentors from partner universities. Beyond offering students a platform to test creative solutions, the event will award certificates and research grants to standout teams.",
+        "Thank you for your time and consideration, and I would greatly appreciate a brief reply whenever convenient.",
+        "Yours sincerely,\nLi Ming"
+      ],
+      "slotsUsed": [
+        "主动公务首尾",
+        "时间地点",
+        "主题宗旨",
+        "流程亮点",
+        "奖励收获"
+      ],
+      "deTemplateNotes": "对英国教授全程保持礼貌克制的正式语域（`Dear Professor` + `whenever convenient` + `Yours sincerely`），完全避开中式催促与浮夸赞美。",
+      "wordCount": 101
+    },
+    {
+      "id": "mod-sm-notice-2023",
+      "category": "small",
+      "year": "2023 考研英语一",
+      "genre": "Notice（校园招募告示）",
+      "title": "为 Smith 教授校园体育调研招募学生助理",
+      "targetWords": "约 100 词",
+      "paragraphs": [
+        "Notice\nDecember 20, 2026",
+        "To support a campus-wide study on student sports habits, Professor Smith's research team is recruiting student assistants, and all interested undergraduates are welcome to apply.",
+        "Selected volunteers will help conduct brief questionnaires, organize survey data, and assist with basic analysis over the next four weeks. Applicants should show genuine enthusiasm for campus sports, reliable teamwork, and sound communication skills—no prior research experience is required, as full training and guidance will be provided. Beyond gaining hands-on research skills, assistants will receive an official volunteer certificate.",
+        "Interested applicants should email a short self-introduction to sports-study@university.edu by next Friday; we look forward to your active participation.",
+        "The Student Union"
+      ],
+      "slotsUsed": [
+        "Notice 标准格式",
+        "职责+要求+培训",
+        "收获激励",
+        "规范邮箱收尾"
+      ],
+      "deTemplateNotes": "严格遵守 Notice 三要素（居中标题、日期、无称呼、单位落款）与 2023 英一三要点（职责、要求、收获）。",
+      "wordCount": 106
+    },
+    {
+      "id": "mod-sm-minutes",
+      "category": "small",
+      "year": "新大纲必防",
+      "genre": "Minutes（会议纪要）",
+      "title": "校园文化节筹备会纪要示范",
+      "targetWords": "约 105 词",
+      "paragraphs": [
+        "Minutes of Meeting\nDate: December 20, 2026  |  Time: 10:00–11:30 a.m.\nLocation: Conference Room A111\nObjective: Planning the Campus Cultural Festival\nAttendees: Student Union Representatives & Faculty Advisors",
+        "The meeting opened with brief remarks from the committee chair, outlining the agenda to finalize plans for next month's Campus Cultural Festival.",
+        "The speaker highlighted the goal of boosting freshman engagement, noting that hands-on workshops drew the strongest turnout last year. Attendees then exchanged practical suggestions on venue layout and publicity, and the majority backed the proposal to combine cultural booths with bilingual guided tours. As a concrete step, the meeting resolved to launch volunteer recruitment next Monday and assigned the outreach team to coordinate logistics before December 28.",
+        "The session concluded with appreciation for everyone's input, and follow-up details will be circulated via email.",
+        "Recorded by: Li Ming"
+      ],
+      "slotsUsed": [
+        "Minutes 5行表头",
+        "开场导语",
+        "发言要点",
+        "讨论共识",
+        "落地决议",
+        "规范收尾"
+      ],
+      "deTemplateNotes": "全文严谨使用一般过去时（opened / highlighted / exchanged / backed / resolved / assigned / concluded），表头与 `Recorded by` 一目了然。",
+      "wordCount": 105
+    }
+  ]
+}

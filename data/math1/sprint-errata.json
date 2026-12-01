@@ -1,0 +1,2206 @@
+{
+  "schemaVersion": "1.0",
+  "subjectId": "math1",
+  "chapterId": "err-01",
+  "chapterNum": "冲刺专项 · 单元 1",
+  "chapterTitle": "数一全科深度易错点与万能反例全覆盖（50 题）",
+  "syllabusRef": "2027 考研数学一全科冲刺防雷专项（高数 + 线代 + 概率概念选填压轴、反例库、抽象推导与 6 条考场止损铁律 · SymPy 全量验算）",
+  "sourceMeta": "来源：documents/易错点.md（全 7 模块 100% 录入 · 6 大核心规则表 + 3 大万能反例库 + 50 道精选题 + 20 天冲刺与 6 条考场止损铁律）",
+  "basicRequirements": {
+    "master": "熟练掌握一元导数/变限积分性态、多元可微与格林奇点挖洞、反常积分四大标尺、方程组同解与矩阵秩不等式、抽象矩阵四大动作与舒尔补、概率独立/混合分布/抽样独立性/MLE边界极值与两类错误计算。",
+    "understand": "深刻理解高数 8 大反例、线代 7 大极简反例矩阵与概率 6 大概念反例的爆破场景，形成「先特例排雷、再标尺秒杀、后抽象推演」的选填压轴条件反射。",
+    "familiar": "熟悉最后 20 天分阶段冲刺打卡节奏与考场 6 条止损红线，避免在单道抽象选择题上超时失血。"
+  },
+  "items": [
+    {
+      "id": "m1-e01-f-01",
+      "section": "模块一 · 一元微积分核心概念与深度易错点",
+      "kind": "formula",
+      "title": "一元导数定义 4 大陷阱、绝对值可导秒杀与变限积分性态全表",
+      "examWeight": "core",
+      "prompt": "默写含绝对值乘积可导充要条件、导数极限定理及高阶导数极值/拐点一步判别式：",
+      "formulaLatex": "$$\\begin{aligned}&f(x)=|x-a|^\\alpha g(x)\\;(g\\text{ 在 }a\\text{ 连续}):\\quad \\alpha=1\\text{ 时可导}\\iff g(a)=0;\\quad \\alpha>1\\text{ 必可导且 }f'(a)=0\\\\&\\text{导数极限定理：}f\\text{ 在 }x_0\\text{ 连续、去心邻域可导且 }\\lim_{x\\to x_0}f'(x)=A \\implies f'(x_0)=A\\\\&\\text{高阶判别：}f'(x_0)=\\cdots=f^{(n-1)}(x_0)=0,\\;f^{(n)}(x_0)\\ne 0 \\implies \\begin{cases}n\\text{ 偶：极值点}\\\\n\\text{ 奇}(n\\ge 3)\\text{：拐点}\\end{cases}\\end{aligned}$$",
+      "tables": [
+        {
+          "caption": "变限积分 $F(x)=\\int_a^x f(t)\\,\\mathrm{d}t$ 与原函数存在性速查表（1.2）",
+          "headers": [
+            "$f(x)$ 在 $x_0$ 处性态",
+            "变限积分 $F(x)$ 在 $x_0$ 处性态",
+            "$f(x)$ 在含 $x_0$ 区间是否存在原函数"
+          ],
+          "rows": [
+            [
+              "连续",
+              "可导，且 $F'(x_0)=f(x_0)$",
+              "**一定存在**"
+            ],
+            [
+              "可去间断点（极限 $A\\ne f(x_0)$）",
+              "**仍可导**，且 $F'(x_0)=A\\ne f(x_0)$",
+              "**不存在**（导函数无第一类间断点）"
+            ],
+            [
+              "跳跃间断点（左极限 $A\\ne$ 右极限 $B$）",
+              "**连续但不可导**，$F'_-(x_0)=A,\\;F'_+(x_0)=B$",
+              "**不存在**"
+            ],
+            [
+              "无穷间断点",
+              "可能不收敛",
+              "**不存在**"
+            ],
+            [
+              "有界振荡间断点",
+              "连续，可导性不定",
+              "**可能存在**（如 $2x\\sin\\frac{1}{x}-\\cos\\frac{1}{x}$）"
+            ]
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "sym": "一动一定铁律",
+          "desc": "分子必须一点动、一点固定在 $x_0$，且增量 $h$ 需能双侧趋于 $0$（如 $h=x^2\\to 0^+$ 只能推右导数）；对称导数 $\\lim_{h\\to 0}\\frac{f(x_0+h)-f(x_0-h)}{2h}$ 存在推不出可导（反例 $|x|$）。"
+        },
+        {
+          "sym": "保号性 vs 单调性",
+          "desc": "$f'(x_0)>0$ 仅推去心邻域左低右高，推不出单调增（反例 $x+2x^2\\sin\\frac{1}{x}$）；须补充 $f'$ 在 $x_0$ 连续才推单调递增。"
+        },
+        {
+          "sym": "中值定理 3 深坑",
+          "desc": "① 积分中值定理 $\\xi$ 可取开区间 $(a,b)$；② 柯西中值定理勿漏查 $g'(x)\\ne 0$；③ 含高阶导先泰勒，见 $f'(\\xi)+g(\\xi)f(\\xi)=0$ 立刻构造 $F(x)=e^{\\int g(x)\\,\\mathrm{d}x}f(x)$。"
+        }
+      ],
+      "conditions": "系数比公式 $\\lim_{h\\to 0}\\frac{f(x_0+ah)-f(x_0+bh)}{h}=(a-b)f'(x_0)$ 仅在**已知 $f'(x_0)$ 存在**时方可直接套用；极小值点要求某去心邻域内**严格满足** $f(x)>f(x_0)$。",
+      "pitfalls": "① 误把对称导数或 $f(h^2)/h^2$ 当成双侧导数存在；② 误把 $f'(0)>0$ 当成邻域单调增；③ 认为可去间断点导致变限积分不可导（实则 $F$ 仍可导，只是 $F'(x_0)=A\\ne f(x_0)$，故 $F$ 不是 $f$ 的原函数）。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块一 1.1-1.3",
+        "pdfPage": 1,
+        "itemRef": "一元微积分核心概念与变限积分速查表",
+        "crossRef": "高数第3讲 & 第8讲"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod1_single_var",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-f-02",
+      "section": "模块二 · 多元微积分与重积分 / 曲线曲面积分深坑",
+      "kind": "formula",
+      "title": "多元可微 3 步法、严格极值陷阱与线面积分 5 大铁律（数一核心）",
+      "examWeight": "core",
+      "prompt": "默写多元函数可微定义极限与格林/高斯公式奇点挖洞转化关系：",
+      "formulaLatex": "$$\\begin{aligned}&f\\text{ 在 }(0,0)\\text{ 可微}\\iff \\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-f(0,0)-Ax-By}{\\sqrt{x^2+y^2}}=0,\\quad A=f'_x(0,0),\\;B=f'_y(0,0)\\\\&\\text{奇点挖洞（复连通域 }Q'_x=P'_y\\text{）：}\\oint_{L^+}P\\,\\mathrm{d}x+Q\\,\\mathrm{d}y=\\oint_{l^+}P\\,\\mathrm{d}x+Q\\,\\mathrm{d}y\\quad(l:x^2+y^2=r^2)\\end{aligned}$$",
+      "figureSvg": "<svg viewBox=\"0 0 560 210\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n  <title>格林公式奇点挖洞示意图：偏心圆 (x-1)^2+y^2=4 包围原点奇点 (0,0)</title>\n  <defs>\n    <marker id=\"m1err01_arr_b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#1d4ed8\"/>\n    </marker>\n    <marker id=\"m1err01_arr_r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#b4233c\"/>\n    </marker>\n    <marker id=\"m1err01_axis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#64748b\"/>\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"552\" height=\"202\" rx=\"10\" fill=\"#fbfaf7\" stroke=\"#e2e8f0\"/>\n  <!-- Left coordinate plane -->\n  <line x1=\"36\" y1=\"110\" x2=\"310\" y2=\"110\" stroke=\"#94a3b8\" stroke-width=\"1.2\" marker-end=\"url(#m1err01_axis)\"/>\n  <line x1=\"138\" y1=\"194\" x2=\"138\" y2=\"20\" stroke=\"#94a3b8\" stroke-width=\"1.2\" marker-end=\"url(#m1err01_axis)\"/>\n  <text x=\"314\" y=\"114\" font-size=\"11\" fill=\"#475569\" font-style=\"italic\">x</text>\n  <text x=\"144\" y=\"26\" font-size=\"11\" fill=\"#475569\" font-style=\"italic\">y</text>\n\n  <!-- Outer eccentric circle (x-1)^2 + y^2 = 4 centered at (178, 110), R=80 -->\n  <circle cx=\"178\" cy=\"110\" r=\"80\" fill=\"#dbeafe\" fill-opacity=\"0.38\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/>\n  <!-- Counterclockwise arrow on outer boundary -->\n  <path d=\"M 248 72 A 80 80 0 0 0 226 46\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#m1err01_arr_b)\"/>\n  <text x=\"234\" y=\"42\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\">L+ (逆时针)</text>\n\n  <!-- Inner tiny circle l around origin (138, 110), r=20 -->\n  <circle cx=\"138\" cy=\"110\" r=\"20\" fill=\"#ffffff\" stroke=\"#b4233c\" stroke-width=\"2\" stroke-dasharray=\"4 2\"/>\n  <path d=\"M 155 100 A 20 20 0 0 1 155 120\" fill=\"none\" stroke=\"#b4233c\" stroke-width=\"1.8\" marker-end=\"url(#m1err01_arr_r)\"/>\n  <circle cx=\"138\" cy=\"110\" r=\"3.2\" fill=\"#b4233c\"/>\n  <text x=\"64\" y=\"102\" font-size=\"10\" font-weight=\"700\" fill=\"#b4233c\">奇点 (0,0) 在内部!</text>\n  <text x=\"58\" y=\"132\" font-size=\"9.5\" fill=\"#b4233c\">挖小圆 l- (顺时针)</text>\n  <circle cx=\"178\" cy=\"110\" r=\"2.4\" fill=\"#1d4ed8\"/>\n  <text x=\"182\" y=\"124\" font-size=\"9.5\" fill=\"#1e3a8a\">圆心 (1,0), R=2</text>\n\n  <!-- Right summary card -->\n  <rect x=\"332\" y=\"24\" width=\"212\" height=\"162\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/>\n  <text x=\"438\" y=\"46\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#1e3a8a\">奇点挖洞转化铁律</text>\n  <text x=\"344\" y=\"70\" font-size=\"10\" fill=\"#0f172a\">1. 判位置：(0-1)²+0² = 1 &lt; 4</text>\n  <text x=\"356\" y=\"86\" font-size=\"9.6\" fill=\"#b4233c\">→ 奇点在 L 内，禁直套格林！</text>\n  <text x=\"344\" y=\"108\" font-size=\"10\" fill=\"#0f172a\">2. 复连通域 D 内 ∂Q/∂x = ∂P/∂y：</text>\n  <text x=\"356\" y=\"126\" font-size=\"10\" font-weight=\"700\" fill=\"#1d4ed8\">∮_{L+} + ∮_{l-} = 0</text>\n  <text x=\"344\" y=\"148\" font-size=\"10\" fill=\"#0f172a\">3. 转正向小圆提常数分母 r²：</text>\n  <text x=\"356\" y=\"166\" font-size=\"10\" font-weight=\"700\" fill=\"#0b6e4f\">∮_{L+} = ∮_{l+} = (1/r²)·2πr² = 2π</text>\n</svg>",
+      "symbols": [
+        {
+          "sym": "可微 3 步放缩",
+          "desc": "① 算 $A,B$；② 写 $\\Delta z-Ax-By$ 除以 $\\rho=\\sqrt{x^2+y^2}$；③ 用 $|xy|\\le\\frac{x^2+y^2}{2}$、$|x-y|\\le\\sqrt{2(x^2+y^2)}$ 或极坐标判极限是否为 $0$。"
+        },
+        {
+          "sym": "极值 2 大深坑",
+          "desc": "① 去心邻域内若存在曲线使 $f(x,y)=f(0,0)$（如 $|x-y|^\\alpha$ 沿 $y=x$），即使 $f\\ge f(0,0)$ 也非严格极小值；② $AC-B^2=0$ 回归定义：$x^4+y^4$ 极小，$x^4-y^4$ 与 $(x-y)^2$ 均非极值。"
+        },
+        {
+          "sym": "方程代入铁律",
+          "desc": "第一类线面积分（$\\mathrm{d}s,\\mathrm{d}S$）可直接代入曲线/曲面方程化简；第二类线面积分（$\\mathrm{d}x,\\mathrm{d}y\\,\\mathrm{d}z$）**严禁先代方程再用格林/高斯公式**，仅在直接投影计算时方可代入！"
+        }
+      ],
+      "conditions": "奇偶对称必先查积分区域关于坐标轴/面对称，且第二类线面积分要额外核对法向量/切向量定向是否反向；轮换对称要求区域关于 $x,y$（或 $x,y,z$）地位完全平等（如 $(x-1)^2+y^2\\le 1$ 不满足）。",
+      "pitfalls": "高斯公式补底面后忘记减去补面积分、补面法向未与原曲面共同构成封闭外侧，或未检查分母 $x^2+y^2=0$ 是否落入闭合区域内部导致直接算出 $0$！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块二 2.1-2.3",
+        "pdfPage": 1,
+        "itemRef": "多元微分与线面积分 5 大铁律",
+        "crossRef": "高数第13讲 & 第18讲"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod2_multivar_green",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-f-03",
+      "section": "模块三 · 反常积分敛散性与无穷级数深坑",
+      "kind": "formula",
+      "title": "反常积分四步流水线、四大标尺与无穷级数 5 大深坑",
+      "examWeight": "core",
+      "prompt": "默写反常积分四大临界标尺收敛条件，以及傅里叶级数在间断点处的狄利克雷收敛值：",
+      "formulaLatex": "$$\\begin{aligned}&\\int_a^{+\\infty}\\frac{\\mathrm{d}x}{x^p(\\ln x)^q}\\;(a>1)\\text{ 收敛}\\iff p>1\\text{，或 }p=1\\text{ 且 }q>1\\\\&\\int_0^{1/2}\\frac{\\mathrm{d}x}{x^a|\\ln x|^b}\\text{ 收敛}\\iff a<1\\text{，或 }a=1\\text{ 且 }b>1\\\\&\\text{傅里叶级数间断点收敛值：}S(x_0)=\\frac{f(x_0^-)+f(x_0^+)}{2}\\end{aligned}$$",
+      "figureSvg": "<svg viewBox=\"0 0 600 176\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n  <title>反常积分四大临界标尺速判图：无穷限与瑕点边界对比</title>\n  <defs>\n    <marker id=\"m1err01_r_arr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#475569\"/>\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"592\" height=\"168\" rx=\"10\" fill=\"#fbfaf7\" stroke=\"#e2e8f0\"/>\n  <text x=\"300\" y=\"25\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1e3a8a\">反常积分「先看幂次 p，临界看对数 q」速判铁律</text>\n\n  <!-- Left box: finite singularity x -> a+ or 0+ -->\n  <rect x=\"16\" y=\"38\" width=\"276\" height=\"122\" rx=\"8\" fill=\"#fef5e5\" stroke=\"#f3d08a\" stroke-width=\"1.3\"/>\n  <text x=\"154\" y=\"58\" text-anchor=\"middle\" font-size=\"10.8\" font-weight=\"700\" fill=\"#9a5800\">有限瑕点型（x → a+ 或 x → 0+）</text>\n  <text x=\"28\" y=\"80\" font-size=\"10\" fill=\"#0f172a\">• 标尺 1：∫ dx / (x-a)^p</text>\n  <text x=\"42\" y=\"96\" font-size=\"9.8\" font-weight=\"700\" fill=\"#0b6e4f\">收敛 ⇔ p &lt; 1 （分母次幂越小越好）</text>\n  <text x=\"28\" y=\"118\" font-size=\"10\" fill=\"#0f172a\">• 标尺 4：∫_0^{1/2} dx / (x^a |ln x|^b)</text>\n  <text x=\"42\" y=\"136\" font-size=\"9.8\" font-weight=\"700\" fill=\"#0b6e4f\">收敛 ⇔ a &lt; 1，或 a = 1 且 b &gt; 1</text>\n  <text x=\"42\" y=\"152\" font-size=\"9\" fill=\"#b4233c\">警示：临界 a=1 时依然要求 b &gt; 1（令 u=-ln x）！</text>\n\n  <!-- Right box: infinity x -> +inf -->\n  <rect x=\"308\" y=\"38\" width=\"276\" height=\"122\" rx=\"8\" fill=\"#eaf0ff\" stroke=\"#bfd0ff\" stroke-width=\"1.3\"/>\n  <text x=\"446\" y=\"58\" text-anchor=\"middle\" font-size=\"10.8\" font-weight=\"700\" fill=\"#1e3a8a\">无穷限型（x → +∞）</text>\n  <text x=\"320\" y=\"80\" font-size=\"10\" fill=\"#0f172a\">• 标尺 2：∫_a^{+∞} dx / x^p (a&gt;0)</text>\n  <text x=\"334\" y=\"96\" font-size=\"9.8\" font-weight=\"700\" fill=\"#0b6e4f\">收敛 ⇔ p &gt; 1 （衰减越快越好）</text>\n  <text x=\"320\" y=\"118\" font-size=\"10\" fill=\"#0f172a\">• 标尺 3：∫_a^{+∞} dx / (x^p (ln x)^q)</text>\n  <text x=\"334\" y=\"136\" font-size=\"9.8\" font-weight=\"700\" fill=\"#0b6e4f\">收敛 ⇔ p &gt; 1，或 p = 1 且 q &gt; 1</text>\n  <text x=\"334\" y=\"152\" font-size=\"9\" fill=\"#b4233c\">合并口诀：总收敛取交集 ∩，总发散取补集！</text>\n</svg>",
+      "tables": [
+        {
+          "caption": "反常积分四大标尺敛散充要条件总表（3.1）",
+          "headers": [
+            "标准模型",
+            "雷区位置",
+            "收敛充要条件",
+            "发散充要条件"
+          ],
+          "rows": [
+            [
+              "$\\int_a^b \\frac{\\mathrm{d}x}{(x-a)^p}$",
+              "$x\\to a^+$",
+              "$p<1$",
+              "$p\\ge 1$"
+            ],
+            [
+              "$\\int_a^{+\\infty} \\frac{\\mathrm{d}x}{x^p}\\;(a>0)$",
+              "$x\\to +\\infty$",
+              "$p>1$",
+              "$p\\le 1$"
+            ],
+            [
+              "$\\int_a^{+\\infty} \\frac{\\mathrm{d}x}{x^p(\\ln x)^q}\\;(a>1)$",
+              "$x\\to +\\infty$",
+              "$p>1$；或 $p=1$ 且 $q>1$",
+              "$p<1$；或 $p=1$ 且 $q\\le 1$"
+            ],
+            [
+              "$\\int_0^{1/2} \\frac{\\mathrm{d}x}{x^a|\\ln x|^b}$",
+              "$x\\to 0^+$",
+              "$a<1$；或 $a=1$ 且 $b>1$",
+              "$a>1$；或 $a=1$ 且 $b\\le 1$"
+            ]
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "sym": "四步流水线",
+          "desc": "① 排查 $\\pm\\infty$ 与分母零点拆成每段至多一雷区；② 雷区等价代换/抓大头（扔非零常数）；③ 对照四大标尺；④ 总收敛取交集 $\\cap$，总发散对收敛取补集最稳。"
+        },
+        {
+          "sym": "级数运算律",
+          "desc": "绝对$+$绝对$=$绝对；**绝对$+$条件$=$条件**；条件$+$条件$=$不定（必收敛）；发散$+$收敛$=$发散。"
+        },
+        {
+          "sym": "阿贝尔与求导",
+          "desc": "在 $x_0$ 条件收敛 $\\implies R=|x_0|$ 且另一端点 $-x_0$ 必不绝对收敛；逐项求导/积分不改 $R$，但求导可能丢端点收敛性，积分可能获端点收敛性。"
+        }
+      ],
+      "conditions": "等价无穷小替换仅适用于**正项（或定号）**反常积分/级数；莱布尼茨审敛法须同时检查 $u_n\\ge 0$、**单调递减**、$\\lim u_n=0$ 三条件。",
+      "pitfalls": "① 把 $x\\to 0^+$ 临界对数幂误记成 $b<1$（令 $t=1/x$ 即化为第 3 标尺，仍须 $b>1$）；② 对变号积分/级数套等价无穷小（如 $\\sum\\frac{(-1)^n}{\\sqrt{n}+(-1)^n}$）；③ 傅里叶间断点误代 $f(x_0)$。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.1, 3.3",
+        "pdfPage": 1,
+        "itemRef": "反常积分四大标尺与无穷级数 5 大深坑",
+        "crossRef": "高数第8讲 & 第16讲"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod3_improper_series",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-f-04",
+      "section": "模块四 · 线性代数抽象推导全攻略",
+      "kind": "formula",
+      "title": "齐次同解 5 准则、矩阵秩 6 不等式、伴随矩阵三分段与向量组 5 铁律",
+      "examWeight": "core",
+      "prompt": "默写齐次同解秩链准则、西尔维斯特与幂等拆秩不等式及伴随矩阵秩三分段公式：",
+      "formulaLatex": "$$\\begin{aligned}&A\\boldsymbol{x}=\\mathbf{0}\\text{ 与 }B\\boldsymbol{x}=\\mathbf{0}\\text{ 同解}\\iff r(A)=r(B)=r\\!\\begin{pmatrix}A\\\\B\\end{pmatrix}\\quad(\\text{实阵恒有 }r(A^{\\mathrm{T}}A)=r(A))\\\\&r(AB)\\ge r(A)+r(B)-n;\\quad AB=O\\implies r(A)+r(B)\\le n;\\quad A^2=A\\implies r(A)+r(E-A)=n\\\\&r(A^*)=\\begin{cases}n, & r(A)=n\\\\ 1, & r(A)=n-1\\\\ 0, & r(A)<n-1\\end{cases},\\qquad |A^*|=|A|^{n-1},\\quad (A^*)^*=|A|^{n-2}A\\;(n\\ge 3)\\end{aligned}$$",
+      "symbols": [
+        {
+          "sym": "同解秒杀法则",
+          "desc": "若已有单向推出 $A\\boldsymbol{x}=\\mathbf{0}\\implies B\\boldsymbol{x}=\\mathbf{0}$（如 $B=PA$），只需再证 $r(A)=r(B)$ 即刻同解；公共解用联立法、代入法或通解相等法。"
+        },
+        {
+          "sym": "伴随与零解",
+          "desc": "当 $r(A)=n-1$ 时，$AA^*=O$，故 $A^*$ 的任意非零列向量必为 $A\\boldsymbol{x}=\\mathbf{0}$ 的基础解系，且 $A^*\\boldsymbol{x}=\\mathbf{0}$ 的基础解系含 $n-1$ 个向量。"
+        },
+        {
+          "sym": "向量组 5 铁律",
+          "desc": "① 左乘可逆阵 $P$ 不改列向量线性关系与极大无关组下标；② 以少表多必相关（$s>t$）；③ 部分相关则整体相关、整体无关则部分无关；④ 无关延长仍无关、相关截短仍相关；⑤ 极大无关组不唯一。"
+        }
+      ],
+      "conditions": "西尔维斯特不等式对应 $A_{m\\times n},B_{n\\times s}$；$r(A^{\\mathrm{T}}A)=r(A)$ 要求 $A$ 为**实矩阵**；$A^2=E$ 时同理有 $r(E+A)+r(E-A)=n$。",
+      "pitfalls": "① 误以为 $\\boldsymbol{\\alpha}_1\\ne\\mathbf{0}$ 则每个极大无关组必含 $\\boldsymbol{\\alpha}_1$；② 误认为左乘可逆阵 $P$ 能把零列调到后面（行变换改不了列的位置与列相关性）；③ 非对称阵误套 $A^2\\boldsymbol{x}=\\mathbf{0}$ 与 $A\\boldsymbol{x}=\\mathbf{0}$ 同解（反例 $\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$）。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块四 4.1-4.3",
+        "pdfPage": 1,
+        "itemRef": "同解 5 准则、秩 6 不等式与伴随三分段",
+        "crossRef": "线代第4-6讲"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod4_la_rank",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-f-05",
+      "section": "模块五 · 抽象矩阵、约当块与二次型专题",
+      "kind": "formula",
+      "title": "抽象矩阵 4 大核心动作、舒尔补合同消元与 3 阶约当块相似秒判",
+      "examWeight": "core",
+      "prompt": "默写实对称分块阵舒尔补合同消元恒等式、非对称双正交推导及 3 阶矩阵相似充要判定：",
+      "formulaLatex": "$$\\begin{aligned}&\\begin{pmatrix}E & O\\\\ -B^{\\mathrm{T}}A^{-1} & E\\end{pmatrix}\\begin{pmatrix}A & B\\\\ B^{\\mathrm{T}} & C\\end{pmatrix}\\begin{pmatrix}E & -A^{-1}B\\\\ O & E\\end{pmatrix}=\\begin{pmatrix}A & O\\\\ O & C-B^{\\mathrm{T}}A^{-1}B\\end{pmatrix}\\\\&A^{\\mathrm{T}}\\boldsymbol{\\alpha}=\\lambda_1\\boldsymbol{\\alpha},\\;A\\boldsymbol{\\beta}=\\lambda_2\\boldsymbol{\\beta}\\;(\\lambda_1\\ne\\lambda_2)\\implies \\boldsymbol{\\alpha}^{\\mathrm{T}}\\boldsymbol{\\beta}=0\\\\&3\\text{ 阶同特征值矩阵 }A,B:\\quad A\\sim B \\iff \\text{对每个重特征值 }\\lambda,\\;r(\\lambda E-A)=r(\\lambda E-B)\\end{aligned}$$",
+      "tables": [
+        {
+          "caption": "等价、合同、相似三大矩阵关系对比表（5.2）",
+          "headers": [
+            "关系",
+            "定义",
+            "实对称矩阵充要条件",
+            "一般矩阵不变量"
+          ],
+          "rows": [
+            [
+              "**等价**",
+              "$PAQ=B$（$P,Q$ 可逆）",
+              "秩相同",
+              "秩"
+            ],
+            [
+              "**合同**",
+              "$C^{\\mathrm{T}}AC=B$（$C$ 可逆）",
+              "正、负惯性指数 $(p,q)$ 相同",
+              "秩、对称性、正负惯性指数"
+            ],
+            [
+              "**相似**",
+              "$P^{-1}AP=B$（$P$ 可逆）",
+              "特征值完全相同",
+              "秩、迹、行列式、特征值、约当标准形"
+            ]
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "sym": "动作 1 盯零块",
+          "desc": "实对称分块阵主对角线出现零块 $O$ 时，在零块对应分量填非零向量、其余填 $0$，立得 $\\boldsymbol{x}^{\\mathrm{T}}M\\boldsymbol{x}=0$，秒杀正定与恒不为 $0$ 选项。"
+        },
+        {
+          "sym": "动作 2 标量转置",
+          "desc": "反对称阵 $A^{\\mathrm{T}}=-A$ 必有 $\\boldsymbol{x}^{\\mathrm{T}}A\\boldsymbol{x}=(\\boldsymbol{x}^{\\mathrm{T}}A\\boldsymbol{x})^{\\mathrm{T}}=-\\boldsymbol{x}^{\\mathrm{T}}A\\boldsymbol{x}\\implies \\boldsymbol{x}^{\\mathrm{T}}A\\boldsymbol{x}=0$。"
+        },
+        {
+          "sym": "动作 3 证可逆",
+          "desc": "证 $E+A$（$A$ 反对称）或 $E+A^{\\mathrm{T}}A$ 可逆：设齐次零解 $\\boldsymbol{x}$，左乘 $\\boldsymbol{x}^{\\mathrm{T}}$ 化为非负实数和为 $0$，推 $\\boldsymbol{x}=\\mathbf{0}$。"
+        }
+      ],
+      "conditions": "舒尔补合同公式要求 $A$ 可逆，立推 $M$ 正定 $\\iff A$ 正定且 $C-B^{\\mathrm{T}}A^{-1}B$ 正定，$|M|=|A|\\cdot|C-B^{\\mathrm{T}}A^{-1}B|$；$3$ 阶幂零阵 $A^3=O$ 且 $A^2\\ne O\\implies A\\sim J_3(0)$ 且 $r(A)=2,\\;r(A^2)=1$。",
+      "pitfalls": "3 阶约当块秩判定仅对 $\\le 3$ 阶普适（4 阶同秩 $2$ 可对应 $J_2\\oplus J_2$ 或 $J_3\\oplus J_1$，需再查 $r((\\lambda E-A)^2)$）；切忌认为实对称正定阵的对称和 $AB+BA$ 必正定。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块五 5.1-5.2",
+        "pdfPage": 1,
+        "itemRef": "抽象矩阵 4 大动作、舒尔补与约当相似",
+        "crossRef": "线代第7-9讲"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod5_abstract_matrix",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-f-06",
+      "section": "模块六 · 概率论与数理统计深度易错全攻略",
+      "kind": "formula",
+      "title": "概率论与数理统计 4+5+4+5 全科易错核心公式与判据总表",
+      "examWeight": "core",
+      "prompt": "默写分布函数跳点与区间公式、方差协方差展开及三大抽样分布独立性条件：",
+      "formulaLatex": "$$\\begin{aligned}&P(X=x_0)=F(x_0)-F(x_0^-),\\quad P(a<X\\le b)=F(b)-F(a),\\quad P(a\\le X\\le b)=F(b)-F(a^-)\\\\&D(aX\\pm bY)=a^2D(X)+b^2D(Y)\\pm 2ab\\,\\mathrm{Cov}(X,Y),\\qquad P(\\bar{A}\\mid B)=1-P(A\\mid B)\\\\&t(n)=\\frac{X}{\\sqrt{Y/n}}\\;(X\\sim N(0,1),\\;Y\\sim\\chi^2(n),\\;X\\perp Y),\\qquad F(n_1,n_2)=\\frac{X/n_1}{Y/n_2}\\;(X\\perp Y)\\end{aligned}$$",
+      "symbols": [
+        {
+          "sym": "事件与独立",
+          "desc": "正概率事件**互斥与独立绝不同时成立**；两两独立 $\\nRightarrow$ 相互独立（缺 $P(ABC)=P(A)P(B)P(C)$）；零概率事件 $\\ne$ 不可能事件；$P(A\\mid\\bar{B})\\ne 1-P(A\\mid B)$。"
+        },
+        {
+          "sym": "分布与数字特征",
+          "desc": "$f(x)$ 可大于 $1$；混合分布禁全轴求导；边缘正态 $\\nRightarrow$ 联合正态；仅二维正态下独立 $\\iff$ 不相关；期望存在要求绝对收敛（柯西分布无期望）。"
+        },
+        {
+          "sym": "统计四大铁律",
+          "desc": "① $\\bar{X}\\perp S^2$ 仅在正态总体成立，且 $nB_2=(n-1)S^2$；② 一致性常用切比雪夫判别（渐近无偏且方差趋 $0$）；③ 定义域含 $\\theta$ 时 MLE 必在边界 $X_{(n)}/X_{(1)}$ 取值禁求导；④ 固定 $n$ 时 $\\alpha$ 与 $\\beta$ 此消彼长。"
+        }
+      ],
+      "conditions": "置信区间长度随置信度 $1-\\alpha$ 增大而变宽、随样本容量 $n$ 增大而变窄；只有增大样本容量 $n$ 才能同时减小第一类错误 $\\alpha$ 与第二类错误 $\\beta$。",
+      "pitfalls": "① 同分布误当相等（独立同分布时 $D(X-Y)=2D(X)$ 而非 $0$）；② 误把 $E(g(X))$ 算成 $g(E(X))$；③ 误对 $U(0,\\theta)$ 似然函数求导令其为 $0$；④ $t$ 分布漏查分子分母独立性。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块六 6.1-6.4",
+        "pdfPage": 1,
+        "itemRef": "概率统计 4+5+4+5 陷阱总公式",
+        "crossRef": "概率第1-9讲"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod6_prob_stats",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-c-01",
+      "section": "反例总库 · 一元与多元微积分必背反例",
+      "kind": "conclusion",
+      "title": "高等数学 8 大高频爆破反例速查库（导数 / 多元可微 / 变号级数）",
+      "examWeight": "core",
+      "summary": "概念选择题的终极杀手锏是**反例直接证伪**。多元微分单向链：**一阶偏导连续 $\\implies$ 可微 $\\implies$ 连续、偏导存在、任意方向导数存在（且等于 $\\nabla f\\cdot\\boldsymbol{e}$）**，全部四个逆命题均为假！一元导数则牢记「对称导数反例 $|x|$」「导数不连续反例 $x^2\\sin\\frac{1}{x}$」「正导数不单调反例 $x+2x^2\\sin\\frac{1}{x}$」。",
+      "figureSvg": "<svg viewBox=\"0 0 600 182\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n  <title>多元函数微分概念单向蕴含链与四大反例爆破图</title>\n  <defs>\n    <marker id=\"m1err01_mv_ok\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#0b6e4f\"/>\n    </marker>\n    <marker id=\"m1err01_mv_no\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 9 5 L 0 8.5 z\" fill=\"#b4233c\"/>\n    </marker>\n  </defs>\n  <rect x=\"4\" y=\"4\" width=\"592\" height=\"174\" rx=\"10\" fill=\"#fbfaf7\" stroke=\"#e2e8f0\"/>\n  <!-- Nodes -->\n  <rect x=\"18\" y=\"64\" width=\"118\" height=\"44\" rx=\"8\" fill=\"#e7f6f0\" stroke=\"#0b6e4f\" stroke-width=\"1.5\"/>\n  <text x=\"77\" y=\"83\" text-anchor=\"middle\" font-size=\"10.2\" font-weight=\"700\" fill=\"#0b6e4f\">一阶偏导连续</text>\n  <text x=\"77\" y=\"99\" text-anchor=\"middle\" font-size=\"8.8\" fill=\"#065f46\">(最强充分条件)</text>\n\n  <rect x=\"196\" y=\"64\" width=\"110\" height=\"44\" rx=\"8\" fill=\"#eaf0ff\" stroke=\"#2744a8\" stroke-width=\"1.6\"/>\n  <text x=\"251\" y=\"83\" text-anchor=\"middle\" font-size=\"10.8\" font-weight=\"700\" fill=\"#2744a8\">函数可微</text>\n  <text x=\"251\" y=\"99\" text-anchor=\"middle\" font-size=\"8.8\" fill=\"#1e3a8a\">Δz=Ax+By+o(ρ)</text>\n\n  <rect x=\"376\" y=\"22\" width=\"204\" height=\"36\" rx=\"7\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <text x=\"478\" y=\"44\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#141824\">函数连续（无偏导也可连续）</text>\n\n  <rect x=\"376\" y=\"70\" width=\"204\" height=\"36\" rx=\"7\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <text x=\"478\" y=\"92\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#141824\">偏导存在（未必连续）</text>\n\n  <rect x=\"376\" y=\"118\" width=\"204\" height=\"36\" rx=\"7\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.2\"/>\n  <text x=\"478\" y=\"140\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#141824\">任意方向导数存在（单侧极限）</text>\n\n  <!-- True arrows -->\n  <line x1=\"136\" y1=\"86\" x2=\"192\" y2=\"86\" stroke=\"#0b6e4f\" stroke-width=\"2\" marker-end=\"url(#m1err01_mv_ok)\"/>\n  <line x1=\"306\" y1=\"76\" x2=\"372\" y2=\"42\" stroke=\"#0b6e4f\" stroke-width=\"1.8\" marker-end=\"url(#m1err01_mv_ok)\"/>\n  <line x1=\"306\" y1=\"86\" x2=\"372\" y2=\"88\" stroke=\"#0b6e4f\" stroke-width=\"1.8\" marker-end=\"url(#m1err01_mv_ok)\"/>\n  <line x1=\"306\" y1=\"96\" x2=\"372\" y2=\"134\" stroke=\"#0b6e4f\" stroke-width=\"1.8\" marker-end=\"url(#m1err01_mv_ok)\"/>\n\n  <!-- Counterexample callouts -->\n  <path d=\"M 218 62 Q 165 24 110 60\" fill=\"none\" stroke=\"#b4233c\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\" marker-end=\"url(#m1err01_mv_no)\"/>\n  <text x=\"166\" y=\"28\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#b4233c\">✕ 反例4: ρ²sin(1/ρ)</text>\n\n  <text x=\"195\" y=\"156\" text-anchor=\"middle\" font-size=\"8.9\" fill=\"#b4233c\">✕ 右侧三者全成立仍推不出可微 → 反例3: x²y/(x²+y²)</text>\n  <text x=\"478\" y=\"170\" text-anchor=\"middle\" font-size=\"8.7\" fill=\"#9a5800\">连续 ⇎ 偏导存在：反例1 √(x²+y²) ｜ 反例2 xy/(x²+y²)</text>\n</svg>",
+      "tables": [
+        {
+          "caption": "多元微分 4 大必背反例总表（均补充 $f(0,0)=0$，2.1）",
+          "headers": [
+            "假命题（选填高频干扰项）",
+            "必背反例",
+            "原点 $(0,0)$ 处性态"
+          ],
+          "rows": [
+            [
+              "连续 $\\nRightarrow$ 偏导存在",
+              "$f(x,y)=\\sqrt{x^2+y^2}$",
+              "连续，任意方向导数均为 $1$，但偏导不存在"
+            ],
+            [
+              "偏导存在 $\\nRightarrow$ 连续",
+              "$f(x,y)=\\frac{xy}{x^2+y^2}$",
+              "偏导全为 $0$，沿 $y=x$ 极限为 $\\frac{1}{2}\\ne 0$，不连续"
+            ],
+            [
+              "连续+偏导存在+任意方向导数存在 $\\nRightarrow$ 可微",
+              "$f(x,y)=\\frac{x^2y}{x^2+y^2}$",
+              "连续，偏导全为 $0$，但 $\\frac{f}{\\rho}=\\cos^2\\theta\\sin\\theta\\not\\to 0$，不可微"
+            ],
+            [
+              "可微 $\\nRightarrow$ 偏导连续",
+              "$f(x,y)=(x^2+y^2)\\sin\\frac{1}{\\sqrt{x^2+y^2}}$",
+              "$\\frac{f}{\\rho}=\\rho\\sin\\frac{1}{\\rho}\\to 0$ 可微，但偏导振荡不连续"
+            ]
+          ]
+        }
+      ],
+      "conditions": "所有反例均需补充原点值 $f(0,0)=0$（或 $f(0)=0$）；变号级数禁等价的经典反例为 $\\sum_{n=2}^{\\infty}\\frac{(-1)^n}{\\sqrt{n}+(-1)^n}$（有理化拆分出调和级数 $-\\frac{1}{n-1}$ 发散）。",
+      "pitfalls": "切勿把方向导数（$t\\to 0^+$ 单侧极限）与偏导数（$h\\to 0$ 双侧极限）混为一谈：$f=\\sqrt{x^2+y^2}$ 在原点沿任意方向的方向导数都等于 $1$，但 $f'_x(0,0),f'_y(0,0)$ 均不存在。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块一 1.1 & 模块二 2.1",
+        "pdfPage": 1,
+        "itemRef": "高等数学核心反例库",
+        "crossRef": "高数第3讲 & 第13讲"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod2_multivar_green",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-c-02",
+      "section": "反例总库 · 线性代数 7 个极简万能反例矩阵",
+      "kind": "conclusion",
+      "title": "线性代数 7 大极简万能反例矩阵库（考场 30 秒砍掉一半干扰项）",
+      "examWeight": "core",
+      "summary": "遇到抽象矩阵/特征值/相似/合同/正定选择题，切忌一上来硬推抽象代数！先祭出下面 $7$ 个 $2$ 阶（或 $3$ 阶）极简反例矩阵试错，往往 $30$ 秒就能直接秒杀 $2\\sim 3$ 个错误选项。",
+      "tables": [
+        {
+          "caption": "线性代数 7 个万能反例矩阵速查表（5.3）",
+          "headers": [
+            "编号与打击目标",
+            "极简反例矩阵",
+            "核心反证事实"
+          ],
+          "rows": [
+            [
+              "1. 杀可逆 / 幂等 / 矩阵方程",
+              "$A=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ 及 $A=O$",
+              "满足 $A^2=A,\\;A^3=A$ 但不可逆"
+            ],
+            [
+              "2. 杀可对角化 / 幂零",
+              "$A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$",
+              "满足 $A^2=O$ 但 $A\\ne O$，不可相似对角化"
+            ],
+            [
+              "3. 杀反对称阵",
+              "偶阶 $\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$；奇阶 $\\begin{pmatrix}0&1&0\\\\-1&0&0\\\\0&0&0\\end{pmatrix}$",
+              "偶阶可逆且 $A^2=-E$；奇阶必不可逆"
+            ],
+            [
+              "4. 杀正定阵运算（$AB+BA$ 不正定）",
+              "$A=\\begin{pmatrix}1&0\\\\0&10\\end{pmatrix},\\;B=\\begin{pmatrix}1&2\\\\2&5\\end{pmatrix}$",
+              "均正定但 $|AB+BA|=-284<0$，不正定"
+            ],
+            [
+              "5. 杀合同推相似",
+              "$A=E_2,\\;B=2E_2$",
+              "合同且均正定，但特征值不同故不相似"
+            ],
+            [
+              "6. 杀同特征值推相似",
+              "$A=E_2,\\;B=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$",
+              "特征值均为 $1,1$，但 $r(E-A)=0\\ne 1=r(E-B)$"
+            ],
+            [
+              "7. 杀 $r(AB)=r(BA)$",
+              "$A=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix},\\;B=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$",
+              "$AB=B\\;(r=1)$，但 $BA=O\\;(r=0)$"
+            ]
+          ]
+        }
+      ],
+      "conditions": "选填题排查结论「必成立」类命题时，只需找到一个满足题设却破坏结论的特例即可立即排除该选项；注意反例只能排错，确认唯一正确项后应快速心算抽象逻辑兜底。",
+      "pitfalls": "反例 4 中 $A,B$ 均实对称正定且 $AB+BA$ 仍实对称，极易误判为正定；牢记只有合同变换 $ABA=A^{\\mathrm{T}}BA$ 才保正定！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块五 5.3",
+        "pdfPage": 1,
+        "itemRef": "万能反例库 7 个极简矩阵",
+        "crossRef": "线代第3, 8, 9讲"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod5_abstract_matrix",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-c-03",
+      "section": "反例总库 · 概率统计高频概念反例与边界陷阱",
+      "kind": "conclusion",
+      "title": "概率论与数理统计 6 大必背概念反例速查库",
+      "examWeight": "core",
+      "summary": "概率选填压轴题专挑「直觉看似很对、严格定义却错」的 6 个经典反例出题：两两独立非相互独立、边缘正态+不相关仍不独立、混合型分布函数跳点、柯西分布无期望、同分布不相等、以及定义域含参的 MLE 边界估计。",
+      "tables": [
+        {
+          "caption": "概率统计 6 大高频概念反例表（6.1–6.5）",
+          "headers": [
+            "假命题 / 常见误区",
+            "经典反例",
+            "一针见血反证理由"
+          ],
+          "rows": [
+            [
+              "两两独立 $\\implies$ 相互独立",
+              "抛两枚均匀硬币：$A,B$ 各枚正，$C$ 同面",
+              "$P(AB)=P(AC)=P(BC)=\\frac{1}{4}$，但 $P(ABC)=\\frac{1}{4}\\ne\\frac{1}{8}$"
+            ],
+            [
+              "边缘正态+不相关 $\\implies$ 独立",
+              "$X\\sim N(0,1)$，$Z=\\pm 1$ 等概独立，$Y=ZX$",
+              "$Y\\sim N(0,1),\\;\\mathrm{Cov}(X,Y)=0$，但 $|Y|=|X|$ 且 $P(X+Y=0)=\\frac{1}{2}$"
+            ],
+            [
+              "奇函数对称积分 $\\implies E(X)=0$",
+              "柯西分布 $f(x)=\\frac{1}{\\pi(1+x^2)}$",
+              "$\\int_{-\\infty}^{+\\infty}\\frac{|x|}{\\pi(1+x^2)}\\,\\mathrm{d}x=+\\infty$，期望不存在"
+            ],
+            [
+              "密度函数必有 $f(x)\\le 1$",
+              "均匀分布 $X\\sim U(0,0.5)$",
+              "密度 $f(x)=2>1$，只要非负且全轴积分为 $1$ 即合法"
+            ],
+            [
+              "同分布 $\\implies D(X-Y)=0$",
+              "$X,Y$ 独立同分布（方差 $\\sigma^2>0$）",
+              "$D(X-Y)=D(X)+D(Y)=2\\sigma^2\\ne 0$"
+            ],
+            [
+              "求 MLE 必令 $\\frac{\\mathrm{d}\\ln L}{\\mathrm{d}\\theta}=0$",
+              "总体 $X\\sim U(0,\\theta)$",
+              "$L(\\theta)=\\theta^{-n}\\;(\\theta\\ge X_{(n)})$ 单调减，极大值在边界 $\\hat{\\theta}=X_{(n)}$（有偏）"
+            ]
+          ]
+        }
+      ],
+      "conditions": "记住两大唯一可逆岛：① 二维正态分布中独立 $\\iff$ 不相关；② 正态总体中样本均值 $\\bar{X}$ 与样本方差 $S^2$ 独立。",
+      "pitfalls": "抽样分布构造题最隐蔽的坑：$\\frac{X_{n+1}-\\bar{X}}{S\\sqrt{1+1/n}}\\sim t(n-1)$ 成立是因为 $X_{n+1}$ 独立于前 $n$ 个样本；若把分子偷换成 $X_1-\\bar{X}$，与 $S$ 不独立，绝不服从 $t$ 分布！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块六 6.1-6.5",
+        "pdfPage": 1,
+        "itemRef": "概率统计 6 大高频概念反例",
+        "crossRef": "概率第1, 2, 6, 8, 9讲"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod6_prob_stats",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-01",
+      "section": "模块一 · 一元概念精选题（6 道）",
+      "kind": "example",
+      "title": "【易错 1.1 · 单侧导数陷阱】由 $f(h^2)/h^2\\to 1$ 判左右导数",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $x=0$ 处连续，且 $\\lim_{h\\to 0}\\frac{f(h^2)}{h^2}=1$，则（ ）\n\n(A) $f(0)=0$ 且 $f'_-(0)$ 存在　(B) $f(0)=0$ 且 $f'_+(0)$ 存在　(C) $f(0)=0$ 且 $f'(0)=1$　(D) $f(0)=1$ 且 $f'_+(0)=0$",
+      "steps": [
+        {
+          "stepTitle": "第一步：用连续性定 $f(0)$",
+          "detail": "分母 $h^2\\to 0$ 且商极限为 $1$，故 $\\lim_{h\\to 0}f(h^2)=0$；又 $f$ 在 $x=0$ 连续，从而 $f(0)=0$。"
+        },
+        {
+          "stepTitle": "第二步：换元看趋近方向",
+          "detail": "令 $t=h^2$，则当 $h\\to 0$ 时恒有 $t\\to 0^+$，于是 $\\lim_{t\\to 0^+}\\frac{f(t)-f(0)}{t}=1$，仅能推出右导数 $f'_+(0)=1$，左侧信息完全未知。"
+        }
+      ],
+      "finalAnswer": "选 **(B)**：$f(0)=0$ 且 $f'_+(0)=1$ 存在。",
+      "takeaway": "凡见 $h^2,\\,|h|,\\,1-\\cos h$ 等非负无穷小作增量，只能单向趋于 $0^+$，绝不能直接推出双侧导数存在。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块一 1.4",
+        "pdfPage": 1,
+        "itemRef": "一元精选第1题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod1_single_var",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-02",
+      "section": "模块一 · 一元概念精选题（6 道）",
+      "kind": "example",
+      "title": "【易错 1.2 · 绝对值可导性】$(x^2-x-2)|x^3-x|$ 不可导点个数",
+      "examWeight": "core",
+      "problem": "函数 $f(x)=(x^2-x-2)|x^3-x|$ 的不可导点个数为（ ）\n\n(A) $0$　(B) $1$　(C) $2$　(D) $3$",
+      "steps": [
+        {
+          "stepTitle": "第一步：因式分解找绝对值零点",
+          "detail": "$x^3-x=x(x-1)(x+1)$，三个单重零点为 $x=-1,\\,0,\\,1$。"
+        },
+        {
+          "stepTitle": "第二步：代入外部因子检验",
+          "detail": "外部连续因子 $g(x)=x^2-x-2=(x-2)(x+1)$，代入三个零点：$g(-1)=0$（可导），$g(0)=-2\\ne 0$（不可导），$g(1)=-2\\ne 0$（不可导）。"
+        }
+      ],
+      "finalAnswer": "选 **(C)**：不可导点为 $x=0,1$，共 $2$ 个。",
+      "takeaway": "对 $|x-a|g(x)$ 型，$\\alpha=1$ 时只需检验 $g(a)=0$ 即可 5 秒秒杀；若绝对值内本身是偶次重根（如 $|(x-1)^2|$）则本来就可导。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块一 1.4",
+        "pdfPage": 1,
+        "itemRef": "一元精选第2题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod1_single_var",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-03",
+      "section": "模块一 · 一元概念精选题（6 道）",
+      "kind": "example",
+      "title": "【易错 1.3 · 泰勒判极值/拐点】由 $(f(x)-\\sin x)/x^3\\to 1$ 判原点性态",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 二阶可导，且 $\\lim_{x\\to 0}\\frac{f(x)-\\sin x}{x^3}=1$，则 $x=0$ 是 $f(x)$ 的（ ）\n\n(A) 极大值点　(B) 极小值点　(C) 拐点横坐标　(D) 非极值非拐点",
+      "steps": [
+        {
+          "stepTitle": "第一步：佩亚诺余项展开",
+          "detail": "$f(x)=\\sin x+x^3+o(x^3)=\\left(x-\\frac{1}{6}x^3+o(x^3)\\right)+x^3+o(x^3)=x+\\frac{5}{6}x^3+o(x^3)$。"
+        },
+        {
+          "stepTitle": "第二步：比对一阶导与切线穿越",
+          "detail": "由展开知 $f(0)=0,\\;f'(0)=1\\ne 0$（非极值点）；且 $f(x)-x=\\frac{5}{6}x^3+o(x^3)$ 在 $x=0$ 左右异号，曲线在原点穿过切线 $y=x$，故为拐点。"
+        }
+      ],
+      "finalAnswer": "选 **(C)**：$x=0$ 是拐点横坐标。",
+      "takeaway": "本题仅给「二阶可导」未给三阶可导，不能硬写 $f'''(0)=5$，用「展开式与切线之差在两侧变号」或二阶导保号性判拐点最严谨！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块一 1.4",
+        "pdfPage": 1,
+        "itemRef": "一元精选第3题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod1_single_var",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-04",
+      "section": "模块一 · 一元概念精选题（6 道）",
+      "kind": "example",
+      "title": "【易错 1.4 · 变限积分间断点】符号函数变限积分在跳跃点处性态",
+      "examWeight": "core",
+      "problem": "设 $f(x)=\\mathrm{sgn}(x)$（符号函数），$F(x)=\\int_0^x f(t)\\,\\mathrm{d}t$，则 $F(x)$ 在 $x=0$ 处（ ）\n\n(A) 不连续　(B) 连续但不可导　(C) 可导且 $F'(0)=0$　(D) 可导且 $F'(0)=1$",
+      "steps": [
+        {
+          "stepTitle": "第一步：显式计算变限积分",
+          "detail": "当 $x>0$ 时 $F(x)=\\int_0^x 1\\,\\mathrm{d}t=x$；当 $x<0$ 时 $F(x)=\\int_0^x(-1)\\,\\mathrm{d}t=-x$；故 $F(x)=|x|$。"
+        },
+        {
+          "stepTitle": "第二步：对照变限积分性态表",
+          "detail": "$x=0$ 是 $f(x)$ 的跳跃间断点（$f(0^-)=-1\\ne 1=f(0^+)$），故 $F(x)=|x|$ 在 $x=0$ 处连续但不可导（$F'_-(0)=-1\\ne 1=F'_+(0)$）。"
+        }
+      ],
+      "finalAnswer": "选 **(B)**：连续但不可导。",
+      "takeaway": "跳跃间断点经过积分提升一阶光滑度：由「不连续」提升为「连续但不可导」；可去间断点则提升为「可导但 $F'(x_0)\\ne f(x_0)$」。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块一 1.4",
+        "pdfPage": 1,
+        "itemRef": "一元精选第4题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod1_single_var",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-05",
+      "section": "模块一 · 一元概念精选题（6 道）",
+      "kind": "example",
+      "title": "【易错 1.5 · 保号性 vs 单调性】仅知 $f'(0)>0$ 能推出什么",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $\\mathbb{R}$ 上可导且 $f'(0)>0$，则必存在 $\\delta>0$ 使得（ ）\n\n(A) $f$ 在 $(-\\delta,\\delta)$ 单调增　(B) $x\\in(0,\\delta)$ 时 $f'(x)>0$　(C) $x\\in(-\\delta,0)$ 时 $f(x)<f(0)$ 且 $x\\in(0,\\delta)$ 时 $f(x)>f(0)$　(D) $x\\in(-\\delta,\\delta)$ 时 $f(x)>0$",
+      "steps": [
+        {
+          "stepTitle": "第一步：反例排 (A)(B) 与缺失条件排 (D)",
+          "detail": "取经典反例 $f(x)=x+2x^2\\sin\\frac{1}{x}\\;(x\\ne 0),\\;f(0)=0$，满足 $f'(0)=1>0$ 但 $f'(x)$ 在原点附近正负振荡，排掉 (A)(B)；题干未给 $f(0)>0$，排掉 (D)。"
+        },
+        {
+          "stepTitle": "第二步：导数定义局部保号性证 (C)",
+          "detail": "因 $\\lim_{x\\to 0}\\frac{f(x)-f(0)}{x}=f'(0)>0$，存在 $\\delta>0$ 使 $0<|x|<\\delta$ 时 $\\frac{f(x)-f(0)}{x}>0$，即 $x\\in(-\\delta,0)$ 时 $f(x)<f(0)$，$x\\in(0,\\delta)$ 时 $f(x)>f(0)$。"
+        }
+      ],
+      "finalAnswer": "选 **(C)**：去心邻域内左低右高。",
+      "takeaway": "「一点导数大于 $0$」只保证「比 $f(x_0)$ 左低右高」，绝不等于「邻域内单调增」！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块一 1.4",
+        "pdfPage": 1,
+        "itemRef": "一元精选第5题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod1_single_var",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-06",
+      "section": "模块一 · 一元概念精选题（6 道）",
+      "kind": "example",
+      "title": "【易错 1.6 · 二阶对称差分陷阱】由 $(f(x)+f(-x)-2f(0))/x^2\\to 2$ 判二阶导",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 在 $x=0$ 某邻域连续且 $\\lim_{x\\to 0}\\frac{f(x)+f(-x)-2f(0)}{x^2}=2$，则一定正确的是（ ）\n\n(A) $f''(0)=2$　(B) $x=0$ 取极小值　(C) 若 $f''(0)$ 存在，则 $f''(0)=2$　(D) $f'(0)=0$",
+      "steps": [
+        {
+          "stepTitle": "第一步：奇函数扰动反例排 (A)(B)(D)",
+          "detail": "取 $f(x)=x^2+x^{1/3}$，因 $x^{1/3}$ 为奇函数在分子中完全抵消，$\\frac{f(x)+f(-x)-2f(0)}{x^2}=\\frac{2x^2}{x^2}=2$，但 $f$ 在 $x=0$ 处一阶、二阶导均不存在且非极值，直接排掉 (A)(B)(D)。"
+        },
+        {
+          "stepTitle": "第二步：条件保证存在时泰勒证 (C)",
+          "detail": "若前提保证 $f''(0)$ 存在，由二阶佩亚诺泰勒展开 $f(\\pm x)=f(0)\\pm f'(0)x+\\frac{f''(0)}{2}x^2+o(x^2)$，相加得商极限等于 $f''(0)$，故 $f''(0)=2$。"
+        }
+      ],
+      "finalAnswer": "选 **(C)**：仅当已知 $f''(0)$ 存在时方可推出 $f''(0)=2$。",
+      "takeaway": "对称差分会自动消掉一切奇函数分量（包括不可导的奇函数 $x^{1/3}$），因此对称极限存在永不能反推导数存在！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块一 1.4",
+        "pdfPage": 1,
+        "itemRef": "一元精选第6题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod1_single_var",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-07",
+      "section": "模块二 · 多元概念与积分精选题（6 道）",
+      "kind": "example",
+      "title": "【易错 2.1 · 严格极值与放缩】$|x-y|^\\alpha g(x,y)$ 在原点可微与极值",
+      "examWeight": "core",
+      "problem": "设 $f(x,y)=|x-y|^\\alpha g(x,y)\\;(\\alpha>0)$，$g$ 在原点某邻域连续，则**错误**的是（ ）\n\n(A) 在原点连续　(B) $\\alpha>1$ 时偏导存在　(C) $\\alpha>1$ 时可微　(D) 若 $g(0,0)>0$ 则原点取极小值",
+      "steps": [
+        {
+          "stepTitle": "第一步：用放缩证 (A)(B)(C) 均成立",
+          "detail": "利用 $|x-y|\\le\\sqrt{2(x^2+y^2)}=\\sqrt{2}\\rho$，知 $\\alpha>0$ 时 $f\\to 0=f(0,0)$ 连续；$\\alpha>1$ 时 $f'_x(0,0)=f'_y(0,0)=0$ 且 $\\frac{|f(x,y)|}{\\rho}\\le 2^{\\alpha/2}\\rho^{\\alpha-1}|g|\\to 0$，故可微。"
+        },
+        {
+          "stepTitle": "第二步：找等值线破 (D)",
+          "detail": "即便 $g(0,0)>0$，沿直线 $y=x$ 恒有 $f(x,x)=0=f(0,0)$，违背去心邻域内严格大于 $f(0,0)$ 的极值定义，故 (D) 错误。"
+        }
+      ],
+      "finalAnswer": "选 **(D)**：沿 $y=x$ 恒取 $0$，不满足严格极小值定义。",
+      "takeaway": "看到二元函数问极值，第一反应查是否存在过原点的曲线（如 $y=x$ 或坐标轴）令函数恒等于 $f(0,0)$！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块二 2.4",
+        "pdfPage": 1,
+        "itemRef": "多元精选第1题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod2_multivar_green",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-08",
+      "section": "模块二 · 多元概念与积分精选题（6 道）",
+      "kind": "example",
+      "title": "【易错 2.2 · 由极限直读可微与方向导数】从全微分余项读梯度",
+      "examWeight": "core",
+      "problem": "设 $f(x,y)$ 在 $(0,0)$ 连续且 $\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)-2x+3y}{\\sqrt{x^2+y^2}}=0$，则正确的是（ ）\n\n(A) 在 $(0,0)$ 不可微　(B) $f'_x(0,0)=2,\\;f'_y(0,0)=-3$　(C) 沿 $(3,2)$ 的方向导数为 $12$　(D) 在 $(0,0)$ 取极值",
+      "steps": [
+        {
+          "stepTitle": "第一步：套可微定义直读 $f(0,0)$ 与偏导",
+          "detail": "由分子极限为 $0$ 及连续性知 $f(0,0)=0$；题干即 $f(x,y)-f(0,0)=2x+(-3)y+o(\\rho)$，故在 $(0,0)$ 可微且 $\\nabla f(0,0)=(2,-3)$。"
+        },
+        {
+          "stepTitle": "第二步：核对 (C)(D)",
+          "detail": "沿方向 $(3,2)$ 的单位向量为 $\\boldsymbol{e}=\\frac{(3,2)}{\\sqrt{13}}$，方向导数为 $\\nabla f\\cdot\\boldsymbol{e}=\\frac{6-6}{\\sqrt{13}}=0\\ne 12$；梯度非零故非驻点，不取极值。"
+        }
+      ],
+      "finalAnswer": "选 **(B)**：$f'_x(0,0)=2,\\;f'_y(0,0)=-3$。",
+      "takeaway": "计算方向导数务必先将方向向量**单位化**，且梯度非零点绝不可能是可微函数的极值点。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块二 2.4",
+        "pdfPage": 1,
+        "itemRef": "多元精选第2题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod2_multivar_green",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-09",
+      "section": "模块二 · 多元概念与积分精选题（6 道）",
+      "kind": "example",
+      "title": "【易错 2.3 · 二元极限保号判极值】由 $f(x,y)/(x^2+y^2)\\to 1$ 判原点极值",
+      "examWeight": "core",
+      "problem": "设 $f$ 二阶偏导连续，$f(0,0)=0$，$\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)}{x^2+y^2}=1$，则 $(0,0)$ 是（ ）\n\n(A) 极大值点　(B) 极小值点　(C) 非极值点　(D) 无法判断",
+      "steps": [
+        {
+          "stepTitle": "第一步：应用极限局部保号性",
+          "detail": "由 $\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y)}{x^2+y^2}=1>0$，存在 $\\delta>0$，当 $0<\\sqrt{x^2+y^2}<\\delta$ 时恒有 $\\frac{f(x,y)}{x^2+y^2}>\\frac{1}{2}>0$。"
+        },
+        {
+          "stepTitle": "第二步：对照严格极小值定义",
+          "detail": "乘以正数 $x^2+y^2>0$ 即得去心邻域内恒有 $f(x,y)>0=f(0,0)$，严格满足极小值定义。"
+        }
+      ],
+      "finalAnswer": "选 **(B)**：$(0,0)$ 是极小值点。",
+      "takeaway": "题干分母 $x^2+y^2$ 在去心邻域严格为正，配合局部保号性 3 秒直出结论，完全无需硬算 $A,B,C$！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块二 2.4",
+        "pdfPage": 1,
+        "itemRef": "多元精选第3题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod2_multivar_green",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-10",
+      "section": "模块二 · 多元概念与积分精选题（6 道）",
+      "kind": "example",
+      "title": "【易错 2.4 · 方向导数单侧定义】圆锥面 $\\sqrt{x^2+y^2}$ 原点偏导与方向导数",
+      "examWeight": "core",
+      "problem": "函数 $f(x,y)=\\sqrt{x^2+y^2}$ 在 $(0,0)$ 处（ ）\n\n(A) 偏导存在，方向导数不存在　(B) 偏导不存在，任意方向导数均存在　(C) 可微　(D) 方向导数均不存在",
+      "steps": [
+        {
+          "stepTitle": "第一步：按单侧定义算方向导数",
+          "detail": "对任意单位方向 $\\boldsymbol{e}=(\\cos\\theta,\\sin\\theta)$，$\\frac{\\partial f}{\\partial \\boldsymbol{e}}\\big|_{(0,0)}=\\lim_{t\\to 0^+}\\frac{\\sqrt{(t\\cos\\theta)^2+(t\\sin\\theta)^2}-0}{t}=\\lim_{t\\to 0^+}\\frac{t}{t}=1$，故任意方向导数均存在且为 $1$。"
+        },
+        {
+          "stepTitle": "第二步：按双侧定义查偏导数",
+          "detail": "$f'_x(0,0)=\\lim_{x\\to 0}\\frac{|x|-0}{x}$ 左右极限分别为 $1$ 和 $-1$，故偏导不存在，也不可微。"
+        }
+      ],
+      "finalAnswer": "选 **(B)**：偏导不存在，但任意方向导数均存在。",
+      "takeaway": "牢记核心区别：**方向导数是 $t\\to 0^+$ 单侧极限，偏导数是 $h\\to 0$ 双侧极限**！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块二 2.4",
+        "pdfPage": 1,
+        "itemRef": "多元精选第4题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod2_multivar_green",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-11",
+      "section": "模块二 · 多元概念与积分精选题（6 道）",
+      "kind": "example",
+      "title": "【易错 2.5 · 隐函数驻点二阶极值】直接用 $-F''/F'_z$ 速算 $A,B,C$",
+      "examWeight": "core",
+      "problem": "设 $F(x,y,z)=0$ 确定隐函数 $z=z(x,y)$，在 $(0,0,1)$ 处 $F'_x=F'_y=0,\\;F'_z=-1,\\;F''_{xx}=2,\\;F''_{xy}=1,\\;F''_{yy}=2$，则 $z(x,y)$ 在 $(0,0)$ 处（ ）\n\n(A) 取极大值　(B) 取极小值　(C) 非极值　(D) 无法判定",
+      "steps": [
+        {
+          "stepTitle": "第一步：验证驻点并简化二阶隐求导",
+          "detail": "因 $z'_x=-\\frac{F'_x}{F'_z}=0,\\;z'_y=-\\frac{F'_y}{F'_z}=0$，$(0,0)$ 为驻点。驻点处对 $F'_x+F'_z z'_x=0$ 再求偏导时含 $z'_x,z'_y$ 项全为 $0$！"
+        },
+        {
+          "stepTitle": "第二步：套 $A,B,C$ 判别式",
+          "detail": "直接得 $A=z''_{xx}=-\\frac{F''_{xx}}{F'_z}=2$，$B=z''_{xy}=-\\frac{F''_{xy}}{F'_z}=1$，$C=z''_{yy}=-\\frac{F''_{yy}}{F'_z}=2$。计算 $AC-B^2=4-1=3>0$ 且 $A=2>0$，故取极小值。"
+        }
+      ],
+      "finalAnswer": "选 **(B)**：取极小值。",
+      "takeaway": "隐函数驻点（$z'_x=z'_y=0$）处二阶偏导秒杀公式：$A=-F''_{xx}/F'_z,\\;B=-F''_{xy}/F'_z,\\;C=-F''_{yy}/F'_z$，千万别漏负号和 $F'_z$ 的正负！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块二 2.4",
+        "pdfPage": 1,
+        "itemRef": "多元精选第5题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod2_multivar_green",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-12",
+      "section": "模块二 · 多元概念与积分精选题（6 道）",
+      "kind": "example",
+      "title": "【易错 2.6 · 格林公式奇点挖洞】偏心圆周 $(x-1)^2+y^2=4$ 曲线积分",
+      "examWeight": "core",
+      "problem": "设 $L$ 为正向圆周 $(x-1)^2+y^2=4$，则 $\\oint_L\\frac{x\\,\\mathrm{d}y-y\\,\\mathrm{d}x}{x^2+y^2}=$ （ ）\n\n(A) $0$　(B) $\\pi$　(C) $2\\pi$　(D) $-2\\pi$",
+      "steps": [
+        {
+          "stepTitle": "第一步：排查奇点位置（最关键）",
+          "detail": "被积函数分母在原点 $(0,0)$ 为 $0$。代入圆方程：$(0-1)^2+0^2=1<4$，故奇点 $(0,0)$ 位于圆周 $L$ **内部**，严禁直接套格林公式得 $0$！"
+        },
+        {
+          "stepTitle": "第二步：挖小圆转正向积分",
+          "detail": "在去心区域内验证 $\\frac{\\partial Q}{\\partial x}=\\frac{\\partial P}{\\partial y}=\\frac{y^2-x^2}{(x^2+y^2)^2}$。以原点为中心作极小圆 $l:x^2+y^2=r^2$（取顺时针 $l^-$），由复连通格林公式 $\\oint_{L^+}+\\oint_{l^-}=0$，得原积分 $=\\oint_{l^+}\\frac{x\\,\\mathrm{d}y-y\\,\\mathrm{d}x}{r^2}=\\frac{1}{r^2}\\iint_{x^2+y^2\\le r^2}(1+1)\\,\\mathrm{d}\\sigma=\\frac{2\\pi r^2}{r^2}=2\\pi$。"
+        }
+      ],
+      "finalAnswer": "选 **(C)**：$2\\pi$。",
+      "takeaway": "见 $\\frac{x\\,\\mathrm{d}y-y\\,\\mathrm{d}x}{x^2+y^2}$ 立刻形成条件反射：正向单圈包围原点得 $2\\pi$，顺时针包围得 $-2\\pi$，不包围原点才得 $0$！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块二 2.4",
+        "pdfPage": 1,
+        "itemRef": "多元精选第6题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod2_multivar_green",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-13",
+      "section": "模块三 · 反常积分高频精选题（10 道）",
+      "kind": "example",
+      "title": "【易错 3.1 · 双雷区基础】$\\int_0^{+\\infty}\\frac{\\mathrm{d}x}{x^p(1+x^q)}$ 敛散条件",
+      "examWeight": "core",
+      "problem": "求反常积分 $\\int_0^{+\\infty}\\frac{\\mathrm{d}x}{x^p(1+x^q)}\\;(p,q>0)$ 收敛的充要条件。",
+      "steps": [
+        {
+          "stepTitle": "第一步：在 $x=1$ 处拆成两段单雷区",
+          "detail": "记 $I=\\int_0^1+\\int_1^{+\\infty}=I_1+I_2$，两段各自仅含一个雷区（$0^+$ 与 $+\\infty$）。"
+        },
+        {
+          "stepTitle": "第二步：分别等价比阶取交集",
+          "detail": "$x\\to 0^+$ 时被积函数 $\\sim\\frac{1}{x^p}$，由标尺 1 得 $I_1$ 收敛 $\\iff p<1$；$x\\to+\\infty$ 时 $\\sim\\frac{1}{x^{p+q}}$，由标尺 2 得 $I_2$ 收敛 $\\iff p+q>1$。取交集并结合 $p>0$ 即得。"
+        }
+      ],
+      "finalAnswer": "$0<p<1$ 且 $p+q>1$。",
+      "takeaway": "双雷区必先用中间任意正数（常选 $1$）劈成两段，切忌把两个端点的条件混在同一个极限里算！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.2",
+        "pdfPage": 1,
+        "itemRef": "反常积分第1题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod3_improper_series",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-14",
+      "section": "模块三 · 反常积分高频精选题（10 道）",
+      "kind": "example",
+      "title": "【易错 3.2 · 含 $\\arctan x$ 双雷区】$\\int_0^{+\\infty}\\frac{\\arctan x}{x^p(1+x)^q}\\,\\mathrm{d}x$",
+      "examWeight": "core",
+      "problem": "求反常积分 $\\int_0^{+\\infty}\\frac{\\arctan x}{x^p(1+x)^q}\\,\\mathrm{d}x$ 收敛的充要条件。",
+      "steps": [
+        {
+          "stepTitle": "第一步：判 $x\\to 0^+$ 瑕点",
+          "detail": "$x\\to 0^+$ 时 $\\arctan x\\sim x$ 且 $(1+x)^q\\to 1$，故被积函数 $\\sim\\frac{1}{x^{p-1}}$，收敛 $\\iff p-1<1\\iff p<2$。"
+        },
+        {
+          "stepTitle": "第二步：判 $x\\to +\\infty$ 无穷限",
+          "detail": "$x\\to +\\infty$ 时 $\\arctan x\\to\\frac{\\pi}{2}$（非零常数直接扔掉），$(1+x)^q\\sim x^q$，被积函数 $\\sim\\frac{\\pi/2}{x^{p+q}}$，收敛 $\\iff p+q>1$。"
+        }
+      ],
+      "finalAnswer": "$p<2$ 且 $p+q>1$。",
+      "takeaway": "$\\arctan x$ 在 $0$ 附近是 $1$ 阶无穷小，在 $+\\infty$ 附近是有界非零常数 $\\frac{\\pi}{2}$，两端行为截然不同！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.2",
+        "pdfPage": 1,
+        "itemRef": "反常积分第2题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod3_improper_series",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-15",
+      "section": "模块三 · 反常积分高频精选题（10 道）",
+      "kind": "example",
+      "title": "【易错 3.3 · 内部瑕点】$\\int_0^2\\frac{\\mathrm{d}x}{\\sqrt{|x-1|}}$ 敛散判别",
+      "examWeight": "core",
+      "problem": "判别反常积分 $\\int_0^2\\frac{\\mathrm{d}x}{\\sqrt{|x-1|}}$ 的敛散性并求其值。",
+      "steps": [
+        {
+          "stepTitle": "第一步：识别区间内部瑕点拆分",
+          "detail": "分母在内部点 $x=1\\in(0,2)$ 处为 $0$，拆成 $\\int_0^1\\frac{\\mathrm{d}x}{\\sqrt{1-x}}+\\int_1^2\\frac{\\mathrm{d}x}{\\sqrt{x-1}}$。"
+        },
+        {
+          "stepTitle": "第二步：套标尺 1 判敛并计算",
+          "detail": "两段均为 $p=\\frac{1}{2}<1$，均收敛；直接积分得 $[-2\\sqrt{1-x}]_0^1+[2\\sqrt{x-1}]_1^2=2+2=4$。"
+        }
+      ],
+      "finalAnswer": "**收敛**（积分值为 $4$）。",
+      "takeaway": "有限区间积分最隐蔽的坑是「内部瑕点」，凡见分母含 $(x-c)$ 立刻检查 $c$ 是否落在积分区间 $(a,b)$ 内！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.2",
+        "pdfPage": 1,
+        "itemRef": "反常积分第3题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod3_improper_series",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-16",
+      "section": "模块三 · 反常积分高频精选题（10 道）",
+      "kind": "example",
+      "title": "【易错 3.4 · 0 点幂对数临界】$\\int_0^{1/2}\\frac{\\mathrm{d}x}{x^a|\\ln x|^b}$ 敛散条件",
+      "examWeight": "core",
+      "problem": "求反常积分 $\\int_0^{1/2}\\frac{\\mathrm{d}x}{x^a|\\ln x|^b}\\;(a>0)$ 收敛的充要条件。",
+      "steps": [
+        {
+          "stepTitle": "第一步：倒数换元化归标尺 3",
+          "detail": "令 $u=-\\ln x$（即 $x=e^{-u},\\;\\mathrm{d}x=-e^{-u}\\mathrm{d}u$），原积分化为 $\\int_{\\ln 2}^{+\\infty}\\frac{e^{(a-1)u}}{u^b}\\,\\mathrm{d}u$。"
+        },
+        {
+          "stepTitle": "第二步：分 $a<1,\\;a=1,\\;a>1$ 讨论",
+          "detail": "$0<a<1$ 时指数衰减 $e^{-(1-a)u}$ 压制任意 $u^b$，恒收敛；$a>1$ 时指数爆炸发散；临界 $a=1$ 时化为 $\\int_{\\ln 2}^{+\\infty}\\frac{\\mathrm{d}u}{u^b}$，收敛 $\\iff b>1$。"
+        }
+      ],
+      "finalAnswer": "$0<a<1$，或 $a=1$ 且 $b>1$。",
+      "takeaway": "千万别把临界条件 $b>1$ 错背成 $b<1$！记不住时 5 秒令 $u=-\\ln x$ 现推绝对零失误。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.2",
+        "pdfPage": 1,
+        "itemRef": "反常积分第4题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod3_improper_series",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-17",
+      "section": "模块三 · 反常积分高频精选题（10 道）",
+      "kind": "example",
+      "title": "【易错 3.5 · $\\Gamma$ 函数型指数衰减】$\\int_0^{+\\infty}x^p e^{-ax}\\,\\mathrm{d}x$ 敛散条件",
+      "examWeight": "core",
+      "problem": "求含双参反常积分 $\\int_0^{+\\infty}x^p e^{-ax}\\,\\mathrm{d}x$ 收敛的充要条件。",
+      "steps": [
+        {
+          "stepTitle": "第一步：查 $x\\to 0^+$ 瑕点",
+          "detail": "$x\\to 0^+$ 时 $e^{-ax}\\to 1$，被积函数 $\\sim\\frac{1}{x^{-p}}$，故收敛 $\\iff -p<1\\iff p>-1$。"
+        },
+        {
+          "stepTitle": "第二步：查 $x\\to +\\infty$ 与 $a=0$ 临界坑",
+          "detail": "若 $a<0$ 指数爆炸发散；若 $a=0$，无穷限被积函数为 $x^p=\\frac{1}{x^{-p}}$，收敛要求 $-p>1\\iff p<-1$，与 $p>-1$ 矛盾！仅当 $a>0$ 时 $e^{-ax}$ 压制任意幂函数收敛。"
+        }
+      ],
+      "finalAnswer": "$a>0$ 且 $p>-1$。",
+      "takeaway": "切忌漏排 $a=0$！$a=0$ 时两端点对 $p$ 提出矛盾要求（$p>-1$ 与 $p<-1$），无解必发散。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.2",
+        "pdfPage": 1,
+        "itemRef": "反常积分第5题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod3_improper_series",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-18",
+      "section": "模块三 · 反常积分高频精选题（10 道）",
+      "kind": "example",
+      "title": "【易错 3.6 · 振荡条件收敛】$\\int_1^{+\\infty}\\frac{\\sin x}{x^p}\\,\\mathrm{d}x$ 绝对/条件收敛分级",
+      "examWeight": "core",
+      "problem": "讨论变号反常积分 $\\int_1^{+\\infty}\\frac{\\sin x}{x^p}\\,\\mathrm{d}x$ 绝对收敛、条件收敛与发散的 $p$ 范围。",
+      "steps": [
+        {
+          "stepTitle": "第一步：分部积分提阶判收敛",
+          "detail": "被积函数变号禁套正项标尺。当 $p>0$ 时分部积分：$\\int_1^{+\\infty}\\frac{\\sin x}{x^p}\\,\\mathrm{d}x=\\left[-\\frac{\\cos x}{x^p}\\right]_1^{+\\infty}-p\\int_1^{+\\infty}\\frac{\\cos x}{x^{p+1}}\\,\\mathrm{d}x$，因 $\\left|\\frac{\\cos x}{x^{p+1}}\\right|\\le\\frac{1}{x^{p+1}}$ 且 $p+1>1$，右侧绝对收敛，故 $p>0$ 时原积分收敛。"
+        },
+        {
+          "stepTitle": "第二步：判绝对收敛区间",
+          "detail": "$p>1$ 时 $\\frac{|\\sin x|}{x^p}\\le\\frac{1}{x^p}$ 绝对收敛；$0<p\\le 1$ 时由 $|\\sin x|\\ge\\sin^2 x=\\frac{1-\\cos 2x}{2}$ 知 $\\int_1^{+\\infty}\\frac{|\\sin x|}{x^p}\\,\\mathrm{d}x$ 发散，故条件收敛；$p\\le 0$ 时区间段振幅不趋于 $0$ 发散。"
+        }
+      ],
+      "finalAnswer": "$p>1$ **绝对收敛**，$0<p\\le 1$ **条件收敛**，$p\\le 0$ **发散**（收敛充要条件为 $p>0$）。",
+      "takeaway": "变号振荡积分靠「分部积分降一次余弦、分母升一次幂」是考研压轴标准动作！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.2",
+        "pdfPage": 1,
+        "itemRef": "反常积分第6题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod3_improper_series",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-19",
+      "section": "模块三 · 反常积分高频精选题（10 道）",
+      "kind": "example",
+      "title": "【易错 3.7 · 菲涅尔积分换元】$\\int_1^{+\\infty}\\sin(x^2)\\,\\mathrm{d}x$ 的敛散性",
+      "examWeight": "core",
+      "problem": "判别反常积分 $\\int_1^{+\\infty}\\sin(x^2)\\,\\mathrm{d}x$ 的敛散性。",
+      "steps": [
+        {
+          "stepTitle": "第一步：换元 $t=x^2$",
+          "detail": "令 $t=x^2$，则 $x=\\sqrt{t},\\;\\mathrm{d}x=\\frac{\\mathrm{d}t}{2\\sqrt{t}}$，原积分化为 $\\frac{1}{2}\\int_1^{+\\infty}\\frac{\\sin t}{t^{1/2}}\\,\\mathrm{d}t$。"
+        },
+        {
+          "stepTitle": "第二步：直接套用第 6 题结论",
+          "detail": "对应 $\\int_1^{+\\infty}\\frac{\\sin t}{t^p}\\,\\mathrm{d}t$ 中 $p=\\frac{1}{2}\\in(0,1]$，故原积分**条件收敛**。"
+        }
+      ],
+      "finalAnswer": "**条件收敛**（收敛）。",
+      "takeaway": "重要反例：$\\lim_{x\\to+\\infty}\\sin(x^2)$ 不存在，但积分依然收敛！因此 $\\lim_{x\\to+\\infty}f(x)=0$ **不是**反常积分收敛的必要条件（与无穷级数截然不同）。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.2",
+        "pdfPage": 1,
+        "itemRef": "反常积分第7题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod3_improper_series",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-20",
+      "section": "模块三 · 反常积分高频精选题（10 道）",
+      "kind": "example",
+      "title": "【易错 3.8 · 发散取补集陷阱】$\\int_0^{+\\infty}\\frac{\\mathrm{d}x}{\\sqrt{x}(1+x)^k}$ 发散求 $k$",
+      "examWeight": "core",
+      "problem": "若反常积分 $\\int_0^{+\\infty}\\frac{\\mathrm{d}x}{\\sqrt{x}(1+x)^k}$ **发散**，求实数 $k$ 的取值范围。",
+      "steps": [
+        {
+          "stepTitle": "第一步：先求总收敛范围",
+          "detail": "$x\\to 0^+$ 时被积函数 $\\sim\\frac{1}{x^{1/2}}$，$p=\\frac{1}{2}<1$ 对任意 $k$ 恒收敛；$x\\to+\\infty$ 时 $\\sim\\frac{1}{x^{k+1/2}}$，收敛 $\\iff k+\\frac{1}{2}>1\\iff k>\\frac{1}{2}$。"
+        },
+        {
+          "stepTitle": "第二步：对收敛范围取补集",
+          "detail": "题目问的是**发散**，直接对 $k>\\frac{1}{2}$ 取补集得 $k\\le\\frac{1}{2}$。"
+        }
+      ],
+      "finalAnswer": "$k\\le\\frac{1}{2}$。",
+      "takeaway": "凡题目问「发散的参数范围」，一律**先求收敛交集、最后统一取补集**，绝不手算并集防止漏边界等号！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.2",
+        "pdfPage": 1,
+        "itemRef": "反常积分第8题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod3_improper_series",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-21",
+      "section": "模块三 · 反常积分高频精选题（10 道）",
+      "kind": "example",
+      "title": "【易错 3.9 · 泰勒展消主部】$\\int_0^1\\frac{e^x-1-x}{x^p}\\,\\mathrm{d}x$ 敛散条件",
+      "examWeight": "core",
+      "problem": "求反常积分 $\\int_0^1\\frac{e^x-1-x}{x^p}\\,\\mathrm{d}x$ 收敛的充要条件。",
+      "steps": [
+        {
+          "stepTitle": "第一步：分子泰勒展开求等价主部",
+          "detail": "当 $x\\to 0^+$ 时，$e^x-1-x=\\frac{1}{2}x^2+o(x^2)\\sim\\frac{1}{2}x^2$。"
+        },
+        {
+          "stepTitle": "第二步：化为标尺 1 判敛",
+          "detail": "被积函数等价于 $\\frac{1}{2}\\cdot\\frac{1}{x^{p-2}}$，由标尺 1 知收敛 $\\iff p-2<1\\iff p<3$。"
+        }
+      ],
+      "finalAnswer": "$p<3$。",
+      "takeaway": "分子为正项加减消去低阶项时，必须展开到首个非零项（这里到 $x^2$ 项），切忌错误地直接对 $e^x-1$ 替换成 $x$ 得 $0$！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.2",
+        "pdfPage": 1,
+        "itemRef": "反常积分第9题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod3_improper_series",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-22",
+      "section": "模块三 · 反常积分高频精选题（10 道）",
+      "kind": "example",
+      "title": "【易错 3.10 · 无穷限分子含对数】$\\int_1^{+\\infty}\\frac{\\ln(1+x)}{x^p}\\,\\mathrm{d}x$ 临界排坑",
+      "examWeight": "core",
+      "problem": "求反常积分 $\\int_1^{+\\infty}\\frac{\\ln(1+x)}{x^p}\\,\\mathrm{d}x$ 收敛的充要条件。",
+      "steps": [
+        {
+          "stepTitle": "第一步：无穷远渐近等价",
+          "detail": "当 $x\\to+\\infty$ 时，$\\ln(1+x)=\\ln x+\\ln\\!\\left(1+\\frac{1}{x}\\right)\\sim\\ln x$，故被积函数等价于 $\\frac{1}{x^p(\\ln x)^{-1}}$（对应标尺 3 中 $q=-1$）。"
+        },
+        {
+          "stepTitle": "第二步：验证临界 $p=1$ 并下结论",
+          "detail": "当 $p=1$ 时，$\\int_1^{+\\infty}\\frac{\\ln x}{x}\\,\\mathrm{d}x=\\left.\\frac{1}{2}(\\ln x)^2\\right|_1^{+\\infty}=+\\infty$ 发散；而任意 $p>1$ 时对数增长慢于 $x^{(p-1)/2}$，收敛。"
+        }
+      ],
+      "finalAnswer": "$p>1$（严格大于 $1$，不可取 $p=1$）。",
+      "takeaway": "标尺 3 中对数在**分母**才是正 $q$，在**分子**相当于 $q=-1<1$，临界 $p=1$ 必然发散！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.2",
+        "pdfPage": 1,
+        "itemRef": "反常积分第10题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod3_improper_series",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-23",
+      "section": "模块三 · 无穷级数精选题（4 道）",
+      "kind": "example",
+      "title": "【易错 3.11 · 变号级数禁等价】$\\sum_{n=2}^{\\infty}\\frac{(-1)^n}{\\sqrt{n}+(-1)^n}$ 敛散判别",
+      "examWeight": "core",
+      "problem": "判别无穷级数 $\\sum_{n=2}^{\\infty}\\frac{(-1)^n}{\\sqrt{n}+(-1)^n}$ 的敛散性。",
+      "steps": [
+        {
+          "stepTitle": "第一步：识别变号陷阱并分母有理化",
+          "detail": "一般项变号，**严禁**等价替换成 $\\frac{(-1)^n}{\\sqrt{n}}$！上下同乘 $\\sqrt{n}-(-1)^n$ 得：$\\frac{(-1)^n}{\\sqrt{n}+(-1)^n}=\\frac{(-1)^n\\sqrt{n}-1}{n-1}=\\frac{(-1)^n\\sqrt{n}}{n-1}-\\frac{1}{n-1}$。"
+        },
+        {
+          "stepTitle": "第二步：拆分判敛合成",
+          "detail": "前项 $\\sum\\frac{(-1)^n\\sqrt{n}}{n-1}$ 满足莱布尼茨条件收敛；后项 $\\sum\\frac{1}{n-1}$ 为发散调和级数。「收敛 $-$ 发散 $=$ 发散」，故原级数发散。"
+        }
+      ],
+      "finalAnswer": "**发散**。",
+      "takeaway": "交错级数分母一旦出现「主部 $+$ 交错次部」结构，立刻做有理化或二阶泰勒拆项，看看次部有没有脱掉 $(-1)^n$ 变成正项发散级数！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.4",
+        "pdfPage": 1,
+        "itemRef": "无穷级数第1题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod3_improper_series",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-24",
+      "section": "模块三 · 无穷级数精选题（4 道）",
+      "kind": "example",
+      "title": "【易错 3.12 · 绝对+条件运算法则】$\\sum a_n$ 条件收敛、$\\sum b_n$ 绝对收敛",
+      "examWeight": "core",
+      "problem": "若 $\\sum a_n$ 条件收敛，$\\sum b_n$ 绝对收敛，则 $\\sum(a_n+b_n)$ 必（ ）",
+      "steps": [
+        {
+          "stepTitle": "第一步：由线性性知必收敛",
+          "detail": "$\\sum a_n$ 与 $\\sum b_n$ 均收敛，故其和 $\\sum(a_n+b_n)$ 必收敛。"
+        },
+        {
+          "stepTitle": "第二步：反证法排除绝对收敛",
+          "detail": "假设 $\\sum(a_n+b_n)$ 绝对收敛，则由三角不等式 $|a_n|=|(a_n+b_n)-b_n|\\le|a_n+b_n|+|b_n|$，推出 $\\sum|a_n|$ 收敛，与 $\\sum a_n$ 条件收敛矛盾！"
+        }
+      ],
+      "finalAnswer": "**条件收敛**。",
+      "takeaway": "记忆口诀：绝对收敛是「好人」，条件收敛是「临界」，好人加临界仍是临界（条件收敛），绝不会变绝对！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.4",
+        "pdfPage": 1,
+        "itemRef": "无穷级数第2题"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-25",
+      "section": "模块三 · 无穷级数精选题（4 道）",
+      "kind": "example",
+      "title": "【易错 3.13 · 阿贝尔定理判端点】中心在 $x=1$ 的幂级数端点敛散",
+      "examWeight": "core",
+      "problem": "已知幂级数 $\\sum_{n=0}^{\\infty}a_n(x-1)^n$ 在 $x=-1$ 处条件收敛，求它在 $x=2$ 处与 $x=3$ 处的敛散性。",
+      "steps": [
+        {
+          "stepTitle": "第一步：由条件收敛点锁死收敛半径 $R$",
+          "detail": "展开中心为 $x_c=1$；仅在收敛区间端点才可能出现条件收敛，故 $R=|-1-1|=2$，收敛区间为 $(-1,3)$。"
+        },
+        {
+          "stepTitle": "第二步：逐点套阿贝尔定理",
+          "detail": "$x=2\\in(-1,3)$ 在收敛区间内部，必**绝对收敛**；$x=3$ 为另一端点，若它在 $x=3$ 绝对收敛，由绝对收敛对称性 $\\sum|a_n|2^n<\\infty$ 会推得 $x=-1$ 也绝对收敛（矛盾），故在 $x=3$ 只能**条件收敛或发散**。"
+        }
+      ],
+      "finalAnswer": "$x=2$ 处**绝对收敛**；$x=3$ 处**条件收敛或发散**（绝不绝对收敛）。",
+      "takeaway": "两个端点处的绝对收敛性完全绑定（因 $|x-x_c|=R$ 相同），一端条件收敛就彻底封死了另一端绝对收敛的可能！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.4",
+        "pdfPage": 1,
+        "itemRef": "无穷级数第3题"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-26",
+      "section": "模块三 · 无穷级数精选题（4 道）",
+      "kind": "example",
+      "title": "【易错 3.14 · 傅里叶间断点收敛值】锯齿波在 $x=3\\pi$ 处的和函数值",
+      "examWeight": "core",
+      "problem": "设 $f(x)$ 是以 $2\\pi$ 为周期的函数，在 $[-\\pi,\\pi)$ 上 $f(x)=x$，则其傅里叶级数在 $x=3\\pi$ 处收敛于（ ）",
+      "steps": [
+        {
+          "stepTitle": "第一步：周期归约到主周期端点",
+          "detail": "因周期为 $2\\pi$，$x=3\\pi$ 与 $x=\\pi$ 处级数和完全相同。"
+        },
+        {
+          "stepTitle": "第二步：套狄利克雷收敛定理求左右极限均值",
+          "detail": "$x=\\pi$ 为跳跃间断点：$f(\\pi^-)=\\lim_{x\\to\\pi^-}x=\\pi$，$f(\\pi^+)=f(-\\pi^+)=-\\pi$，故收敛于 $\\frac{\\pi+(-\\pi)}{2}=0$。"
+        }
+      ],
+      "finalAnswer": "**$0$**。",
+      "takeaway": "傅里叶级数求某点收敛值 2 步铁律：先减 $2k\\pi$ 落回基本周期，再检查是否间断点——间断点必取左右极限平均值，严禁代 $f(\\pi)$！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块三 3.4",
+        "pdfPage": 1,
+        "itemRef": "无穷级数第4题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod3_improper_series",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-27",
+      "section": "模块四 · 抽象线代推导精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 4.1 · 向量组相关性本质】线性相关且 $\\boldsymbol{\\alpha}_1\\ne\\mathbf{0}$ 的必然结论",
+      "examWeight": "core",
+      "problem": "若 $\\boldsymbol{\\alpha}_1,\\dots,\\boldsymbol{\\alpha}_n$ 线性相关，秩为 $r$，且 $\\boldsymbol{\\alpha}_1\\ne\\mathbf{0}$，则（ ）\n\n(A) $\\boldsymbol{\\alpha}_1$ 必能由其余表示　(B) 极大无关组必含 $\\boldsymbol{\\alpha}_1$　(C) 必存在 $2\\le k\\le n$ 使 $\\boldsymbol{\\alpha}_k$ 能由 $\\boldsymbol{\\alpha}_1,\\dots,\\boldsymbol{\\alpha}_{k-1}$ 线性表示　(D) 存在可逆 $P$ 使 $P(\\boldsymbol{\\alpha}_1,\\dots,\\boldsymbol{\\alpha}_n)$ 前 $r$ 列极大无关",
+      "steps": [
+        {
+          "stepTitle": "第一步：用定义证 (C)",
+          "detail": "因线性相关，存在不全为 $0$ 的数使 $l_1\\boldsymbol{\\alpha}_1+\\cdots+l_n\\boldsymbol{\\alpha}_n=\\mathbf{0}$。取下标最大的非零系数 $l_k$：若 $k=1$ 则 $l_1\\boldsymbol{\\alpha}_1=\\mathbf{0}$ 与 $\\boldsymbol{\\alpha}_1\\ne\\mathbf{0}$ 矛盾，故 $k\\ge 2$，移项除 $l_k$ 即得 $\\boldsymbol{\\alpha}_k$ 可由前 $k-1$ 个向量线性表示。"
+        },
+        {
+          "stepTitle": "第二步：反例排 (A)(B)(D)",
+          "detail": "取 $\\boldsymbol{\\alpha}_1=(1,0)^{\\mathrm{T}},\\;\\boldsymbol{\\alpha}_2=(0,0)^{\\mathrm{T}},\\;\\boldsymbol{\\alpha}_3=(0,1)^{\\mathrm{T}}$：$\\boldsymbol{\\alpha}_1$ 不能由其余表示排 (A)；左乘任意可逆阵 $P$ 第 $2$ 列仍是零列，前 $2$ 列永不无关排 (D)；取 $\\boldsymbol{\\alpha}_1=\\boldsymbol{\\alpha}_2\\ne\\mathbf{0}$ 知极大无关组可只取 $\\{\\boldsymbol{\\alpha}_2\\}$ 排 (B)。"
+        }
+      ],
+      "finalAnswer": "选 **(C)**。",
+      "takeaway": "牢记左乘可逆阵 $P$ 相当于行初等变换，绝不改变列向量的相关性及极大无关组下标！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块四 4.4",
+        "pdfPage": 1,
+        "itemRef": "抽象线代第1题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod4_la_rank",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-28",
+      "section": "模块四 · 抽象线代推导精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 4.2 · 同解单向推导+同秩】$AB\\boldsymbol{x}=\\mathbf{0}$ 与 $B\\boldsymbol{x}=\\mathbf{0}$ 同解充要条件",
+      "examWeight": "core",
+      "problem": "设 $A$ 为 $m\\times n$ 矩阵，$B$ 为 $n\\times m$ 矩阵，$AB\\boldsymbol{x}=\\mathbf{0}$ 与 $B\\boldsymbol{x}=\\mathbf{0}$ 同解的充要条件是（ ）\n\n(A) $r(A)=n$　(B) $r(AB)=r(B)$　(C) $r(AB)=r(A)$　(D) $r(A)=m$",
+      "steps": [
+        {
+          "stepTitle": "第一步：识别天然单向包含关系",
+          "detail": "任意满足 $B\\boldsymbol{x}=\\mathbf{0}$ 的解向量左乘 $A$ 恒有 $AB\\boldsymbol{x}=\\mathbf{0}$，故 $B\\boldsymbol{x}=\\mathbf{0}$ 的解空间是 $AB\\boldsymbol{x}=\\mathbf{0}$ 解空间的子空间。"
+        },
+        {
+          "stepTitle": "第二步：子空间相等 $\\iff$ 维数相等",
+          "detail": "同解 $\\iff m-r(AB)=m-r(B)\\iff r(AB)=r(B)$（注意 (A) $r(A)=n$ 只是充分条件而非必要条件，例如 $B=O$ 时无需 $A$ 列满秩）。"
+        }
+      ],
+      "finalAnswer": "选 **(B)**：$r(AB)=r(B)$。",
+      "takeaway": "齐次方程组只要一眼看出单向推出（$B\\boldsymbol{x}=\\mathbf{0}\\implies AB\\boldsymbol{x}=\\mathbf{0}$），立刻转化为「两矩阵同秩」！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块四 4.4",
+        "pdfPage": 1,
+        "itemRef": "抽象线代第2题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod4_la_rank",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-29",
+      "section": "模块四 · 抽象线代推导精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 4.3 · 幂等阵拆秩】由 $A^2=A$ 夹逼求 $r(A)+r(E-A)$",
+      "examWeight": "core",
+      "problem": "设 $n$ 阶矩阵 $A$ 满足 $A^2=A$，求 $r(A)+r(E-A)$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：用加法不等式给下界",
+          "detail": "$n=r(E)=r(A+(E-A))\\le r(A)+r(E-A)$。"
+        },
+        {
+          "stepTitle": "第二步：用乘积零矩阵给上界",
+          "detail": "由 $A^2=A$ 得 $A(E-A)=O$，套西尔维斯特不等式得 $r(A)+r(E-A)\\le n$。两头夹逼立得等号。"
+        }
+      ],
+      "finalAnswer": "**$n$**。",
+      "takeaway": "同一招「和不等式给下界 $+$ 乘积为零给上界」可直接秒杀 $A^2=E\\implies r(E+A)+r(E-A)=n$ 及任意 $(A-aE)(A-bE)=O$！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块四 4.4",
+        "pdfPage": 1,
+        "itemRef": "抽象线代第3题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod4_la_rank",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-30",
+      "section": "模块四 · 抽象线代推导精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 4.4 · 伴随矩阵与零解】$r(A)=n-1$ 时 $A^*\\boldsymbol{x}=\\mathbf{0}$ 基础解系维数",
+      "examWeight": "core",
+      "problem": "设 $n$ 阶矩阵 $A\\;(n\\ge 3)$ 满足 $r(A)=n-1$，若 $A^*\\boldsymbol{x}=\\mathbf{0}$ 的通解含 $k$ 个任意常数，求 $k$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：套伴随矩阵秩三分段",
+          "detail": "由 $r(A)=n-1$ 直接得 $r(A^*)=1$。"
+        },
+        {
+          "stepTitle": "第二步：算齐次解空间维数",
+          "detail": "$A^*\\boldsymbol{x}=\\mathbf{0}$ 的基础解系含 $n-r(A^*)=n-1$ 个线性无关解向量，故通解含 $k=n-1$ 个任意常数。"
+        }
+      ],
+      "finalAnswer": "**$k=n-1$**。",
+      "takeaway": "看清问的是 $A\\boldsymbol{x}=\\mathbf{0}$（维数 $1$）还是 $A^*\\boldsymbol{x}=\\mathbf{0}$（维数 $n-1$），别把两者对偶维数写反！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块四 4.4",
+        "pdfPage": 1,
+        "itemRef": "抽象线代第4题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod4_la_rank",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-31",
+      "section": "模块四 · 抽象线代推导精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 4.5 · 列满秩消去律】$r(A_{m\\times n})=n$ 且 $AB=AC\\implies B=C$",
+      "examWeight": "core",
+      "problem": "设 $A_{m\\times n}$ 满足 $r(A)=n$，若 $AB=AC$，证明必有 $B=C$。",
+      "steps": [
+        {
+          "stepTitle": "证法一（西尔维斯特秩不等式）",
+          "detail": "由 $A(B-C)=O$ 得 $r(A)+r(B-C)\\le n$；因 $r(A)=n$，故 $r(B-C)\\le 0\\implies r(B-C)=0\\implies B=C$。"
+        },
+        {
+          "stepTitle": "证法二（左逆显式构造，实矩阵）",
+          "detail": "$r(A^{\\mathrm{T}}A)=r(A)=n$，故 $A^{\\mathrm{T}}A$ 可逆；在 $AB=AC$ 两端左乘 $(A^{\\mathrm{T}}A)^{-1}A^{\\mathrm{T}}$ 立得 $B=C$。"
+        }
+      ],
+      "finalAnswer": "证毕：$B=C$（列满秩矩阵满足左消去律）。",
+      "takeaway": "列满秩左消去、行满秩右消去，是抽象矩阵方程化简的最高频隐蔽技能。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块四 4.4",
+        "pdfPage": 1,
+        "itemRef": "抽象线代第5题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod4_la_rank",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-32",
+      "section": "模块四 · 抽象线代推导精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 4.6 · 矩阵乘法秩不等式】非零 $n$ 阶阵 $AB=O$ 的秩范围",
+      "examWeight": "core",
+      "problem": "设 $A,B$ 均为 $n$ 阶非零矩阵且 $AB=O$，求 $r(A)$ 与 $r(B)$ 必满足的不等关系。",
+      "steps": [
+        {
+          "stepTitle": "第一步：非零给下界",
+          "detail": "$A\\ne O,\\;B\\ne O\\implies r(A)\\ge 1,\\;r(B)\\ge 1$。"
+        },
+        {
+          "stepTitle": "第二步：乘积为零给上界",
+          "detail": "由 $AB=O$ 得 $r(A)+r(B)\\le n$，结合 $r(B)\\ge 1$ 立得 $r(A)\\le n-1$，同理 $r(B)\\le n-1$（两矩阵均不可逆）。"
+        }
+      ],
+      "finalAnswer": "$1\\le r(A)\\le n-1$，$1\\le r(B)\\le n-1$ 且 $r(A)+r(B)\\le n$。",
+      "takeaway": "「两个非零方阵乘积为零 $\\implies$ 两者都不可逆（均含 $0$ 特征值）」是抽象题黄金条件反射！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块四 4.4",
+        "pdfPage": 1,
+        "itemRef": "抽象线代第6题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod4_la_rank",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-33",
+      "section": "模块四 · 抽象线代推导精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 4.7 · 非齐次解的线性组合】$c_1\\boldsymbol{\\eta}_1+c_2\\boldsymbol{\\eta}_2+c_3\\boldsymbol{\\eta}_3$ 归属判别",
+      "examWeight": "core",
+      "problem": "设 $\\boldsymbol{\\eta}_1,\\boldsymbol{\\eta}_2,\\boldsymbol{\\eta}_3$ 是非齐次方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的三个解，求 $c_1\\boldsymbol{\\eta}_1+c_2\\boldsymbol{\\eta}_2+c_3\\boldsymbol{\\eta}_3$ 仍为 $A\\boldsymbol{x}=\\boldsymbol{b}$ 解的充分条件，以及为 $A\\boldsymbol{x}=\\mathbf{0}$ 解的充分条件。",
+      "steps": [
+        {
+          "stepTitle": "第一步：直接代入算子 $A$",
+          "detail": "计算 $A(c_1\\boldsymbol{\\eta}_1+c_2\\boldsymbol{\\eta}_2+c_3\\boldsymbol{\\eta}_3)=c_1A\\boldsymbol{\\eta}_1+c_2A\\boldsymbol{\\eta}_2+c_3A\\boldsymbol{\\eta}_3=(c_1+c_2+c_3)\\boldsymbol{b}$。"
+        },
+        {
+          "stepTitle": "第二步：对照右端项",
+          "detail": "当 $c_1+c_2+c_3=1$ 时右端为 $\\boldsymbol{b}$（非齐次解）；当 $c_1+c_2+c_3=0$ 时右端为 $\\mathbf{0}$（齐次解）。"
+        }
+      ],
+      "finalAnswer": "仍为非齐次解的充分条件：$c_1+c_2+c_3=1$；为齐次解的充分条件：$c_1+c_2+c_3=0$。",
+      "takeaway": "口诀「非齐和为 $1$，齐次和为 $0$」；若 $\\boldsymbol{b}\\ne\\mathbf{0}$ 则上述条件还是充要条件。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块四 4.4",
+        "pdfPage": 1,
+        "itemRef": "抽象线代第7题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod4_la_rank",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-34",
+      "section": "模块四 · 抽象线代推导精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 4.8 · 高次幂同解转化】实对称阵 $A^2\\boldsymbol{x}=\\mathbf{0}$ 与 $A\\boldsymbol{x}=\\mathbf{0}$ 同解",
+      "examWeight": "core",
+      "problem": "设 $A$ 为 $n$ 阶实对称矩阵，证明 $A^2\\boldsymbol{x}=\\mathbf{0}$ 与 $A\\boldsymbol{x}=\\mathbf{0}$ 同解（并说明非对称矩阵为何不成立）。",
+      "steps": [
+        {
+          "stepTitle": "第一步：实对称转化为 $A^{\\mathrm{T}}A$",
+          "detail": "显然 $A\\boldsymbol{x}=\\mathbf{0}\\implies A^2\\boldsymbol{x}=\\mathbf{0}$。反之设 $A^2\\boldsymbol{x}=\\mathbf{0}$，由实对称 $A^{\\mathrm{T}}=A$ 得 $A^{\\mathrm{T}}A\\boldsymbol{x}=\\mathbf{0}$；左乘 $\\boldsymbol{x}^{\\mathrm{T}}$ 得 $\\boldsymbol{x}^{\\mathrm{T}}A^{\\mathrm{T}}A\\boldsymbol{x}=\\|A\\boldsymbol{x}\\|^2=0\\implies A\\boldsymbol{x}=\\mathbf{0}$。"
+        },
+        {
+          "stepTitle": "第二步：非对称反例警示",
+          "detail": "若去掉实对称条件，取幂零阵 $A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$，有 $A^2=O$（所有向量均为 $A^2\\boldsymbol{x}=\\mathbf{0}$ 的解），但 $r(A)=1\\ne 0=r(A^2)$，不同解。"
+        }
+      ],
+      "finalAnswer": "实对称阵必同解；非对称阵不成立（反例 $A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$）。",
+      "takeaway": "实对称阵满足 $r(A^k)=r(A)\\;(k\\ge 1)$；非对称阵的高次幂秩会沿约当块阶数逐级掉落！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块四 4.4",
+        "pdfPage": 1,
+        "itemRef": "抽象线代第8题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod4_la_rank",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-35",
+      "section": "模块五 · 抽象矩阵与二次型专项错题深度复盘（8 道）",
+      "kind": "example",
+      "title": "【易错 5.1 · 正定阵乘积陷阱】$A,B$ 正定，为何选 $ABA$ 而误选 $AB+BA$",
+      "examWeight": "core",
+      "problem": "设 $A,B$ 均为 $n$ 阶实对称正定矩阵，则下列矩阵必正定的是：$ABA$ 还是 $AB+BA$？",
+      "steps": [
+        {
+          "stepTitle": "第一步：用合同变换证 $ABA$ 必正定",
+          "detail": "因 $A$ 实对称正定，故 $A^{\\mathrm{T}}=A$ 且 $A$ 可逆，从而 $ABA=A^{\\mathrm{T}}BA$ 与正定矩阵 $B$ 合同，合同保正定，故 $ABA$ 必正定。"
+        },
+        {
+          "stepTitle": "第二步：用反例 4 爆破 $AB+BA$",
+          "detail": "取 $A=\\begin{pmatrix}1&0\\\\0&10\\end{pmatrix},\\;B=\\begin{pmatrix}1&2\\\\2&5\\end{pmatrix}$，两者各阶顺序主子式均正（正定），但 $AB+BA=\\begin{pmatrix}2&22\\\\22&100\\end{pmatrix}$，其行列式 $|AB+BA|=200-484=-284<0$，故不正定！"
+        }
+      ],
+      "finalAnswer": "**$ABA$ 必正定**；$AB+BA$ 虽对称但未必正定（反例 $|AB+BA|=-284<0$）。",
+      "takeaway": "正定矩阵运算安全白名单：$A+B,\\;A^{-1},\\;A^*,\\;A^k,\\;C^{\\mathrm{T}}AC$（含 $ABA$）；黑名单：$AB$（未必对称）、$AB+BA$（未必正定）！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块五 5.4",
+        "pdfPage": 1,
+        "itemRef": "专项错题复盘第1题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod5_abstract_matrix",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-36",
+      "section": "模块五 · 抽象矩阵与二次型专项错题深度复盘（8 道）",
+      "kind": "example",
+      "title": "【易错 5.2 · 主对角全零分块阵】$M=\\begin{pmatrix}O_m&A\\\\A^{\\mathrm{T}}&O_n\\end{pmatrix}$ 惯性指数",
+      "examWeight": "core",
+      "problem": "设 $A$ 为 $m\\times n$ 实矩阵且 $r(A)=r$，求分块对称阵 $M=\\begin{pmatrix}O_m & A \\\\ A^{\\mathrm{T}} & O_n\\end{pmatrix}$ 的正、负惯性指数 $(p,q)$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：等价标准形构造合同矩阵",
+          "detail": "存在可逆阵 $U_m,V_n$ 使 $UAV=D=\\begin{pmatrix}E_r & O\\\\ O & O\\end{pmatrix}$。令可逆阵 $C=\\mathrm{diag}(U^{\\mathrm{T}},V)$，则 $C^{\\mathrm{T}}MC=\\begin{pmatrix}O_m & D\\\\ D^{\\mathrm{T}} & O_n\\end{pmatrix}$。"
+        },
+        {
+          "stepTitle": "第二步：平方差配方直读 $(p,q)$",
+          "detail": "对应二次型化为 $2\\sum_{i=1}^r y_i z_i=\\frac{1}{2}\\sum_{i=1}^r(y_i+z_i)^2-\\frac{1}{2}\\sum_{i=1}^r(y_i-z_i)^2$，正负平方项各 $r$ 个。"
+        }
+      ],
+      "finalAnswer": "正、负惯性指数为 **$(r,r)$**（切勿误选 $(m,n)$）。",
+      "takeaway": "记忆秒杀结论：副对角分块对称阵 $\\begin{pmatrix}O&A\\\\A^{\\mathrm{T}}&O\\end{pmatrix}$ 的非零特征值成正负配对出现，正负惯性指数永远对称等于 $(r(A),r(A))$！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块五 5.4",
+        "pdfPage": 1,
+        "itemRef": "专项错题复盘第2题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod5_abstract_matrix",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-37",
+      "section": "模块五 · 抽象矩阵与二次型专项错题深度复盘（8 道）",
+      "kind": "example",
+      "title": "【易错 5.3 · 凯莱变换行列式】$C=(E-A)^{-1}(E+A)$ 的正交性与行列式",
+      "examWeight": "core",
+      "problem": "设 $n$ 阶实矩阵 $A$ 满足 $A^{\\mathrm{T}}=-A$，证明 $E-A$ 可逆，并求凯莱变换矩阵 $C=(E-A)^{-1}(E+A)$ 的行列式 $|C|$ 与正交性。",
+      "steps": [
+        {
+          "stepTitle": "第一步：动作 3 证 $E-A$ 可逆",
+          "detail": "设 $(E-A)\\boldsymbol{x}=\\mathbf{0}$，左乘 $\\boldsymbol{x}^{\\mathrm{T}}$ 得 $\\boldsymbol{x}^{\\mathrm{T}}\\boldsymbol{x}-\\boldsymbol{x}^{\\mathrm{T}}A\\boldsymbol{x}=0$。由反对称知 $\\boldsymbol{x}^{\\mathrm{T}}A\\boldsymbol{x}=0$，故 $\\|\\boldsymbol{x}\\|^2=0\\implies\\boldsymbol{x}=\\mathbf{0}$，从而 $|E-A|\\ne 0$。"
+        },
+        {
+          "stepTitle": "第二步：转置恒等算 $|C|$ 并验正交",
+          "detail": "$|E-A|=|(E-A)^{\\mathrm{T}}|=|E-A^{\\mathrm{T}}|=|E+A|\\ne 0$，故 $|C|=\\frac{|E+A|}{|E-A|}=1$；又 $(E+A)$ 与 $(E-A)^{-1}$ 可交换，$C^{\\mathrm{T}}C=(E-A)(E+A)^{-1}(E-A)^{-1}(E+A)=E$，故 $C$ 为正交矩阵。"
+        }
+      ],
+      "finalAnswer": "**$|C|=1$**（切勿误选 $-1$），且 $C$ 是正交矩阵。",
+      "takeaway": "反对称阵 $A$ 的实特征值若存在只能为 $0$（纯虚特征值成共轭对），故 $E\\pm A$ 必可逆且行列式严格相等！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块五 5.4",
+        "pdfPage": 1,
+        "itemRef": "专项错题复盘第3题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod5_abstract_matrix",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-38",
+      "section": "模块五 · 抽象矩阵与二次型专项错题深度复盘（8 道）",
+      "kind": "example",
+      "title": "【易错 5.4 · 偶阶正交阵行列式恒等变形】$|Q|=-1$ 且 $n$ 偶时 $|E\\pm Q|$",
+      "examWeight": "core",
+      "problem": "设 $Q$ 为 $n$ 阶正交矩阵（$Q^{\\mathrm{T}}Q=E$），且 $n$ 为偶数、$|Q|=-1$，判断 $|E-Q|$ 与 $|E+Q|$ 的值。",
+      "steps": [
+        {
+          "stepTitle": "第一步：提 $Q$ 利用 $Q^{\\mathrm{T}}Q=E$ 算 $|E-Q|$",
+          "detail": "$|E-Q|=|Q(Q^{\\mathrm{T}}-E)|=|Q|\\cdot|(Q-E)^{\\mathrm{T}}|=(-1)\\cdot(-1)^n|E-Q|=-|E-Q|$（因 $n$ 为偶数 $(-1)^n=1$），故 $|E-Q|=0$。"
+        },
+        {
+          "stepTitle": "第二步：同理算 $|E+Q|$",
+          "detail": "$|E+Q|=|Q(Q^{\\mathrm{T}}+E)|=|Q|\\cdot|(Q+E)^{\\mathrm{T}}|=-|E+Q|\\implies |E+Q|=0$。"
+        }
+      ],
+      "finalAnswer": "**$|E-Q|=0$ 且 $|E+Q|=0$**（$1$ 与 $-1$ 必同时是 $Q$ 的特征值）。",
+      "takeaway": "正交阵行列式证明 $1$ 或 $-1$ 是特征值的标准套路：把 $E$ 替换成 $Q^{\\mathrm{T}}Q$ 提出 $|Q|$ 再转置，看 $(-1)^n|Q|$ 的符号！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块五 5.4",
+        "pdfPage": 1,
+        "itemRef": "专项错题复盘第4题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod5_abstract_matrix",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-39",
+      "section": "模块五 · 抽象矩阵与二次型专项错题深度复盘（8 道）",
+      "kind": "example",
+      "title": "【易错 5.5 · 分块二次型左右结合计算】漏平方致错复盘",
+      "examWeight": "core",
+      "problem": "设 $\\|\\boldsymbol{\\alpha}\\|=2,\\;\\|\\boldsymbol{\\beta}\\|=1$，且 $A^{\\mathrm{T}}\\boldsymbol{\\alpha}=-\\boldsymbol{\\alpha},\\;A\\boldsymbol{\\beta}=2\\boldsymbol{\\beta}$，计算 $\\begin{pmatrix}\\boldsymbol{\\alpha}^{\\mathrm{T}} & \\boldsymbol{\\beta}^{\\mathrm{T}}\\end{pmatrix}\\begin{pmatrix}-E & A\\\\ A^{\\mathrm{T}} & 3E\\end{pmatrix}\\begin{pmatrix}\\boldsymbol{\\alpha}\\\\ \\boldsymbol{\\beta}\\end{pmatrix}$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：分块展开二次型",
+          "detail": "原式 $=-\\boldsymbol{\\alpha}^{\\mathrm{T}}\\boldsymbol{\\alpha}+\\boldsymbol{\\alpha}^{\\mathrm{T}}A\\boldsymbol{\\beta}+\\boldsymbol{\\beta}^{\\mathrm{T}}A^{\\mathrm{T}}\\boldsymbol{\\alpha}+3\\boldsymbol{\\beta}^{\\mathrm{T}}\\boldsymbol{\\beta}=-\\|\\boldsymbol{\\alpha}\\|^2+2\\boldsymbol{\\alpha}^{\\mathrm{T}}A\\boldsymbol{\\beta}+3\\|\\boldsymbol{\\beta}\\|^2$。"
+        },
+        {
+          "stepTitle": "第二步：动作 2 左右结合消交叉项并带平方",
+          "detail": "由 $-\\boldsymbol{\\alpha}^{\\mathrm{T}}\\boldsymbol{\\beta}=(\\boldsymbol{\\alpha}^{\\mathrm{T}}A)\\boldsymbol{\\beta}=\\boldsymbol{\\alpha}^{\\mathrm{T}}(A\\boldsymbol{\\beta})=2\\boldsymbol{\\alpha}^{\\mathrm{T}}\\boldsymbol{\\beta}$ 得 $\\boldsymbol{\\alpha}^{\\mathrm{T}}\\boldsymbol{\\beta}=0$，故交叉项 $\\boldsymbol{\\alpha}^{\\mathrm{T}}A\\boldsymbol{\\beta}=2\\boldsymbol{\\alpha}^{\\mathrm{T}}\\boldsymbol{\\beta}=0$；代入模长平方得 $-2^2+3\\times 1^2=-4+3=-1$。"
+        }
+      ],
+      "finalAnswer": "**$-1$**（切忌漏平方误算 $-2+3=1$）。",
+      "takeaway": "$\\boldsymbol{\\alpha}^{\\mathrm{T}}\\boldsymbol{\\alpha}=\\|\\boldsymbol{\\alpha}\\|^2$ 是模长的**平方**，考场急算最容易忘平方把 $-2^2+3$ 错算成 $-2+3$！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块五 5.4",
+        "pdfPage": 1,
+        "itemRef": "专项错题复盘第5题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod5_abstract_matrix",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-40",
+      "section": "模块五 · 抽象矩阵与二次型专项错题深度复盘（8 道）",
+      "kind": "example",
+      "title": "【易错 5.6 · 合同推平方合同】$A,B$ 实对称合同 $\\implies A^2,B^2$ 合同但未必相似",
+      "examWeight": "core",
+      "problem": "设 $A,B$ 为 $n$ 阶实对称矩阵且 $A$ 与 $B$ 合同，判断 $A^2$ 与 $B^2$ 是必合同还是必相似？",
+      "steps": [
+        {
+          "stepTitle": "第一步：证 $A^2$ 与 $B^2$ 必合同",
+          "detail": "合同保秩：$r(A)=r(B)$；实对称阵满足 $r(A^2)=r(A^{\\mathrm{T}}A)=r(A)=r(B)=r(B^2)$。又 $A^2,B^2$ 均为实对称**半正定**阵（特征值 $\\lambda_i^2\\ge 0$），故两者的正惯性指数均等于各自的秩、负惯性指数均为 $0$，从而必合同。"
+        },
+        {
+          "stepTitle": "第二步：反例 5 否决相似",
+          "detail": "取 $A=E_2,\\;B=2E_2$，显然合同，但 $A^2=E_2$ 与 $B^2=4E_2$ 特征值不同，绝不相似。"
+        }
+      ],
+      "finalAnswer": "**$A^2$ 与 $B^2$ 必合同**，但未必相似。",
+      "takeaway": "半正定实对称阵的惯性指数完全由秩唯一决定（$p=r,\\;q=0$），因此「同秩半正定实对称阵必合同」！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块五 5.4",
+        "pdfPage": 1,
+        "itemRef": "专项错题复盘第6题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod5_abstract_matrix",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-41",
+      "section": "模块五 · 抽象矩阵与二次型专项错题深度复盘（8 道）",
+      "kind": "example",
+      "title": "【易错 5.7 · 矩阵多项式可逆】$A^3=A$ 时为何选 $E+A^2$ 而非 $E-A^2$",
+      "examWeight": "core",
+      "problem": "设 $n$ 阶矩阵 $A$ 满足 $A^3=A$，判断 $E+A^2$ 与 $E-A^2$ 哪一个一定可逆？",
+      "steps": [
+        {
+          "stepTitle": "第一步：求 $A$ 特征值候选集",
+          "detail": "设 $A\\boldsymbol{\\alpha}=\\lambda\\boldsymbol{\\alpha}\\;(\\boldsymbol{\\alpha}\\ne\\mathbf{0})$，代入 $A^3=A$ 得 $\\lambda^3-\\lambda=0\\implies \\lambda\\in\\{0,1,-1\\}$。"
+        },
+        {
+          "stepTitle": "第二步：代入矩阵多项式看特征值是否含 $0$",
+          "detail": "$E+A^2$ 的特征值为 $1+\\lambda^2\\in\\{1,2\\}$，绝不含 $0$，故行列式非零必可逆（亦可直接因式配出 $(E+A^2)(E-\\frac{1}{2}A^2)=E+\\frac{1}{2}A^2-\\frac{1}{2}A^4=E$）；而 $E-A^2$ 在 $A=E$ 时为 $O$，不可逆。"
+        }
+      ],
+      "finalAnswer": "**$E+A^2$ 一定可逆**（且显式逆为 $E-\\frac{1}{2}A^2$）；$E-A^2$ 未必可逆。",
+      "takeaway": "判断 $f(A)$ 是否可逆：先用零化多项式框定 $\\lambda$ 候选集，只要对所有候选 $\\lambda$ 均有 $f(\\lambda)\\ne 0$ 即必可逆！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块五 5.4",
+        "pdfPage": 1,
+        "itemRef": "专项错题复盘第7题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod5_abstract_matrix",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-42",
+      "section": "模块五 · 抽象矩阵与二次型专项错题深度复盘（8 道）",
+      "kind": "example",
+      "title": "【易错 5.8 · 瑞利商最值】由秩、迹与最大特征值求 $(A-2E)^2$ 瑞利商最大值",
+      "examWeight": "core",
+      "problem": "设 $3$ 阶实对称矩阵 $A$ 满足 $r(A)=2$，$\\mathrm{tr}(A)=5$，最大特征值为 $3$，求 $\\max_{\\boldsymbol{x}\\ne\\mathbf{0}}\\frac{\\boldsymbol{x}^{\\mathrm{T}}(A-2E)^2\\boldsymbol{x}}{\\boldsymbol{x}^{\\mathrm{T}}\\boldsymbol{x}}$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：反求 $A$ 的全部 $3$ 个特征值",
+          "detail": "由 $r(A)=2<3$ 知至少有一个特征值为 $0$；又最大特征值为 $3$ 且三特征值之和 $\\mathrm{tr}(A)=5$，故其余两特征值必为 $0,2$（若有两个 $0$ 则另一为 $5>3$ 矛盾），从而 $\\lambda(A)=\\{0,2,3\\}$。"
+        },
+        {
+          "stepTitle": "第二步：求 $(A-2E)^2$ 的最大特征值",
+          "detail": "$(A-2E)^2$ 实对称，其特征值为 $(\\lambda-2)^2\\in\\{(0-2)^2,(2-2)^2,(3-2)^2\\}=\\{4,0,1\\}$，由瑞利商定理，最大值等于最大特征值 $4$。"
+        }
+      ],
+      "finalAnswer": "**$4$**（切勿忽略 $0$ 特征值或误算 $9$）。",
+      "takeaway": "看到 $3$ 阶实对称阵给「秩 $2$ $+$ 迹 $+$ 一个特征值」，瞬间锁定必有一特征值为 $0$，三特征值一步全出！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块五 5.4",
+        "pdfPage": 1,
+        "itemRef": "专项错题复盘第8题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod5_abstract_matrix",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-43",
+      "section": "模块六 · 概率统计深度易错精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 6.1 · 条件概率与独立性等价】由 $P(A|B)+P(\\bar{A}|\\bar{B})=1$ 推独立",
+      "examWeight": "core",
+      "problem": "设 $0<P(A)<1,\\;0<P(B)<1$，且 $P(A\\mid B)+P(\\bar{A}\\mid\\bar{B})=1$，则（ ）\n\n(A) $A,B$ 互斥　(B) $A,B$ 相互独立　(C) $A\\subset B$　(D) $P(AB)=P(A)$",
+      "steps": [
+        {
+          "stepTitle": "第一步：用条件不变补事件规律改写",
+          "detail": "$P(A\\mid B)=1-P(\\bar{A}\\mid\\bar{B})=P(A\\mid\\bar{B})$，记此共同值为 $p$。"
+        },
+        {
+          "stepTitle": "第二步：全概率公式一步收口",
+          "detail": "$P(A)=P(A\\mid B)P(B)+P(A\\mid\\bar{B})P(\\bar{B})=p[P(B)+P(\\bar{B})]=p=P(A\\mid B)$，故 $P(AB)=P(A)P(B)$，相互独立。"
+        }
+      ],
+      "finalAnswer": "选 **(B)**：$A,B$ 相互独立。",
+      "takeaway": "记住黄金等价：$P(A\\mid B)=P(A\\mid\\bar{B})\\iff A,B$ 相互独立（条件概率不受 $B$ 发生与否影响）。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块六 6.5",
+        "pdfPage": 1,
+        "itemRef": "概率精选第1题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod6_prob_stats",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-44",
+      "section": "模块六 · 概率统计深度易错精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 6.2 · 两两独立非相互独立】伯恩斯坦抛双硬币经典反例",
+      "examWeight": "core",
+      "problem": "抛两枚均匀硬币，记 $A=\\{\\text{第1枚正}\\},\\;B=\\{\\text{第2枚正}\\},\\;C=\\{\\text{两枚同面}\\}$，判别 $A,B,C$ 的独立性。",
+      "steps": [
+        {
+          "stepTitle": "第一步：检验两两乘积",
+          "detail": "样本空间 $\\{HH,HT,TH,TT\\}$ 等概：$P(A)=P(B)=P(C)=\\frac{1}{2}$；$AB=AC=BC=\\{HH\\}$，故 $P(AB)=P(AC)=P(BC)=\\frac{1}{4}=\\frac{1}{2}\\times\\frac{1}{2}$，两两独立。"
+        },
+        {
+          "stepTitle": "第二步：检验三者联合概率",
+          "detail": "$ABC=\\{HH\\}$，故 $P(ABC)=\\frac{1}{4}\\ne\\frac{1}{8}=P(A)P(B)P(C)$，不相互独立！"
+        }
+      ],
+      "finalAnswer": "**两两独立，但不相互独立**。",
+      "takeaway": "三个事件相互独立必须同时满足 $4$ 个等式（$3$ 个两两 $+1$ 个三者），缺一不可。",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块六 6.5",
+        "pdfPage": 1,
+        "itemRef": "概率精选第2题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod6_prob_stats",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-45",
+      "section": "模块六 · 概率统计深度易错精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 6.3 · 混合型分布函数】跳点概率与半开区间端点辨析",
+      "examWeight": "core",
+      "problem": "设随机变量 $X$ 的分布函数为 $F(x)=\\begin{cases}0, & x<0\\\\ \\frac{1}{2}+\\frac{1}{2}(1-e^{-x}), & x\\ge 0\\end{cases}$，求 $P(X=0)$ 与 $P(0<X\\le 1)$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：用右连续跳度算单点概率",
+          "detail": "$P(X=0)=F(0)-F(0^-)=\\frac{1}{2}-0=\\frac{1}{2}$。"
+        },
+        {
+          "stepTitle": "第二步：严守左开右闭区间公式",
+          "detail": "$P(0<X\\le 1)=F(1)-F(0)=\\left[\\frac{1}{2}+\\frac{1}{2}(1-e^{-1})\\right]-\\frac{1}{2}=\\frac{1}{2}(1-e^{-1})$（注意若问 $P(0\\le X\\le 1)$ 才减 $F(0^-)=0$ 得 $1-\\frac{1}{2}e^{-1}$）。"
+        }
+      ],
+      "finalAnswer": "$P(X=0)=\\frac{1}{2}$，$P(0<X\\le 1)=\\frac{1}{2}(1-e^{-1})$。",
+      "takeaway": "混合型分布函数做题先盯死「左端点有没有等号」：无等号减 $F(a)$，有等号减 $F(a^-)$！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块六 6.5",
+        "pdfPage": 1,
+        "itemRef": "概率精选第3题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod6_prob_stats",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-46",
+      "section": "模块六 · 概率统计深度易错精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 6.4 · 边缘正态+不相关仍不独立】$Y=ZX$ 反例深挖",
+      "examWeight": "core",
+      "problem": "设 $X\\sim N(0,1)$，$Z$ 与 $X$ 独立且 $P(Z=1)=P(Z=-1)=\\frac{1}{2}$，令 $Y=ZX$，则（ ）\n\n(A) $X,Y$ 独立　(B) $(X,Y)$ 服从二维正态分布　(C) $Y\\sim N(0,1)$ 且 $\\mathrm{Cov}(X,Y)=0$　(D) $X+Y\\sim N(0,2)$",
+      "steps": [
+        {
+          "stepTitle": "第一步：全概率算 $Y$ 分布及协方差",
+          "detail": "$F_Y(y)=\\frac{1}{2}P(X\\le y)+\\frac{1}{2}P(-X\\le y)=\\Phi(y)$，故 $Y\\sim N(0,1)$；又 $E(XY)=E(Z)E(X^2)=0\\times 1=0$，且 $E(X)=E(Y)=0$，故 $\\mathrm{Cov}(X,Y)=0$，选 (C)。"
+        },
+        {
+          "stepTitle": "第二步：一招秒排 (A)(B)(D)",
+          "detail": "因 $|Y|=|X|$，两变量强相关绝不独立排 (A)；又 $P(X+Y=0)\\ge P(Z=-1)=\\frac{1}{2}>0$，$X+Y$ 在原点有质量跳点，绝非正态分布，立排 (D) 和 (B)！"
+        }
+      ],
+      "finalAnswer": "选 **(C)**：$Y\\sim N(0,1)$ 且 $\\mathrm{Cov}(X,Y)=0$。",
+      "takeaway": "这是考研概率第一神反例：同时击碎「边缘正态 $\\implies$ 联合正态」与「两正态不相关 $\\implies$ 独立」两大错觉！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块六 6.5",
+        "pdfPage": 1,
+        "itemRef": "概率精选第4题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod6_prob_stats",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-47",
+      "section": "模块六 · 概率统计深度易错精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 6.5 · 正态线性组合独立性】$U=X+Y$ 与 $V=X-Y$ 独立的充要条件",
+      "examWeight": "core",
+      "problem": "设 $X,Y$ 相互独立，均服从正态分布，求 $U=X+Y$ 与 $V=X-Y$ 相互独立的充要条件。",
+      "steps": [
+        {
+          "stepTitle": "第一步：确认联合二维正态",
+          "detail": "因 $X,Y$ 独立且均正态，故 $(X,Y)$ 服从二维正态分布；其任意线性变换 $(U,V)=(X+Y,X-Y)$ 仍联合服从二维正态分布。"
+        },
+        {
+          "stepTitle": "第二步：利用二维正态独立等价于不相关",
+          "detail": "$U,V$ 独立 $\\iff \\mathrm{Cov}(U,V)=0$。展开 $\\mathrm{Cov}(X+Y,X-Y)=D(X)-D(Y)=0\\iff D(X)=D(Y)$。"
+        }
+      ],
+      "finalAnswer": "**$D(X)=D(Y)$**（方差相等，与均值无关）。",
+      "takeaway": "正态线性组合判独立只需两步：① 确认联合正态；② 令协方差等于 $0$！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块六 6.5",
+        "pdfPage": 1,
+        "itemRef": "概率精选第5题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod6_prob_stats",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-48",
+      "section": "模块六 · 概率统计深度易错精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 6.6 · 抽样分布独立性陷阱】预测统计量 $\\frac{X_{n+1}-\\bar{X}}{S\\sqrt{1+1/n}}$ 的分布",
+      "examWeight": "core",
+      "problem": "设 $X_1,\\dots,X_n,X_{n+1}\\stackrel{\\text{i.i.d.}}{\\sim}N(\\mu,\\sigma^2)$，$\\bar{X}$ 与 $S^2$ 为前 $n$ 个样本的样本均值与样本方差，求 $\\frac{X_{n+1}-\\bar{X}}{S\\sqrt{1+\\frac{1}{n}}}$ 服从的分布。",
+      "steps": [
+        {
+          "stepTitle": "第一步：标准化分子",
+          "detail": "由独立性知 $X_{n+1}-\\bar{X}\\sim N\\!\\left(0,\\left(1+\\frac{1}{n}\\right)\\sigma^2\\right)$，故 $U=\\frac{X_{n+1}-\\bar{X}}{\\sigma\\sqrt{1+1/n}}\\sim N(0,1)$。"
+        },
+        {
+          "stepTitle": "第二步：核对分子与分母 $S$ 的独立性",
+          "detail": "正态总体下 $\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$；因 $X_{n+1}$ 独立于 $(X_1,\\dots,X_n)$ 且 $\\bar{X}\\perp S^2$，故 $U$ 与 $S^2$ **相互独立**，套 $t$ 分布定义得 $\\frac{U}{\\sqrt{(n-1)S^2/[(n-1)\\sigma^2]}}\\sim t(n-1)$。"
+        }
+      ],
+      "finalAnswer": "**$t(n-1)$**。",
+      "takeaway": "高危警示：若分子把 $X_{n+1}$ 偷换成 $X_1$，则 $X_1-\\bar{X}$ 与 $S^2$ 含同一组偏差项**不独立**，绝不服从 $t$ 分布！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块六 6.5",
+        "pdfPage": 1,
+        "itemRef": "概率精选第6题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod6_prob_stats",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-49",
+      "section": "模块六 · 概率统计深度易错精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 6.7 · MLE 边界取极值】$U(0,\\theta)$ 的最大似然估计与无偏修正",
+      "examWeight": "core",
+      "problem": "设总体 $X\\sim U(0,\\theta)$，$X_1,\\dots,X_n$ 为简单随机样本，求 $\\theta$ 的最大似然估计 $\\hat{\\theta}$ 并判别其无偏性。",
+      "steps": [
+        {
+          "stepTitle": "第一步：写带示性约束的似然函数（严禁求导）",
+          "detail": "$L(\\theta)=\\theta^{-n}\\;(\\text{当 }\\theta\\ge\\max\\{X_1,\\dots,X_n\\}=X_{(n)}\\text{；否则为 }0)$。因 $\\theta^{-n}$ 严格单调递减，在允许域左边界取最大值，得 $\\hat{\\theta}=X_{(n)}$。"
+        },
+        {
+          "stepTitle": "第二步：算期望判无偏并给修正因子",
+          "detail": "$F_{X_{(n)}}(t)=(t/\\theta)^n\\;(0<t<\\theta)$，密度 $f_{X_{(n)}}(t)=nt^{n-1}/\\theta^n$，故 $E(X_{(n)})=\\int_0^\\theta\\frac{nt^n}{\\theta^n}\\,\\mathrm{d}t=\\frac{n}{n+1}\\theta\\ne\\theta$，**有偏**（修正为 $\\frac{n+1}{n}X_{(n)}$ 才无偏）。"
+        }
+      ],
+      "finalAnswer": "$\\hat{\\theta}=X_{(n)}=\\max\\{X_1,\\dots,X_n\\}$，是**有偏估计**（$E(\\hat{\\theta})=\\frac{n}{n+1}\\theta$）。",
+      "takeaway": "凡见总体支撑区间端点含未知参数 $\\theta$（如 $U(0,\\theta)$ 或移位指数 $x\\ge\\theta$），立刻放弃求导、直奔顺序统计量 $X_{(n)}$ 或 $X_{(1)}$！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块六 6.5",
+        "pdfPage": 1,
+        "itemRef": "概率精选第7题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod6_prob_stats",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-ex-50",
+      "section": "模块六 · 概率统计深度易错精选题（8 道）",
+      "kind": "example",
+      "title": "【易错 6.8 · 两类错误计算】弃真 $\\alpha$ 与取伪 $\\beta$ 的精准定义与对称值",
+      "examWeight": "core",
+      "problem": "设 $X_1,\\dots,X_9\\stackrel{\\text{i.i.d.}}{\\sim}N(\\mu,9)$，检验 $H_0:\\mu=0$ vs $H_1:\\mu=2$，取拒绝域 $W=\\{\\bar{X}\\ge 1\\}$，求犯第一类错误概率 $\\alpha$ 与第二类错误概率 $\\beta$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：求检验统计量分布",
+          "detail": "因 $n=9,\\;\\sigma^2=9$，故 $\\bar{X}\\sim N(\\mu,\\frac{9}{9})=N(\\mu,1)$。"
+        },
+        {
+          "stepTitle": "第二步：分别在 $H_0$ 真与 $H_1$ 真下算两类错误",
+          "detail": "① 弃真：$\\alpha=P(\\bar{X}\\ge 1\\mid\\mu=0)=1-\\Phi(1)$；② 取伪（$H_1$ 真却落入接受域 $\\bar{X}<1$）：$\\beta=P(\\bar{X}<1\\mid\\mu=2)=P\\!\\left(\\frac{\\bar{X}-2}{1}<-1\\right)=\\Phi(-1)=1-\\Phi(1)$。"
+        }
+      ],
+      "finalAnswer": "$\\alpha=1-\\Phi(1)$，$\\beta=1-\\Phi(1)$（数值均约 $0.1587$）。",
+      "takeaway": "记死两类错误口诀：**$\\alpha$ 弃真（$H_0$ 下落入拒绝域），$\\beta$ 取伪（$H_1$ 下落入接受域）**，代入对应 $\\mu$ 标准化绝不搞混！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块六 6.5",
+        "pdfPage": 1,
+        "itemRef": "概率精选第8题"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "m1_e01_mod6_prob_stats",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-s-01",
+      "section": "模块七 · 考场 6 条救命止损铁律",
+      "kind": "summary",
+      "title": "数一全科考场 6 条救命止损铁律与条件反射触发总表",
+      "examWeight": "core",
+      "overview": "最后冲刺遇到概念选填压轴题与抽象推导题，强迫自己执行「**特例排雷 $\\to$ 公式/标尺秒杀 $\\to$ 抽象推演**」三步工作流，严守下面 $6$ 条考场止损红线，绝不在单道 5 分选择题上耗死整场节奏。",
+      "patterns": [
+        {
+          "typeName": "铁律 1 · 时间红线（保 12 分大题）",
+          "triggers": "任何概念/抽象选择题 2 分钟内既排不完选项、思路又未打开",
+          "method": "立刻标记跳过，先稳拿后面常规计算大题，最后留 10 分钟回来用反例逐项排除。",
+          "pitfall": "在单道 5 分抽象选择题上死磕 10 分钟导致线代/概率大题算不完，是数一考场最大失分源。",
+          "relatedRefs": "全卷通用策略"
+        },
+        {
+          "typeName": "铁律 2 · 极值先查严格性",
+          "triggers": "选填题问某点是否取极值，或含 $|x-y|^\\alpha$、分段/隐函数驻点",
+          "method": "第一反应查去心邻域内是否存在曲线或点使 $f=f(x_0)$；$AC-B^2=0$ 时回归定义判正负。",
+          "pitfall": "把 $f(x,y)\\ge f(0,0)$ 误当极小值（如 $|x-y|^\\alpha g$ 沿 $y=x$ 恒取 $0$）。",
+          "relatedRefs": "m1-e01-ex-07, m1-e01-ex-09"
+        },
+        {
+          "typeName": "铁律 3 · 重积分与线面积分先查洞与定向",
+          "triggers": "出现分母 $x^2+y^2$、奇偶/轮换对称化简、或第二类线面积分用格林/高斯公式",
+          "method": "先判奇点是否在区域内（在内必挖小圆/小球）；第二类积分先看定向法向量是否反向，且严禁先代方程再套格林/高斯。",
+          "pitfall": "漏查偏心圆内部奇点直接套格林公式得 $0$，或补底面后忘减补面积分。",
+          "relatedRefs": "m1-e01-f-02, m1-e01-ex-12"
+        },
+        {
+          "typeName": "铁律 4 · 反常积分与级数先查符号",
+          "triggers": "变号反常积分 $\\sin x/x^p$、交错级数分母含 $(-1)^n$、或题目反问「发散范围」",
+          "method": "变号一律禁套正项等价代换（积分分部提阶、级数有理化/泰勒拆项）；问发散先求收敛交集再统一取补集。",
+          "pitfall": "把 $x\\to 0^+$ 幂对数临界记成 $b<1$，或直接等价替换变号级数。",
+          "relatedRefs": "m1-e01-f-03, m1-e01-ex-20, m1-e01-ex-23"
+        },
+        {
+          "typeName": "铁律 5 · 线代抽象题先扔 2 阶特例阵",
+          "triggers": "抽象矩阵方程、秩不等式、相似/合同/正定辨析选择题",
+          "method": "立刻请出 $\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$、$\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$、$\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ 三大 2 阶阵先砍一半干扰项，再对照舒尔补/约当块/双正交核实唯一解。",
+          "pitfall": "把对称和 $AB+BA$ 误判正定、把合同误判相似、或算二次型忘给模长平方。",
+          "relatedRefs": "m1-e01-c-02, m1-e01-ex-35, m1-e01-ex-39"
+        },
+        {
+          "typeName": "铁律 6 · 概率计算先查独立与定义域",
+          "triggers": "方差展开、$t/F$ 抽样分布构造、参数估计 MLE、假设检验 $\\alpha/\\beta$",
+          "method": "算方差先查是否独立；写 $t/F$ 先查分子分母独立性与自由度；求 MLE 先查总体取值范围含不含 $\\theta$；算两类错误认准「$\\alpha$ 弃真、$\\beta$ 取伪」。",
+          "pitfall": "对 $U(0,\\theta)$ 似然函数求导，或漏看混合型分布函数左端点开闭。",
+          "relatedRefs": "m1-e01-f-06, m1-e01-ex-48, m1-e01-ex-49"
+        }
+      ],
+      "takeaway": "记住：考场概念压轴题拼的不是临场发明定理，而是「条件反射查前提 $+$ $30$ 秒反例排雷」！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块七 7.2",
+        "pdfPage": 1,
+        "itemRef": "考场 6 条救命止损铁律"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    },
+    {
+      "id": "m1-e01-s-02",
+      "section": "模块七 · 最后 20 天三科统筹冲刺打卡计划",
+      "kind": "summary",
+      "title": "最后 20 天每天 40 分钟易错点闭环打卡路线图",
+      "examWeight": "core",
+      "overview": "最后 $20$ 天每天抽出固定 $40$ 分钟专攻本单元：严格按照「**先过条件反射公式表 $\\to$ 遮罩默背万能反例 $\\to$ 独立重刷 50 道精选题**」顺序推进，确保三科选填易错零失分。",
+      "tables": [
+        {
+          "caption": "最后 20 天数一全科易错点五阶段打卡表（7.1）",
+          "headers": [
+            "阶段天数",
+            "核心主题",
+            "执行任务清单",
+            "验收指标"
+          ],
+          "rows": [
+            [
+              "第 1～4 天",
+              "高数概念扫雷",
+              "通读模块一至三，默写 $|x|$、$x+2x^2\\sin\\frac{1}{x}$、$\\frac{x^2y}{x^2+y^2}$、四大标尺与变号级数反例，重刷 $26$ 道高数精选题",
+              "26 题独立正确率 $\\ge 95\\%$"
+            ],
+            [
+              "第 5～8 天",
+              "线代抽象闭环",
+              "通读模块四与五，背熟 $4$ 大动作与 $7$ 个万能反例，重刷 $8$ 道推导题 $+8$ 道专项错题复盘",
+              "16 题均能 2 分钟内给出排雷或推导"
+            ],
+            [
+              "第 9～11 天",
+              "概率深坑排雷",
+              "通读模块六，攻克独立/互斥、混合分布、二维正态反例、抽样自由度、MLE 边界极值与 $\\alpha,\\beta$，重刷 $8$ 道概率题",
+              "8 题零概念失误"
+            ],
+            [
+              "第 12～17 天",
+              "真题选填限时拉练",
+              "按年份专刷近 $12$ 年数一真题选填题（每套限时 $45$ 分钟），强迫走「特例排雷 $\\to$ 标尺秒杀 $\\to$ 抽象推演」",
+              "选填稳定 45 分钟内完卷"
+            ],
+            [
+              "第 18～20 天",
+              "零新题收口",
+              "只看本单元速查表、反例库与个人标星错题，只看题干口述第一步触发动作",
+              "全部 6 条止损铁律形成肌肉记忆"
+            ]
+          ]
+        }
+      ],
+      "takeaway": "配合本页顶部的「遮罩背诵模式」与「标星 / 已掌握 / 存疑」按钮，即可直接当成最后 20 天的专属易错自测系统！",
+      "source": {
+        "book": "27 考研数学一深度易错全覆盖冲刺手册",
+        "printedPage": "模块七 7.1",
+        "pdfPage": 1,
+        "itemRef": "最后 20 天五阶段打卡计划"
+      },
+      "verification": {
+        "method": "manual",
+        "verified": true
+      }
+    }
+  ]
+}

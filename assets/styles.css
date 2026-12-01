@@ -284,10 +284,19 @@ body {
 }
 
 .primary-tab[aria-selected="true"] {
+  position: relative;
   color: var(--accent);
   background: #ffffff;
   border-color: rgba(39, 68, 168, 0.14);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+}
+
+.primary-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.65rem 0;
+  border-block-end: 2.5px solid var(--accent);
+  border-radius: 2px;
 }
 
 .tab-count {
@@ -3431,6 +3440,753 @@ dialog.stem-ref-drawer[open]:where(:not([data-closing]))::backdrop {
   .stem-formula-box,
   .stem-conclusion-box {
     padding: 0.75rem 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   英语一 · 防雷同脱模写作工坊 (Writing Template Workshop)
+   ========================================================================== */
+.writing-hero-card {
+  padding: 1.15rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.writing-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.writing-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.4rem;
+}
+
+.writing-hero-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.writing-hero-desc {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  max-width: 76ch;
+}
+
+.writing-progress-box {
+  min-width: 220px;
+  flex: 0 1 280px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
+}
+
+.writing-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.writing-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.writing-drill-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.writing-seg-group,
+.writing-toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.btn-sm {
+  padding: 0.36rem 0.75rem;
+  font-size: 0.8rem;
+  min-block-size: 32px;
+}
+
+.btn-xs {
+  padding: 0.28rem 0.65rem;
+  font-size: 0.78rem;
+  min-block-size: 30px;
+  border-radius: 999px;
+}
+
+.btn-accent-soft {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.btn-mastered-on {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border-color: var(--emerald-border);
+}
+
+.writing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(320px, 0.92fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.writing-builder-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.writing-preview-col {
+  position: sticky;
+  top: calc(var(--header-offset) + 0.75rem);
+  min-width: 0;
+}
+
+.writing-step-card {
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.writing-step-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.writing-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.writing-step-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.writing-step-sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.writing-sublabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-top: 0.2rem;
+}
+
+.writing-vocab-drawer {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.75rem;
+}
+
+.writing-dim-vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+  padding: 0.65rem 0 0.35rem;
+}
+
+.writing-dim-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.8rem;
+}
+
+.writing-dim-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.writing-dim-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.writing-dim-chips li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.writing-dim-chips strong {
+  color: var(--ink-primary);
+}
+
+.writing-dim-chips span {
+  color: var(--ink-muted);
+}
+
+.writing-sentence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.writing-sentence-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.writing-sentence-card.is-mastered {
+  border-left-color: var(--emerald);
+  background: #f6fbf8;
+}
+
+.writing-sc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.writing-sc-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.writing-sc-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.writing-sc-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.writing-en-line {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.03rem;
+  line-height: 1.7;
+  color: var(--ink-primary);
+}
+
+.writing-cn-line {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.writing-slot {
+  display: inline;
+  padding: 0.04rem 0.32rem;
+  border-radius: 5px;
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+  font-weight: 500;
+}
+
+.writing-slot.is-filled {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border-bottom: 1.5px dashed var(--accent-border);
+}
+
+.writing-slot.is-placeholder {
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+}
+
+.writing-cliche-note {
+  margin-top: 0.2rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: #5c3700;
+  font-size: 0.81rem;
+  line-height: 1.55;
+}
+
+.writing-tip-line {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* L1 Cloze & L2 Dictation Inputs (Post-interaction validation) */
+.writing-cloze-line {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 2.05;
+  color: var(--ink-primary);
+}
+
+.cloze-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  vertical-align: baseline;
+}
+
+.cloze-input {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  background: #ffffff;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 0.16rem 0.45rem;
+  max-width: 100%;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cloze-input:focus {
+  border-color: var(--accent);
+}
+
+.cloze-input:is(:user-invalid, .is-wrong) {
+  border-color: var(--rose);
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+.cloze-input.is-correct {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.cloze-mark {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.08rem 0.38rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.cloze-mark.is-ok {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.cloze-mark.is-err {
+  background: var(--rose-soft);
+  color: var(--rose);
+  white-space: normal;
+}
+
+.writing-drill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.2rem;
+}
+
+.writing-dictation-cue {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.writing-dictation-hints {
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+}
+
+.writing-dictation-hints code {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.writing-dictation-input {
+  width: 100%;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink-primary);
+  resize: vertical;
+}
+
+.writing-dictation-input:is(:user-invalid, .is-wrong) {
+  border-color: var(--rose);
+  background: var(--rose-soft);
+}
+
+.writing-dictation-input.is-correct {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+}
+
+.writing-dict-feedback {
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.writing-dict-feedback.is-ok {
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  color: #064e3b;
+}
+
+.writing-dict-feedback.is-err {
+  background: var(--rose-soft);
+  border: 1px solid var(--rose-border);
+  color: #881337;
+}
+
+.writing-dict-ref {
+  margin-top: 0.35rem;
+  font-family: var(--font-serif);
+  color: var(--ink-primary);
+}
+
+/* Sticky Live Preview & Copy Button (modern-web-guidance: copy-button) */
+.writing-preview-card {
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.writing-preview-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.writing-preview-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.writing-preview-title {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.writing-word-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0.32rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.writing-word-pill strong {
+  font-size: 0.92rem;
+}
+
+.writing-word-pill.is-ok {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid var(--emerald-border);
+}
+
+.writing-word-pill.is-low,
+.writing-word-pill.is-high {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid var(--amber-border);
+}
+
+.writing-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.copy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.copy-button {
+  min-inline-size: 24px;
+  min-block-size: 32px;
+}
+
+.copy-button[data-copied] {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #ffffff;
+}
+
+.copy-button[data-failed] {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: #ffffff;
+}
+
+/* Live region stays in the accessibility tree and fades via opacity only */
+.copy-tip {
+  position: absolute;
+  inset-block-end: calc(100% + 6px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  background: #141824;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.copy-button:is([data-copied], [data-failed]) + .copy-tip {
+  opacity: 1;
+}
+
+.writing-preview-prose {
+  background: #fbfaf7;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  font-family: var(--font-serif);
+  font-size: 0.99rem;
+  line-height: 1.75;
+  color: var(--ink-primary);
+}
+
+.writing-preview-prose p {
+  margin: 0 0 0.85rem;
+  text-indent: 1.6em;
+}
+
+.writing-preview-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.writing-preview-prose.is-letter p {
+  text-indent: 0;
+}
+
+.writing-letter-header {
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+  color: var(--ink-primary);
+}
+
+.writing-letter-footer {
+  margin-top: 0.75rem;
+  text-align: right;
+  font-weight: 600;
+}
+
+.writing-preview-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+.legend-dot.is-filled {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+}
+
+.legend-dot.is-bone {
+  background: var(--ink-primary);
+}
+
+/* Small Essay Salutation Grid & Models View */
+.writing-salutation-card {
+  margin-bottom: 0.2rem;
+}
+
+.writing-salutation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.75rem;
+  padding: 0.75rem 1rem 1rem;
+}
+
+.writing-sal-item {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.writing-sal-case {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.writing-sal-ex {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.writing-models-bar {
+  padding: 0.85rem 1.1rem;
+}
+
+.writing-models-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.writing-model-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.writing-model-summary {
+  padding: 0.9rem 1.15rem;
+}
+
+.writing-model-wc {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+}
+
+.writing-model-content {
+  padding: 0 1.15rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.writing-model-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.writing-slot-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+@media (max-width: 1040px) {
+  .writing-grid {
+    grid-template-columns: 1fr;
+  }
+  .writing-preview-col {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .writing-hero-card,
+  .writing-step-card,
+  .writing-preview-card {
+    padding: 0.9rem 0.9rem;
+  }
+  .writing-sentence-card {
+    padding: 0.75rem 0.8rem;
+  }
+  .cloze-input {
+    max-width: calc(100vw - 4.2rem);
   }
 }
 

@@ -11,10 +11,10 @@ import argparse
 import shutil
 from pathlib import Path
 
-WORKSPACE_DIR = Path(r"D:\Documents\antigravity-workspace\kaoyan-english-sprint")
+WORKSPACE_DIR = Path(r"D:\Documents\antigravity-workspace\kaoyan")
 DEFAULT_REPO_DIR = Path(r"D:\Documents\GitHub\kaoyan")
 
-EXCLUDE_TOP = {".git", ".env", ".env.local", "__pycache__", ".venv", "tmp", "status.md", "AGENTS.md", "845_自控真题与教材实战复习资料.md"}
+EXCLUDE_TOP = {".git", ".env", ".env.local", "__pycache__", ".venv", "tmp", "status.md", "AGENTS.md", "845_自控真题与教材实战复习资料.md", "845_冷门考点防雷专项清单.md"}
 EXCLUDE_FILENAMES = {"CONTENT_SPEC.md"}
 EXCLUDE_REL_PREFIXES = ("data/raw", "scripts/__pycache__")
 STALE_FILES_TO_REMOVE = (".github/workflows/pages.yml",)
@@ -88,7 +88,14 @@ def sync(src: Path = WORKSPACE_DIR, dst: Path = DEFAULT_REPO_DIR) -> int:
                 parent = parent.parent
 
     # Double-check forbidden files do NOT exist in destination
-    for forbidden in (dst / ".env", dst / "data" / "raw", dst / ".venv", dst / "tmp", dst / "status.md"):
+    for forbidden in (
+        dst / ".env",
+        dst / "data" / "raw",
+        dst / ".venv",
+        dst / "tmp",
+        dst / "status.md",
+        dst / "845_冷门考点防雷专项清单.md",
+    ):
         if forbidden.exists():
             raise RuntimeError(f"SECURITY GUARD: Forbidden path exists in target repo: {forbidden}")
 

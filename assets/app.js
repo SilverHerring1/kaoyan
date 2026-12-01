@@ -1,6 +1,7 @@
 import { initVocabView } from './vocab.js';
 import { initMemorizeView } from './memorize.js';
 import { initQuizView } from './quiz.js';
+import { initWritingView } from './writing.js';
 import { initStemSubjectView } from './stem.js';
 
 const STORAGE_KEY = 'kaoyan_english_sprint_v3';
@@ -18,11 +19,13 @@ export function createStore() {
   const store = {
     vocabData: null,
     questionData: null,
+    writingData: null,
     questionsByVocabId: new Map(),
     activeSubject: 'english',
     activePanel: 'panel-vocab',
     starred: new Set(),
     mastered: new Set(),
+    writingMastered: new Set(),
     answers: {},
     mistakes: new Set(),
     drafts: {},
@@ -31,6 +34,12 @@ export function createStore() {
     stemMastered: new Set(),
     stemFlagged: new Set(),
     listeners: new Set(),
+
+    toggleWritingMastered(sid) {
+      if (this.writingMastered.has(sid)) this.writingMastered.delete(sid);
+      else this.writingMastered.add(sid);
+      this.notify('writing-mastered');
+    },
 
     subscribe(fn) {
       this.listeners.add(fn);
@@ -51,6 +60,7 @@ export function createStore() {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed.starred)) this.starred = new Set(parsed.starred);
         if (Array.isArray(parsed.mastered)) this.mastered = new Set(parsed.mastered);
+        if (Array.isArray(parsed.writingMastered)) this.writingMastered = new Set(parsed.writingMastered);
         if (parsed.answers && typeof parsed.answers === 'object') this.answers = parsed.answers;
         if (Array.isArray(parsed.mistakes)) this.mistakes = new Set(parsed.mistakes);
         if (parsed.drafts && typeof parsed.drafts === 'object') this.drafts = parsed.drafts;
@@ -72,6 +82,7 @@ export function createStore() {
           updatedAt: new Date().toISOString(),
           starred: [...this.starred],
           mastered: [...this.mastered],
+          writingMastered: [...this.writingMastered],
           answers: this.answers,
           mistakes: [...this.mistakes],
           drafts: this.drafts,
@@ -93,6 +104,7 @@ export function createStore() {
         exportedAt: new Date().toISOString(),
         starred: [...this.starred],
         mastered: [...this.mastered],
+        writingMastered: [...this.writingMastered],
         answers: this.answers,
         mistakes: [...this.mistakes],
         drafts: this.drafts,
@@ -108,6 +120,7 @@ export function createStore() {
       }
       if (Array.isArray(parsed.starred)) this.starred = new Set(parsed.starred);
       if (Array.isArray(parsed.mastered)) this.mastered = new Set(parsed.mastered);
+      if (Array.isArray(parsed.writingMastered)) this.writingMastered = new Set(parsed.writingMastered);
       if (parsed.answers && typeof parsed.answers === 'object') this.answers = parsed.answers;
       if (Array.isArray(parsed.mistakes)) this.mistakes = new Set(parsed.mistakes);
       if (parsed.drafts && typeof parsed.drafts === 'object') this.drafts = parsed.drafts;
@@ -195,6 +208,7 @@ function initTabs(store, onTabChange) {
     'panel-memorize': '纯记忆速背区 · 英语一 | 研习台 · Kaoyan Studio',
     'panel-quiz': '外刊刷题与长难句翻译 · 英语一 | 研习台 · Kaoyan Studio',
     'panel-mistakes': '错题本 · 英语一 | 研习台 · Kaoyan Studio',
+    'panel-writing': '写作模板工坊 · 英语一 | 研习台 · Kaoyan Studio',
   };
 
   function activate(panelId, moveFocus = false) {
@@ -205,8 +219,9 @@ function initTabs(store, onTabChange) {
       tab.tabIndex = selected ? 0 : -1;
       const panel = panels.get(tab.dataset.panel);
       if (panel) panel.hidden = !selected;
-      if (selected && moveFocus) {
-        tab.focus();
+      if (selected) {
+        tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+        if (moveFocus) tab.focus();
       }
     }
     if (store.activeSubject === 'english') {
@@ -377,15 +392,19 @@ async function bootstrap() {
   initBackToTop();
 
   try {
-    const [vocabRes, qRes] = await Promise.all([
+    const [vocabRes, qRes, writingRes] = await Promise.all([
       fetch('./data/vocab.json'),
       fetch('./data/questions.json'),
+      fetch('./data/writing.json'),
     ]);
     if (!vocabRes.ok || !qRes.ok) {
       throw new Error(`HTTP ${vocabRes.status} / ${qRes.status}`);
     }
     store.vocabData = await vocabRes.json();
     store.questionData = await qRes.json();
+    if (writingRes.ok) {
+      store.writingData = await writingRes.json();
+    }
   } catch (err) {
     const main = document.getElementById('main-content');
     main.innerHTML = `
@@ -408,12 +427,14 @@ async function bootstrap() {
   let quizApi = null;
   let vocabApi = null;
   let memApi = null;
+  let writingApi = null;
 
   const tabs = initTabs(store, (panelId) => {
     if (panelId === 'panel-vocab' && vocabApi) vocabApi.render();
     if (panelId === 'panel-memorize' && memApi) memApi.render();
     if (panelId === 'panel-quiz' && quizApi) quizApi.render();
     if (panelId === 'panel-mistakes' && quizApi) quizApi.renderMistakes();
+    if (panelId === 'panel-writing' && writingApi) writingApi.render();
   });
 
   vocabApi = initVocabView(store, {
@@ -429,6 +450,7 @@ async function bootstrap() {
   });
 
   memApi = initMemorizeView(store);
+  writingApi = initWritingView(store);
 
   quizApi = initQuizView(store, {
     switchTab(panelId) {
@@ -467,6 +489,10 @@ async function bootstrap() {
     document.getElementById('tabMemorizeCount').textContent = memVocabCount;
     document.getElementById('tabQuizCount').textContent = store.questionData.questions.length;
     document.getElementById('tabMistakeCount').textContent = store.mistakes.size;
+    const writingCountEl = document.getElementById('tabWritingCount');
+    if (writingCountEl && store.writingData?.meta?.totalTrainableSentences) {
+      writingCountEl.textContent = store.writingData.meta.totalTrainableSentences;
+    }
   }
 
   store.subscribe(() => {
@@ -478,6 +504,7 @@ async function bootstrap() {
       if (store.activePanel === 'panel-memorize') memApi.render();
       if (store.activePanel === 'panel-quiz') quizApi.render();
       if (store.activePanel === 'panel-mistakes') quizApi.renderMistakes();
+      if (store.activePanel === 'panel-writing') writingApi.render();
     } else if (store.activeSubject === 'control') {
       controlApi.render();
     } else if (store.activeSubject === 'math1') {
@@ -491,6 +518,7 @@ async function bootstrap() {
   memApi.render();
   quizApi.render();
   quizApi.renderMistakes();
+  writingApi.render();
 
   // Activate initial subject from URL hash (defaults to #english)
   subjectNav.activate(subjectNav.resolveFromHash(), false);

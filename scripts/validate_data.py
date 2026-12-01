@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VOCAB_PATH = ROOT / "data" / "vocab.json"
 QUESTIONS_PATH = ROOT / "data" / "questions.json"
+WRITING_PATH = ROOT / "data" / "writing.json"
 
 VALID_SYNTAX_ROLES = {
     "subject",
@@ -177,6 +178,89 @@ def validate() -> int:
             errors.append(f"question[{qid}]: missing translation.polished")
 
     print(f"[OK] Checked {len(questions)} questions across modules: {mod_counts}")
+
+    # Writing Workshop dataset validation
+    if WRITING_PATH.exists():
+        wdata = json.loads(WRITING_PATH.read_text(encoding="utf-8"))
+        seen_sids: set[str] = set()
+        banned_cliches = [
+            "as is vividly depicted",
+            "with the rapid development of",
+            "definitely no one can deny the fact",
+            "spare no pains",
+            "embrace a brighter and more promising future",
+        ]
+
+        def check_sentence(s: dict, ctx: str) -> None:
+            sid = str(s.get("id", "")).strip()
+            if not sid:
+                errors.append(f"writing[{ctx}]: missing sentence id")
+            elif sid in seen_sids:
+                errors.append(f"writing[{sid}]: duplicate sentence id")
+            else:
+                seen_sids.add(sid)
+            primary = str(s.get("primary", "")).strip()
+            alt = str(s.get("alt", "")).strip()
+            cn = str(s.get("cn", "")).strip()
+            if not primary or not alt or not cn:
+                errors.append(f"writing[{sid}]: missing primary/alt/cn")
+            for b in s.get("blanks", []):
+                if str(b).lower() not in primary.lower():
+                    errors.append(f"writing[{sid}]: blank '{b}' not found verbatim in primary")
+            low_p = primary.lower()
+            for cl in banned_cliches:
+                if cl in low_p:
+                    errors.append(f"writing[{sid}]: contains banned cliché '{cl}'")
+
+        big = wdata.get("big", {})
+        for op in big.get("openings", []):
+            for s in op.get("sentences", []):
+                check_sentence(s, f"big.opening.{op.get('id')}")
+        if big.get("reasonTransition"):
+            check_sentence(big["reasonTransition"], "big.reasonTransition")
+        for f in big.get("reasonFrames", []):
+            check_sentence(f, "big.reasonFrames")
+        if big.get("controversyBlock"):
+            check_sentence(big["controversyBlock"], "big.controversyBlock")
+        ending = big.get("ending", {})
+        if ending.get("summary"):
+            check_sentence(ending["summary"], "big.ending.summary")
+        for m in ending.get("measures", []):
+            if m.get("sentence"):
+                check_sentence(m["sentence"], f"big.ending.measure.{m.get('id')}")
+        if ending.get("outlook"):
+            check_sentence(ending["outlook"], "big.ending.outlook")
+
+        small = wdata.get("small", {})
+        for g in small.get("genres", []):
+            for s in g.get("opening", []):
+                check_sentence(s, f"small.genre.{g.get('id')}.opening")
+            if g.get("closing"):
+                check_sentence(g["closing"], f"small.genre.{g.get('id')}.closing")
+        for c in small.get("bodyClusters", []):
+            for s in c.get("sentences", []):
+                check_sentence(s, f"small.cluster.{c.get('id')}")
+
+        models = wdata.get("models", [])
+        if len(models) < 6:
+            errors.append(f"writing: expected >=6 real-exam model essays, got {len(models)}")
+        for mod in models:
+            mid = mod.get("id", "unknown")
+            text_low = " ".join(mod.get("paragraphs", [])).lower()
+            for cl in banned_cliches:
+                if cl in text_low:
+                    errors.append(f"writing.model[{mid}]: contains banned cliché '{cl}'")
+            wc = mod.get("wordCount", 0)
+            if mod.get("category") == "big" and not (155 <= wc <= 215):
+                errors.append(f"writing.model[{mid}]: big essay wordCount {wc} out of [155, 215]")
+            if mod.get("category") == "small" and not (85 <= wc <= 130):
+                errors.append(f"writing.model[{mid}]: small essay wordCount {wc} out of [85, 130]")
+
+        declared = wdata.get("meta", {}).get("totalTrainableSentences")
+        if declared != len(seen_sids):
+            errors.append(f"writing.meta.totalTrainableSentences={declared} != actual {len(seen_sids)}")
+
+        print(f"[OK] Checked writing.json: {len(seen_sids)} trainable sentences, {len(models)} models, 0 banned clichés.")
 
     if errors:
         print(f"\n[FAIL] Found {len(errors)} validation error(s):")
