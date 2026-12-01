@@ -743,7 +743,7 @@ export function initStemSubjectView(store, { subjectId, containerId }) {
     activeGroupId: null,
     activeChapterId: null,
     kindFilter: 'formula', // formula | conclusion | example | exercise | summary
-    stageFilter: 'foundation', // foundation | intensive (no 'all')
+    stageFilter: subjectId === 'math1' ? 'all' : 'foundation', // all | foundation | intensive
     searchQuery: '',
     maskMode: false,
     starOnly: false,
@@ -812,14 +812,16 @@ export function initStemSubjectView(store, { subjectId, containerId }) {
       state.kindFilter = kinds[0] || 'formula';
     }
     const kindItems = (chapterData?.items || []).filter(i => i.kind === state.kindFilter);
-    if (hasStageSplit(kindItems)) {
+    if (hasStageSplit(kindItems) && state.stageFilter !== 'all') {
       const matchCur = kindItems.some(i =>
         state.stageFilter === 'foundation'
           ? (i.stage === 'foundation' || i.stage === 'both')
           : (i.stage === 'intensive' || i.stage === 'both')
       );
       if (!matchCur) {
-        state.stageFilter = state.stageFilter === 'foundation' ? 'intensive' : 'foundation';
+        state.stageFilter = subjectId === 'math1'
+          ? 'all'
+          : (state.stageFilter === 'foundation' ? 'intensive' : 'foundation');
       }
     }
   }
@@ -828,7 +830,7 @@ export function initStemSubjectView(store, { subjectId, containerId }) {
     const items = chapterData?.items || [];
     const q = state.searchQuery.trim().toLowerCase();
     const kindItems = items.filter(i => i.kind === state.kindFilter);
-    const applyStage = hasStageSplit(kindItems);
+    const applyStage = hasStageSplit(kindItems) && state.stageFilter !== 'all';
     return kindItems.filter(item => {
       if (applyStage && item.stage) {
         if (state.stageFilter === 'foundation' && item.stage !== 'foundation' && item.stage !== 'both') return false;
@@ -1271,6 +1273,7 @@ export function initStemSubjectView(store, { subjectId, containerId }) {
 
     const showStageBar = hasStageSplit(kindItems);
     const stageCounts = showStageBar ? {
+      all: kindItems.length,
       foundation: kindItems.filter(i => i.stage === 'foundation' || i.stage === 'both').length,
       intensive: kindItems.filter(i => i.stage === 'intensive' || i.stage === 'both').length,
     } : null;
@@ -1356,6 +1359,7 @@ export function initStemSubjectView(store, { subjectId, containerId }) {
         ${showStageBar ? `
           <div class="module-filter-bar stem-stage-filter-bar" role="group" aria-label="按复习阶段切换">
             ${[
+              ...(subjectId === 'math1' ? [{ key: 'all', label: '全部（基础+强化）', count: stageCounts.all }] : []),
               { key: 'foundation', label: getStageDisplayLabel('foundation', true), count: stageCounts.foundation },
               { key: 'intensive', label: getStageDisplayLabel('intensive', true), count: stageCounts.intensive },
             ].map(s => `
@@ -1594,7 +1598,7 @@ export function initStemSubjectView(store, { subjectId, containerId }) {
     state.activeChapterId = chapterId;
     if (chMeta.group) state.activeGroupId = chMeta.group;
     state.kindFilter = getSubjectKinds()[0] || 'formula';
-    state.stageFilter = 'foundation';
+    state.stageFilter = subjectId === 'math1' ? 'all' : 'foundation';
     state.searchQuery = '';
     state.revealedIds.clear();
     state.returnBookmark = null;
@@ -1729,7 +1733,7 @@ export function initStemSubjectView(store, { subjectId, containerId }) {
     };
 
     state.kindFilter = target.kind;
-    if (target.stage === 'foundation' || target.stage === 'intensive') {
+    if (state.stageFilter !== 'all' && (target.stage === 'foundation' || target.stage === 'intensive')) {
       state.stageFilter = target.stage;
     }
     // Ensure target is not hidden by active narrow filters
