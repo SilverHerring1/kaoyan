@@ -632,16 +632,23 @@ details[open] > .disclosure-summary .disclosure-chevron {
 
 .mem-card-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.5rem;
 }
 
 .mem-card-head {
   display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
+}
+
+.mem-card-top .row-actions {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
 }
 
 .mem-word-title {
