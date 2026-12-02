@@ -19,7 +19,7 @@ EXCLUDE_FILENAMES = {"CONTENT_SPEC.md"}
 EXCLUDE_REL_PREFIXES = ("data/raw", "scripts/__pycache__")
 STALE_FILES_TO_REMOVE = (".github/workflows/pages.yml",)
 TEXT_SUFFIXES = {
-    ".json", ".js", ".css", ".html", ".md", ".py", ".txt", ".yml", ".yaml",
+    ".json", ".webmanifest", ".js", ".css", ".html", ".md", ".py", ".txt", ".yml", ".yaml",
     ".svg", ".xml", ".csv", ".tsv", ".sh", ".ps1",
 }
 TEXT_NAMES = {".gitignore", ".gitattributes", ".nojekyll", ".env.example"}

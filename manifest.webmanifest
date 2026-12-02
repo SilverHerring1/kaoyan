@@ -1,0 +1,86 @@
+{
+  "id": "./",
+  "name": "研习台 · Kaoyan Studio",
+  "short_name": "研习台",
+  "description": "零后端纯静态考研四科冲刺学习工作台——英语一、845 自控、考研数学一、考研政治。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "英语一",
+      "short_name": "英语一",
+      "description": "核心刷题词库、纯记忆速背、外刊刷题与脱模写作工坊",
+      "url": "./#english",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "845 自动控制原理",
+      "short_name": "845 自控",
+      "description": "浙大 845 全 13 单元（教材 9 章 + 历年真题与冷门防雷）",
+      "url": "./#control",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "考研数学一",
+      "short_name": "数学一",
+      "description": "高数、线代、概率与冲刺提分全 42 单元",
+      "url": "./#math1",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "考研政治",
+      "short_name": "考研政治",
+      "description": "墓碑词排雷、133 遴选题、100 考点与肖重点时政",
+      "url": "./#politics",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

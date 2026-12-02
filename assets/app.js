@@ -7,6 +7,29 @@ import { initPoliticsView } from './politics.js';
 
 const STORAGE_KEY = 'kaoyan_english_sprint_v3';
 
+// Capture beforeinstallprompt synchronously at module load so fast Edge/Chrome loads never miss it.
+let deferredInstallPrompt = null;
+let syncInstallButtonVisibility = () => {};
+
+function isStandaloneMode() {
+  return (
+    window.matchMedia?.('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true
+  );
+}
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  syncInstallButtonVisibility();
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  syncInstallButtonVisibility();
+  showToast('「研习台」已安装到桌面，可随时从桌面或任务栏直接打开');
+});
+
 export function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -411,6 +434,72 @@ function initSubjectNav(store, onSubjectChange) {
   return { activate, resolveFromHash };
 }
 
+function initPwaInstall() {
+  if (
+    'serviceWorker' in navigator &&
+    (window.location.protocol === 'https:' || window.location.protocol === 'http:')
+  ) {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+      console.warn('Service Worker 注册失败：', err);
+    });
+  }
+
+  const installBtn = document.getElementById('installAppBtn');
+  if (!installBtn) return;
+
+  const supportsWebInstall =
+    typeof Navigator !== 'undefined' && typeof Navigator.prototype.install === 'function';
+
+  syncInstallButtonVisibility = () => {
+    if (isStandaloneMode()) {
+      installBtn.hidden = true;
+      return;
+    }
+    installBtn.hidden = !(supportsWebInstall || Boolean(deferredInstallPrompt));
+  };
+
+  syncInstallButtonVisibility();
+
+  const standaloneMedia = window.matchMedia?.('(display-mode: standalone)');
+  standaloneMedia?.addEventListener?.('change', syncInstallButtonVisibility);
+
+  installBtn.addEventListener('click', async () => {
+    if (installBtn.getAttribute('aria-disabled') === 'true') return;
+    // Use aria-disabled instead of disabled so activating the button preserves keyboard focus.
+    installBtn.setAttribute('aria-disabled', 'true');
+
+    try {
+      if (supportsWebInstall) {
+        // Call directly inside the click handler to retain transient user activation.
+        await navigator.install();
+        showToast('「研习台」已安装或已打开桌面应用');
+        installBtn.hidden = true;
+      } else if (deferredInstallPrompt) {
+        const promptEvent = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        await promptEvent.prompt();
+        const { outcome } = await promptEvent.userChoice;
+        if (outcome === 'accepted') {
+          showToast('正在安装「研习台」到桌面，可在系统提示中勾选桌面快捷方式与固定任务栏');
+          installBtn.hidden = true;
+        } else {
+          showToast('已取消安装，稍后仍可点击顶部「安装到桌面」或浏览器地址栏右侧应用图标安装');
+          syncInstallButtonVisibility();
+        }
+      }
+    } catch (error) {
+      if (error?.name === 'AbortError') {
+        showToast('已取消安装，可随时再次点击「安装到桌面」重试');
+      } else {
+        showToast('暂无法拉起安装窗口，可在 Edge 地址栏右侧点击「应用」图标安装');
+        console.error('PWA install error:', error);
+      }
+    } finally {
+      installBtn.removeAttribute('aria-disabled');
+    }
+  });
+}
+
 async function bootstrap() {
   const store = createStore();
 
@@ -431,6 +520,7 @@ async function bootstrap() {
     }
     window.print();
   });
+  initPwaInstall();
   initBackupDialog(store);
   initBackToTop();
 

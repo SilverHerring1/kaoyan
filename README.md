@@ -48,6 +48,7 @@
 - 845 自动控制原理：`https://silverherring1.github.io/kaoyan/#control`
 - 考研数学一：`https://silverherring1.github.io/kaoyan/#math1`
 - 考研政治：`https://silverherring1.github.io/kaoyan/#politics`
+- **安装到桌面（PWA）**：在 Windows Edge / Chrome 打开后，点击右上角 **「安装到桌面」** 即可生成独立窗口应用（支持创建桌面快捷方式、固定到任务栏、右键图标四科直达，并与原浏览器共享学习进度；联网优先缓存确保随时获取最新版题库）。
 
 ### 2. 五项高频学习玩法
 
