@@ -15,7 +15,7 @@
   ],
   "groups": [
     { "id": "textbook", "label": "教材与辅导（全 9 章）" },
-    { "id": "exam", "label": "历年真题专题（3 单元）" }
+    { "id": "exam", "label": "历年真题与防雷冲刺（4 单元）" }
   ],
   "chapters": [
     {
@@ -163,6 +163,19 @@
       "syllabusReq": "完整覆盖 2023–2026 最新 4 套浙大 845 真题全部大题（含 2023/2025 无独立答案册年份的 SymPy 独立严谨全解与 2024/2026 答案核对），深度锁定非线性、离散设计与现代控制新风向。",
       "kinds": ["formula", "conclusion", "example", "summary"],
       "file": "exam-03.json",
+      "ready": true
+    },
+    {
+      "id": "exam-04",
+      "group": "exam",
+      "num": "防雷 · 单元 4",
+      "title": "845 冷门考点防雷专项与精配例题（15 题型）",
+      "syllabusCode": "冷门防雷 15 题",
+      "examWeight": "core",
+      "pages": "2027 考纲 × 2021–2026 无计算器规律（21 条 · 15 精配例题）",
+      "syllabusReq": "专防浙大 845 无计算器时代每年 20–35 分考纲内冷门突袭题：全覆盖离散极点配置与预测/现时观测器、分离定理与并联能控证明、最少拍有/无波纹、一步解析超前校正、非最小相位与 PR>0 广义 Nyquist、离散李氏方程与拉萨尔不变集、敏感度/线性化/MIMO 解耦、0° 根轨迹、3 阶朱利与修正 Z 变换、PR>0 极限环及 3 个考前暗雷补丁，每型精配无计算器 SymPy 验算例题。",
+      "kinds": ["formula", "conclusion", "example", "summary"],
+      "file": "exam-04.json",
       "ready": true
     }
   ]

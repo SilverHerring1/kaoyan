@@ -1,0 +1,845 @@
+{
+  "schemaVersion": "1.0",
+  "subjectId": "control",
+  "chapterId": "exam-04",
+  "title": "真题与防雷 · 单元 4　845 冷门考点防雷专项与精配例题（15 题型）",
+  "sourceMeta": "基于 2027 浙大 845 官方考纲 × 2021–2026 六年无计算器真题实证 × 孙优贤教材全 9 章角落考点，15 道无计算器精配例题全部经 SymPy 符号验算",
+  "basicRequirements": {
+    "master": "熟练掌握 6 大 Tier 1 极高危冷门题型（离散极点配置与预测/现时观测器、分离定理与组合能控能观证明、最少拍有/无波纹、一步解析超前校正、非最小相位与 PR>0 广义 Nyquist、离散李氏方程与拉萨尔不变集）。",
+    "understand": "理解 6 大 Tier 2 角落考点（敏感度、工作点线性化与 MIMO 解耦、右半平面零点反向响应与凯莱-哈密顿重根、0° 根轨迹重极点出射角、3 阶朱利与修正 Z 变换、非标准框图与 PR>0 极限环）。",
+    "familiar": "掌握动态误差系数、增广积分无静差及 Mr/ωr 与相角裕度互算 3 个暗雷补丁，同时果断跳过相平面、LQR 等考纲外假冷门。"
+  },
+  "items": [
+    {
+      "id": "ctrl-exam04-f-01",
+      "kind": "formula",
+      "examWeight": "core",
+      "section": "一、Tier 1 核心防雷公式（离散状态空间综合 + 最少拍设计）",
+      "title": "防雷 1 & 防雷 3：离散状态反馈、预测/现时观测器与最少拍 $D(z)$ 铁律",
+      "prompt": "默写离散状态反馈 Ackermann 公式、预测观测器与现时观测器误差矩阵差异，以及最少拍有波纹/无波纹 $D(z)$ 的零极点吸收条件：",
+      "formulaLatex": "$$\\begin{aligned}&\\text{离散状态反馈 }u(k)=-\\boldsymbol{K}\\boldsymbol{x}(k)+v(k):\\;\\det(z\\boldsymbol{I}-\\boldsymbol{G}+\\boldsymbol{H}\\boldsymbol{K})=\\Delta^*(z),\\quad \\boldsymbol{K}=[0,\\dots,0,1]\\boldsymbol{Q}_c^{-1}\\Delta^*(\\boldsymbol{G})\\\\&\\text{预测观测器：}\\;\\hat{\\boldsymbol{x}}(k+1)=(\\boldsymbol{G}-\\boldsymbol{L}\\boldsymbol{C})\\hat{\\boldsymbol{x}}(k)+\\boldsymbol{H}u(k)+\\boldsymbol{L}y(k),\\qquad \\text{误差阵 }\\boldsymbol{G}-\\boldsymbol{L}\\boldsymbol{C}\\\\&\\text{现时观测器（消 1 拍延迟）：}\\;\\bar{\\boldsymbol{x}}(k+1)=\\boldsymbol{G}\\hat{\\boldsymbol{x}}(k)+\\boldsymbol{H}u(k),\\;\\hat{\\boldsymbol{x}}(k+1)=\\bar{\\boldsymbol{x}}(k+1)+\\boldsymbol{L}_c\\big(y(k+1)-\\boldsymbol{C}\\bar{\\boldsymbol{x}}(k+1)\\big),\\;\\text{误差阵 }\\boldsymbol{G}-\\boldsymbol{L}_c\\boldsymbol{C}\\boldsymbol{G}\\\\&\\text{最少拍设计：}\\;D(z)=\\frac{1}{G(z)}\\cdot\\frac{\\Phi(z)}{1-\\Phi(z)},\\quad \\Phi(z)\\text{ 必含 }z^{-d}B_-(z)\\text{（无波纹须含全部有限零点）},\\quad 1-\\Phi(z)\\text{ 必含 }(1-z^{-1})^m A_-(z)\\end{aligned}$$",
+      "symbols": [
+        {
+          "sym": "$\\Delta^*(z)=z^n$",
+          "desc": "无差拍（Deadbeat）极点配置目标：全部闭环极点放原点，至多 $n$ 拍任意初态精确归零（但控制量幅值大、对模型误差敏感）。"
+        },
+        {
+          "sym": "$\\boldsymbol{C}\\boldsymbol{G}$",
+          "desc": "离散现时观测器的核心替换键——设计增益 $\\boldsymbol{L}_c$ 时，把预测型公式里的 $\\boldsymbol{C}$ 整体替换成 $\\boldsymbol{C}\\boldsymbol{G}$ 即可！"
+        },
+        {
+          "sym": "$B_-(z),\\;A_-(z)$",
+          "desc": "开环对象 $G(z)$ 在单位圆上及圆外（$|z|\\ge 1$）的不稳定零点与除 $z=1$ 外的不稳定极点，严禁在 $D(z)G(z)$ 中直接对消！"
+        }
+      ],
+      "conditions": "离散极点配置充要条件为 $(\\boldsymbol{G},\\boldsymbol{H})$ 完全能控；预测观测器需 $(\\boldsymbol{G},\\boldsymbol{C})$ 完全能观；现时观测器需 $(\\boldsymbol{G},\\boldsymbol{C}\\boldsymbol{G})$ 完全能观。",
+      "pitfalls": "① 最少拍无波纹常漏吸单位圆内零点（如 $1+0.5z^{-1}$），导致 $U(z)$ 成为无限级数、采样点间持续振荡；② 现时观测器若忘记用 $\\boldsymbol{C}\\boldsymbol{G}$ 代替 $\\boldsymbol{C}$，配出的极点全部出错！",
+      "figureSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 205\" role=\"img\" aria-label=\"离散预测观测器与现时观测器结构及最少拍有波纹与无波纹决策对比图\">\n  <title>防雷 1 &amp; 防雷 3：离散观测器双模式与最少拍控制器设计决策图</title>\n  <rect x=\"0\" y=\"0\" width=\"680\" height=\"205\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"340\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">离散综合两大冷门核心：观测器双模式 vs 最少拍有/无波纹铁律</text>\n\n  <!-- Left panel: Discrete Observers -->\n  <rect x=\"16\" y=\"38\" width=\"316\" height=\"152\" rx=\"10\" fill=\"#ffffff\" stroke=\"#93c5fd\" stroke-width=\"1.2\"/>\n  <rect x=\"16\" y=\"38\" width=\"316\" height=\"26\" rx=\"10\" fill=\"#eff6ff\"/>\n  <text x=\"174\" y=\"55\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1d4ed8\">防雷 1：离散观测器（预测型 vs 现时型）</text>\n\n  <rect x=\"28\" y=\"74\" width=\"292\" height=\"48\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"38\" y=\"91\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">① 预测观测器（标准型，1 拍延迟）</text>\n  <text x=\"38\" y=\"109\" font-size=\"10.2\" fill=\"#334155\">误差阵：G − L·C  |  仅用 y(k) 预测 x̂(k+1)</text>\n\n  <rect x=\"28\" y=\"130\" width=\"292\" height=\"50\" rx=\"7\" fill=\"#fef3c7\" stroke=\"#f59e0b\"/>\n  <text x=\"38\" y=\"147\" font-size=\"11\" font-weight=\"700\" fill=\"#92400e\">② 现时观测器（离散独有暗雷，消延迟）</text>\n  <text x=\"38\" y=\"165\" font-size=\"10.2\" fill=\"#78350f\">误差阵：G − Lc·(C·G)  |  设计时把 C 换成 C·G！</text>\n\n  <!-- Right panel: Deadbeat D(z) -->\n  <rect x=\"348\" y=\"38\" width=\"316\" height=\"152\" rx=\"10\" fill=\"#ffffff\" stroke=\"#86efac\" stroke-width=\"1.2\"/>\n  <rect x=\"348\" y=\"38\" width=\"316\" height=\"26\" rx=\"10\" fill=\"#f0fdf4\"/>\n  <text x=\"506\" y=\"55\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#15803d\">防雷 3：最少拍 D(z) 零极点吸收铁律</text>\n\n  <rect x=\"360\" y=\"74\" width=\"292\" height=\"48\" rx=\"7\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n  <text x=\"370\" y=\"91\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">① 有波纹最少拍（拍数最少）</text>\n  <text x=\"370\" y=\"109\" font-size=\"10.2\" fill=\"#334155\">Φ(z) 吸收 z^(-d) 与圆上/外零点 B_(z)；Φe 吸 (1-z^-1)^m</text>\n\n  <rect x=\"360\" y=\"130\" width=\"292\" height=\"50\" rx=\"7\" fill=\"#ecfdf5\" stroke=\"#10b981\"/>\n  <text x=\"370\" y=\"147\" font-size=\"11\" font-weight=\"700\" fill=\"#065f46\">② 无波纹最少拍（控制量 u(k) 有限拍恒定）</text>\n  <text x=\"370\" y=\"165\" font-size=\"10.2\" fill=\"#065f46\">Φ(z) 必须吸收 G(z) 全部有限零点（含圆内零点！）</text>\n</svg>",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "孙教材 Ch07 7.5 + Ch08",
+        "pdfPage": 1,
+        "itemRef": "防雷 1 & 防雷 3 总公式"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier1_1_3",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-f-02",
+      "kind": "formula",
+      "examWeight": "core",
+      "section": "一、Tier 1 核心防雷公式（超前/滞后校正解析法 + 非最小相位与广义 Nyquist）",
+      "title": "防雷 4 & 防雷 5：无计算器超前校正一步公式、滞后选点铁律与 $P_R>0$ 广义 Nyquist",
+      "prompt": "默写串联超前网络最大相角频率 $\\omega_m$、最大超前角 $\\sin\\varphi_m$ 与幅值增益 $|G_c(\\mathrm{j}\\omega_m)|$，以及滞后零点位置铁律与广义 Nyquist 判稳式：",
+      "formulaLatex": "$$\\begin{aligned}&\\text{超前网络 }G_c(s)=\\frac{1+aTs}{1+Ts}\\;(a>1):\\;\\omega_m=\\frac{1}{T\\sqrt{a}},\\quad \\sin\\varphi_m=\\frac{a-1}{a+1}\\iff a=\\frac{1+\\sin\\varphi_m}{1-\\sin\\varphi_m},\\quad |G_c(\\mathrm{j}\\omega_m)|=\\sqrt{a}\\\\&\\text{一步解析设计：由目标 }\\varphi_m\\text{ 定 }a\\;\\longrightarrow\\;\\text{解 }|G_0(\\mathrm{j}\\omega_m)|=\\frac{1}{\\sqrt{a}}\\text{ 定 }\\omega_m=\\omega_c'\\;\\longrightarrow\\;T=\\frac{1}{\\omega_m\\sqrt{a}}\\\\&\\text{滞后网络 }G_c(s)=\\frac{1+bTs}{1+Ts}\\;(0<b<1):\\;\\text{高频衰减 }20\\lg b\\text{ dB},\\quad \\text{零点 }\\frac{1}{bT}\\le 0.1\\,\\omega_c'\\text{（相角滞后 }\\le 5.7^\\circ\\text{）}\\\\&\\text{广义 Nyquist 判稳：}\\;Z_R=P_R-N=0\\iff N=2(N_+-N_-)=P_R\\quad\\text{（必须逆时针包围 }(-1,\\mathrm{j}0)\\text{ 恰好 }P_R\\text{ 圈！）}\\end{aligned}$$",
+      "symbols": [
+        {
+          "sym": "$a=3,\\;4$",
+          "desc": "无计算器最爱两个黄金数：$a=3\\iff \\sin\\varphi_m=\\frac{1}{2}\\;(\\varphi_m=30^\\circ)$；$a=4\\iff \\sin\\varphi_m=0.6\\;(\\varphi_m\\approx 36.87^\\circ,\\;\\sqrt{a}=2)$！"
+        },
+        {
+          "sym": "$(1-Ts)$ vs $(1+Ts)$",
+          "desc": "非最小相位右半平面零点 $(1-Ts)$ 与 $(1+Ts)$ 幅频完全相同，但相频是负相移 $-\\arctan(\\omega T)$；写传函前务必先化成尾 1 标准型核对正负号！"
+        }
+      ],
+      "conditions": "含 $v$ 个积分环节 $s^v$ 的开环系统画完整 Nyquist 曲线时，从 $\\omega=0^-$ 到 $\\omega=0^+$ 须按**顺时针方向**补画圆心角为 $v\\times 180^\\circ$ 的无穷大半圆弧。",
+      "pitfalls": "① 遇到 $\\frac{1}{Ts-1}=-\\frac{1}{1-Ts}$ 极易漏掉前置负号导致初始相角少算 $-180^\\circ$；② 开环不稳定（$P_R>0$）时极易出现**条件稳定**（增益 $K$ 太小反而失稳！）。",
+      "figureSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 212\" role=\"img\" aria-label=\"非最小相位相移对比与开环不稳定PR大于0广义Nyquist及极限环稳定性判别图\">\n  <title>防雷 5 &amp; 防雷 12：开环不稳定（PR=1）广义 Nyquist 与描述函数极限环判别</title>\n  <defs>\n    <marker id=\"ctrle04_arr_b\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#2563eb\"/>\n    </marker>\n    <marker id=\"ctrle04_arr_r\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/>\n    </marker>\n    <marker id=\"ctrle04_arr_g\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f766e\"/>\n    </marker>\n  </defs>\n  <rect x=\"0\" y=\"0\" width=\"680\" height=\"212\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/>\n  <text x=\"340\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">防雷 5 &amp; 12：PR = 1 广义 Nyquist（G = 2(s+1)/[s(s−1)]）与极限环稳定性反直觉穿行方向</text>\n\n  <!-- Left: Generalized Nyquist + DF curve -->\n  <rect x=\"16\" y=\"38\" width=\"356\" height=\"160\" rx=\"10\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <!-- Axes -->\n  <line x1=\"36\" y1=\"122\" x2=\"352\" y2=\"122\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/>\n  <line x1=\"252\" y1=\"48\" x2=\"252\" y2=\"188\" stroke=\"#94a3b8\" stroke-width=\"1.1\"/>\n  <text x=\"344\" y=\"116\" font-size=\"10\" fill=\"#64748b\">Re</text>\n  <text x=\"258\" y=\"58\" font-size=\"10\" fill=\"#64748b\">Im</text>\n\n  <!-- Stable region shading (N = +1 CCW: (-2, 0)) -->\n  <rect x=\"132\" y=\"102\" width=\"116\" height=\"40\" rx=\"6\" fill=\"#dcfce7\" fill-opacity=\"0.78\" stroke=\"#16a34a\" stroke-dasharray=\"3,2\"/>\n  <text x=\"190\" y=\"96\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#15803d\">稳定区 (-2, 0), N=+1</text>\n  <text x=\"72\" y=\"96\" text-anchor=\"middle\" font-size=\"9.2\" font-weight=\"700\" fill=\"#b91c1c\">不稳定区 (-∞,-2)</text>\n  <text x=\"72\" y=\"108\" text-anchor=\"middle\" font-size=\"8.6\" fill=\"#b91c1c\">ZR = 2</text>\n\n  <!-- G(jw) upper branch w: 0+ -> oo (from Re=-4,+j*oo clockwise through -2 to 0) -->\n  <path d=\"M 96 52 C 102 82, 130 100, 130 122 C 130 144, 195 148, 250 122\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" marker-mid=\"url(#ctrle04_arr_b)\"/>\n  <!-- Conjugate branch dashed -->\n  <path d=\"M 96 190 C 102 160, 130 142, 130 122\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <!-- Infinite semicircle hint (CW from 0- to 0+) -->\n  <path d=\"M 262 184 A 66 66 0 0 0 262 58\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" marker-end=\"url(#ctrle04_arr_g)\"/>\n  <text x=\"312\" y=\"88\" font-size=\"9.2\" fill=\"#0f766e\">∞ 半圆</text>\n  <text x=\"312\" y=\"100\" font-size=\"9.2\" fill=\"#0f766e\">顺时针</text>\n\n  <!-- Intersection point (-2, 0) and saturation -1/N(A) ray (A rises: stable -> unstable) -->\n  <circle cx=\"130\" cy=\"122\" r=\"4\" fill=\"#dc2626\"/>\n  <text x=\"130\" y=\"156\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">ω=1, (-2, 0)</text>\n  <line x1=\"196\" y1=\"122\" x2=\"66\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"2.4\" marker-end=\"url(#ctrle04_arr_r)\"/>\n  <circle cx=\"196\" cy=\"122\" r=\"3\" fill=\"#b91c1c\"/>\n  <text x=\"196\" y=\"114\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#b91c1c\">-1</text>\n  <text x=\"192\" y=\"176\" text-anchor=\"middle\" font-size=\"9.8\" font-weight=\"700\" fill=\"#b91c1c\">饱和 -1/N(A) 沿 A 增大由稳→不稳 ⇒ 不稳定极限环！</text>\n\n  <!-- Right: Rules summary box -->\n  <rect x=\"386\" y=\"38\" width=\"278\" height=\"160\" rx=\"10\" fill=\"#ffffff\" stroke=\"#e2e8f0\"/>\n  <text x=\"400\" y=\"60\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">3 条反直觉保命铁律</text>\n  <text x=\"400\" y=\"83\" font-size=\"10.2\" fill=\"#334155\">1. 同幅不同相：(1−Ts) 与 (1+Ts) 幅频完全</text>\n  <text x=\"400\" y=\"98\" font-size=\"10.2\" fill=\"#334155\">   一致，但 (1−Ts) 是负相移 −arctan(ωT)。</text>\n  <text x=\"400\" y=\"121\" font-size=\"10.2\" fill=\"#334155\">2. PR &gt; 0 稳域：必须逆时针包围恰好 PR 圈</text>\n  <text x=\"400\" y=\"136\" font-size=\"10.2\" fill=\"#334155\">   (ZR = PR − N = 0)，常呈条件稳定！</text>\n  <text x=\"400\" y=\"159\" font-size=\"10.2\" font-weight=\"700\" fill=\"#b91c1c\">3. 极限环判稳本质：A 增大时由不稳定区</text>\n  <text x=\"400\" y=\"174\" font-size=\"10.2\" font-weight=\"700\" fill=\"#b91c1c\">   穿入稳定区 ⇒ 稳定极限环（别背左右！）</text>\n</svg>",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "孙教材 Ch06 6.3–6.5",
+        "pdfPage": 1,
+        "itemRef": "防雷 4 & 防雷 5 总公式"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier1_4_6",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-f-03",
+      "kind": "formula",
+      "examWeight": "core",
+      "section": "一、Tier 1–3 核心防雷公式（离散李氏方程、敏感度、$0^\\circ$ 根轨迹、朱利判据与动态误差）",
+      "title": "防雷 6–15 速记锦囊：离散李氏方程、敏感度、$0^\\circ$ 根轨迹、3 阶朱利与动态误差系数",
+      "prompt": "默写离散李雅普诺夫代数方程、闭环敏感度 $S_G^T,S_H^T$、$0^\\circ$ 根轨迹渐近线与重极点出射角、3 阶朱利 4 条不等式及动态误差系数展开式：",
+      "formulaLatex": "$$\\begin{aligned}&\\text{离散李氏方程：}\\;\\boldsymbol{G}^T\\boldsymbol{P}\\boldsymbol{G}-\\boldsymbol{P}=-\\boldsymbol{Q}\\;(\\boldsymbol{Q}>0\\text{ 推 }\\boldsymbol{P}>0\\iff \\text{渐近稳定})；\\quad \\dot{V}\\le 0\\text{ 用拉萨尔不变集验 }\\dot{V}\\equiv 0\\Rightarrow \\boldsymbol{x}\\equiv \\mathbf{0}\\\\&\\text{敏感度函数：}\\;S_G^T=\\frac{1}{1+GH},\\qquad S_H^T=\\frac{-GH}{1+GH}\\qquad\\text{（}|GH|\\gg 1\\text{ 时抑前向摄动、不抑反馈传感器漂移！）}\\\\&\\text{0° 根轨迹：实轴右侧零极点偶数；}\\;\\varphi_a=\\frac{2k\\pi}{n-m}；\\quad q\\text{ 重极点出射角 }q\\theta_d=0^\\circ+\\sum\\angle(p_i-z_j)-\\sum_{l\\ne i}\\angle(p_i-p_l)\\\\&\\text{3 阶朱利判据 }D(z)=a_3z^3+a_2z^2+a_1z+a_0\\;(a_3>0):\\;D(1)>0,\\;D(-1)<0,\\;|a_0|<a_3,\\;|a_0^2-a_3^2|>|a_0a_2-a_3a_1|\\\\&\\text{修正 Z 变换（}\\tau=NT+\\delta\\text{）：}\\;m=1-\\frac{\\delta}{T}\\in(0,1)；\\quad \\text{动态误差系数：}\\;\\Phi_e(s)=\\sum_{k=0}^\\infty \\frac{c_k}{k!}s^k\\implies e_{ss}(t)=\\sum_{k=0}^\\infty \\frac{c_k}{k!}r^{(k)}(t)\\end{aligned}$$",
+      "symbols": [
+        {
+          "sym": "$K_v=\\frac{1}{T}\\lim_{z\\to 1}(z-1)G(z)$",
+          "desc": "离散速度与加速度静态误差系数千万别漏乘 $\\frac{1}{T}$ 和 $\\frac{1}{T^2}$！"
+        },
+        {
+          "sym": "$M_r=\\frac{1}{2\\zeta\\sqrt{1-\\zeta^2}}$",
+          "desc": "二阶闭环谐振峰值（仅当 $0<\\zeta<\\frac{\\sqrt{2}}{2}\\approx 0.707$ 存在），谐振频率 $\\omega_r=\\omega_n\\sqrt{1-2\\zeta^2}$，估算 $\\gamma(^\\circ)\\approx 100\\zeta$。"
+        }
+      ],
+      "conditions": "3 阶朱利判据必须保证首项系数 $a_3>0$；凯莱-哈密顿求重根矩阵指数 $\\mathrm{e}^{\\boldsymbol{A}t}$ 时，$m$ 重特征值处须匹配函数值及前 $m-1$ 阶导数。",
+      "pitfalls": "① 离散李氏方程易误写成连续型 $\\boldsymbol{G}^T\\boldsymbol{P}+\\boldsymbol{P}\\boldsymbol{G}=-\\boldsymbol{Q}$；② 修正 Z 变换参数 $m=1-\\frac{\\delta}{T}$ 极易写反成 $\\frac{\\delta}{T}$！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "孙教材 Ch01–Ch09 角落考点",
+        "pdfPage": 1,
+        "itemRef": "防雷 6–15 综合公式"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier2_7_11",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-c-01",
+      "kind": "conclusion",
+      "examWeight": "core",
+      "section": "二、冷门突袭规律与校正对比速查表",
+      "title": "2021–2026 无计算器冷门命题规律总复盘 & 串联超前/滞后校正速查表",
+      "summary": "2021 禁用计算器以来，浙大 845 每年稳定投放 **20–35 分** 考纲内冷门题，遵循四大密码：**① 教材定理轮动补位**（2024 PBH → 2025 对偶 → 2026 串联组合）；**② 连续→离散镜像迁移**；**③ 反直觉精细化定义**；**④ 考纲欠账条款补考**（超前滞后校正、非线性线性化、最少拍）。",
+      "tables": [
+        {
+          "caption": "表 E4-1　2021–2026 无计算器真题冷门突袭复盘与 2027 轮动预测",
+          "headers": [
+            "年份",
+            "当年实锤冷门题（考纲内）",
+            "背后命题密码",
+            "2027 下一棒头号候选"
+          ],
+          "rows": [
+            [
+              "2021",
+              "连续李氏方程、劳斯首列零元、左移劳斯判 $|z|<\\mathrm{e}^{-1}$",
+              "代数结构优先、弱化小数",
+              "离散李氏方程 $\\boldsymbol{G}^T\\boldsymbol{P}\\boldsymbol{G}-\\boldsymbol{P}=-\\boldsymbol{Q}$"
+            ],
+            [
+              "2022",
+              "严格证 LTI（采样时变）、病理采样 $T$、示波器李萨如、离散连续 $y(t)$",
+              "教材边角 + 物理实测桥梁",
+              "闭环敏感度 $S_G^T,S_H^T$、工作点线性化"
+            ],
+            [
+              "2023",
+              "斐波那契 Z 变换、严证临界阻尼更快、圆弧根轨迹证明、离散状态图",
+              "经典结论从零解析证明",
+              "分离定理矩阵证明、状态反馈不改能控证明"
+            ],
+            [
+              "2024",
+              "阶跃判反馈极性、状态阵根轨迹、PBH 证明、零极对消、现推 $x=e^3$ 描述函数",
+              "定理证明 + 跨章拼接",
+              "并联/反馈组合能控能观、卡尔曼最小实现"
+            ],
+            [
+              "2025",
+              "四连写采样变换、四阶能观直读、对偶证明、实对称谱分解降阶",
+              "定理证明接力 + 线代巧用",
+              "离散预测/现时观测器 + 无差拍状态反馈"
+            ],
+            [
+              "2026",
+              "加零点精确比 $T_s$、双侧实参根轨迹、串联能控能观、复描述函数",
+              "打破背口诀、回归精确定义",
+              "最少拍有/无波纹、无计算器超前校正、$P_R>0$ 极限环"
+            ]
+          ]
+        },
+        {
+          "caption": "表 E4-2　串联超前校正 vs 串联滞后校正 5 维度对比（考纲(6) 简答/选型必背）",
+          "headers": [
+            "对比维度",
+            "串联超前校正（近似 PD）",
+            "串联滞后校正（近似 PI）"
+          ],
+          "rows": [
+            [
+              "核心机理",
+              "在 $\\omega_c$ 附近提供正相角超前",
+              "衰减中高频幅值，左移 $\\omega_c$ 利用原低频大相角裕度"
+            ],
+            [
+              "带宽与速度",
+              "增大 $\\omega_c$，响应**变快**（$t_s$ 缩短）",
+              "减小 $\\omega_c$，响应**变慢**（$t_s$ 变长）"
+            ],
+            [
+              "稳态精度",
+              "几乎不变（需额外提增益补直流衰减）",
+              "大幅提高低频增益，**稳态误差显著减小**"
+            ],
+            [
+              "抗高频噪声",
+              "**变差**（放大高频测量噪声）",
+              "**变好**（衰减高频噪声）"
+            ],
+            [
+              "禁忌场景",
+              "原系统 $\\omega_c$ 附近相角跌落极陡（大纯滞后）或噪声大时不宜",
+              "对快速性/带宽要求极高或低频相角裕度本身不足时不宜"
+            ]
+          ]
+        }
+      ],
+      "conditions": "若题目同时要求「高稳态精度 + 快响应速度 + 足够相角裕度」，应选用**超前-滞后复合校正**（滞后段保稳态精度、超前段保动态快速性）。",
+      "pitfalls": "简答题只答「超前变快、滞后变慢」容易丢一半分，务必把**高频噪声、稳态精度、适用禁忌**一并写全！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2021–2026 真题 × 考纲(6)",
+        "pdfPage": 1,
+        "itemRef": "冷门命题规律与校正对比"
+      },
+      "verification": {
+        "method": "checked",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-c-02",
+      "kind": "conclusion",
+      "examWeight": "core",
+      "section": "二、连续 vs 离散核心异同 & 假冷门减法清单",
+      "title": "防雷 11 必背：连续与离散系统 5 大核心异同 & 2027 考纲明确不考项（果断做减法）",
+      "summary": "2027 考纲第 (7) 条明确要求「明白离散系统与连续系统在概念上与分析方法上的异同」，极易出 10 分综合问答；同时牢记 3 项考纲已删减的「假冷门」，最后冲刺绝不浪费时间。",
+      "tables": [
+        {
+          "caption": "表 E4-3　连续时间系统 vs 离散时间系统 5 大异同速背表",
+          "headers": [
+            "维度",
+            "连续时间系统（$s$ 平面）",
+            "离散时间系统（$z$ 平面，$z=\\mathrm{e}^{sT}$）"
+          ],
+          "rows": [
+            [
+              "时不变性与混叠",
+              "LTI 系统无采样混叠",
+              "采样开关使系统变为**线性时变**；须满足香农定理 $\\omega_s>2\\omega_{\\max}$ 防混叠"
+            ],
+            [
+              "稳定域与等指标线",
+              "左半平面 $\\operatorname{Re}(s)<0$；等 $t_s$ 为竖直线、等 $\\zeta$ 为射线",
+              "单位圆内 $|z|<1$；等 $t_s$ 为同心圆 $r=\\mathrm{e}^{-\\sigma_0 T}$、等 $\\omega$ 为射线、等 $\\zeta$ 为心形对数螺线"
+            ],
+            [
+              "采样周期影响",
+              "无采样周期概念，一二阶正系数恒稳",
+              "采样 + ZOH 引入约 $-\\frac{\\omega T}{2}$ 相位滞后，**$T$ 过大可使原本稳定对象失稳**"
+            ],
+            [
+              "稳态误差系数",
+              "$K_p=G(0),\\;K_v=\\lim sG(s),\\;K_a=\\lim s^2G(s)$",
+              "$K_p=G(1),\\;K_v=\\frac{1}{T}\\lim(z-1)G(z),\\;K_a=\\frac{1}{T^2}\\lim(z-1)^2G(z)$"
+            ],
+            [
+              "有限拍调节能力",
+              "连续线性系统无法有限时间精确归零",
+              "离散系统可通过原点全极点（无差拍/最少拍）在有限拍内精确到达稳态"
+            ]
+          ]
+        },
+        {
+          "caption": "表 E4-4　2027 考纲明确不考的「假冷门」（考前 18 天放心跳过）",
+          "headers": [
+            "教材章节",
+            "不考模块",
+            "处理策略"
+          ],
+          "rows": [
+            [
+              "Ch09 非线性",
+              "相平面法（等倾线、奇点图绘制、时间计算）",
+              "2027 考纲明确仅要求描述函数法与李雅普诺夫法，直接跳过"
+            ],
+            [
+              "Ch08 现控",
+              "最优控制 LQR / 代数黎卡提方程 & 内模控制",
+              "大纲未列入，不做题"
+            ],
+            [
+              "Ch06 频域",
+              "多轮繁琐对数查表频域试凑校正",
+              "无计算器不具备考察条件，只需掌握一步解析超前法与定性对比"
+            ]
+          ]
+        }
+      ],
+      "conditions": "离散系统稳态误差分析仍须先校验闭环极点全部位于 $|z|<1$ 内（终值定理前提）。",
+      "pitfalls": "注意：**「离散采样开关破坏时不变性」**在 2022-T2 已考过原题，务必记牢采样器本质上是周期时变环节！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲(7) × 孙教材 Ch07",
+        "pdfPage": 1,
+        "itemRef": "连续离散异同与考纲减法"
+      },
+      "verification": {
+        "method": "checked",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-01",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 1 极高危冷门精配例题（防雷例 1–6）",
+      "title": "【防雷例 1】【防雷 1】离散无差拍状态反馈 + 预测观测器 vs 现时观测器全设计",
+      "problem": "已知双积分对象经 ZOH（$T=1\\,\\text{s}$）离散化后的状态空间模型为：$\\boldsymbol{x}(k+1)=\\begin{pmatrix}1 & 1\\\\ 0 & 1\\end{pmatrix}\\boldsymbol{x}(k)+\\begin{pmatrix}0.5\\\\ 1\\end{pmatrix}u(k)$，$y(k)=\\begin{pmatrix}1 & 0\\end{pmatrix}\\boldsymbol{x}(k)$。（1）设计无差拍状态反馈 $u(k)=-\\boldsymbol{K}\\boldsymbol{x}(k)$ 使闭环极点全位于原点；（2）设计极点全在原点的**全维预测观测器**增益 $\\boldsymbol{L}$；（3）设计极点全在原点的**全维现时观测器**增益 $\\boldsymbol{L}_c$ 并写出更新方程。",
+      "steps": [
+        {
+          "stepTitle": "第一步：验能控性并求无差拍状态反馈 $\\boldsymbol{K}$",
+          "detail": "$\\boldsymbol{Q}_c=[\\boldsymbol{H},\\;\\boldsymbol{G}\\boldsymbol{H}]=\\begin{pmatrix}0.5 & 1.5\\\\ 1 & 1\\end{pmatrix}$，$\\det\\boldsymbol{Q}_c=-1\\ne 0$，完全能控。设 $\\boldsymbol{K}=[k_1,\\;k_2]$，则 $\\boldsymbol{G}-\\boldsymbol{H}\\boldsymbol{K}=\\begin{pmatrix}1-0.5k_1 & 1-0.5k_2\\\\ -k_1 & 1-k_2\\end{pmatrix}$。展开特征式：$\\det(z\\boldsymbol{I}-\\boldsymbol{G}+\\boldsymbol{H}\\boldsymbol{K})=z^2+(0.5k_1+k_2-2)z+(1+0.5k_1-k_2)$。对照无差拍目标 $\\Delta^*(z)=z^2$ 得 $\\begin{cases}0.5k_1+k_2=2\\\\ 0.5k_1-k_2=-1\\end{cases}$，解得 $k_1=1,\\;k_2=1.5$，即 $\\boldsymbol{K}=[1,\\;1.5]$（验算：$(\\boldsymbol{G}-\\boldsymbol{H}\\boldsymbol{K})^2=\\boldsymbol{O}$，任意初态 2 拍精确归零！）。"
+        },
+        {
+          "stepTitle": "第二步：验能观性并求全维预测观测器 $\\boldsymbol{L}$",
+          "detail": "$\\boldsymbol{Q}_o=\\begin{pmatrix}\\boldsymbol{C}\\\\ \\boldsymbol{C}\\boldsymbol{G}\\end{pmatrix}=\\begin{pmatrix}1 & 0\\\\ 1 & 1\\end{pmatrix}$，满秩能观。设 $\\boldsymbol{L}=\\begin{pmatrix}l_1\\\\ l_2\\end{pmatrix}$，误差阵 $\\boldsymbol{G}-\\boldsymbol{L}\\boldsymbol{C}=\\begin{pmatrix}1-l_1 & 1\\\\ -l_2 & 1\\end{pmatrix}$，特征式 $z^2+(l_1-2)z+(1-l_1+l_2)=z^2$，立得 $l_1=2,\\;l_2=1$，即 $\\boldsymbol{L}=\\begin{pmatrix}2\\\\ 1\\end{pmatrix}$。"
+        },
+        {
+          "stepTitle": "第三步：把 $\\boldsymbol{C}$ 整体替换为 $\\boldsymbol{C}\\boldsymbol{G}$ 秒杀全维现时观测器 $\\boldsymbol{L}_c$",
+          "detail": "先算 $\\boldsymbol{C}\\boldsymbol{G}=\\begin{pmatrix}1 & 1\\end{pmatrix}$，验 $\\operatorname{rank}\\begin{pmatrix}\\boldsymbol{C}\\boldsymbol{G}\\\\ \\boldsymbol{C}\\boldsymbol{G}^2\\end{pmatrix}=\\operatorname{rank}\\begin{pmatrix}1 & 1\\\\ 1 & 2\\end{pmatrix}=2$ 能观。设 $\\boldsymbol{L}_c=\\begin{pmatrix}l_{c1}\\\\ l_{c2}\\end{pmatrix}$，现时观测器误差阵 $\\boldsymbol{G}-\\boldsymbol{L}_c\\boldsymbol{C}\\boldsymbol{G}=\\begin{pmatrix}1-l_{c1} & 1-l_{c1}\\\\ -l_{c2} & 1-l_{c2}\\end{pmatrix}$，特征式 $z^2+(l_{c1}+l_{c2}-2)z+(1-l_{c1})=z^2$，解得 $l_{c1}=1,\\;l_{c2}=1$，即 $\\boldsymbol{L}_c=\\begin{pmatrix}1\\\\ 1\\end{pmatrix}$！更新方程为 $\\bar{\\boldsymbol{x}}(k+1)=\\boldsymbol{G}\\hat{\\boldsymbol{x}}(k)+\\boldsymbol{H}u(k)$，$\\hat{\\boldsymbol{x}}(k+1)=\\bar{\\boldsymbol{x}}(k+1)+\\begin{pmatrix}1\\\\ 1\\end{pmatrix}\\big(y(k+1)-\\bar{x}_1(k+1)\\big)$（仅需 1 拍 $\\hat{x}_1$ 即锁定真值，2 拍全态零误差！）。"
+        }
+      ],
+      "finalAnswer": "(1) $\\boldsymbol{K}=[1,\\;1.5]$；(2) 预测型 $\\boldsymbol{L}=\\begin{pmatrix}2\\\\ 1\\end{pmatrix}$；(3) 现时型 $\\boldsymbol{L}_c=\\begin{pmatrix}1\\\\ 1\\end{pmatrix}$。",
+      "comment": "一道题打通防雷 1 全部考法！考场见到「现时观测器」切勿慌张，牢记误差阵是 $\\boldsymbol{G}-\\boldsymbol{L}_c\\boldsymbol{C}\\boldsymbol{G}$（把 $\\boldsymbol{C}$ 换 $\\boldsymbol{C}\\boldsymbol{G}$），算完后 3 秒用迹 $\\operatorname{tr}=0$ 和行列式 $=0$ 验证！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 1（对应 防雷 1）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier1_1_3",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-02",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 1 极高危冷门精配例题（防雷例 1–6）",
+      "title": "【防雷例 2】【防雷 2】状态空间三大高频证明：分离定理、状态反馈不改能控性与并联失控反例",
+      "problem": "设 SISO 线性定常系统 $\\dot{\\boldsymbol{x}}=\\boldsymbol{A}\\boldsymbol{x}+\\boldsymbol{B}u,\\;y=\\boldsymbol{C}\\boldsymbol{x}$ 完全能控且能观。（1）引入全维状态观测器 $\\dot{\\hat{\\boldsymbol{x}}}=(\\boldsymbol{A}-\\boldsymbol{L}\\boldsymbol{C})\\hat{\\boldsymbol{x}}+\\boldsymbol{B}u+\\boldsymbol{L}y$ 及反馈律 $u=v-\\boldsymbol{K}\\hat{\\boldsymbol{x}}$，证明分离定理（闭环极点彻底分离且从 $v$ 到 $y$ 的传递函数不受观测器影响）；（2）用 PBH 秩判据证明状态反馈不改变系统能控性；（3）构造两个完全能控的一阶子系统，说明它们并联后为何会失去能控性。",
+      "steps": [
+        {
+          "stepTitle": "第一步：取状态 $[\\boldsymbol{x}^T,\\;\\boldsymbol{e}^T]^T$ 证分离定理",
+          "detail": "定义观测误差 $\\boldsymbol{e}=\\boldsymbol{x}-\\hat{\\boldsymbol{x}}$，则 $\\dot{\\boldsymbol{e}}=(\\boldsymbol{A}-\\boldsymbol{L}\\boldsymbol{C})\\boldsymbol{e}$。将 $u=v-\\boldsymbol{K}(\\boldsymbol{x}-\\boldsymbol{e})$ 代入原方程，合成 $2n$ 阶分块上三角系统：$$\\begin{pmatrix}\\dot{\\boldsymbol{x}}\\\\ \\dot{\\boldsymbol{e}}\\end{pmatrix}=\\begin{pmatrix}\\boldsymbol{A}-\\boldsymbol{B}\\boldsymbol{K} & \\boldsymbol{B}\\boldsymbol{K}\\\\ \\boldsymbol{O} & \\boldsymbol{A}-\\boldsymbol{L}\\boldsymbol{C}\\end{pmatrix}\\begin{pmatrix}\\boldsymbol{x}\\\\ \\boldsymbol{e}\\end{pmatrix}+\\begin{pmatrix}\\boldsymbol{B}\\\\ \\boldsymbol{O}\\end{pmatrix}v,\\qquad y=\\begin{pmatrix}\\boldsymbol{C} & \\boldsymbol{O}\\end{pmatrix}\\begin{pmatrix}\\boldsymbol{x}\\\\ \\boldsymbol{e}\\end{pmatrix}$$分块上三角阵特征式直接分解为 $\\det(s\\boldsymbol{I}-\\boldsymbol{A}+\\boldsymbol{B}\\boldsymbol{K})\\det(s\\boldsymbol{I}-\\boldsymbol{A}+\\boldsymbol{L}\\boldsymbol{C})=0$（极点彻底分离！）。又因 $v$ 对 $\\boldsymbol{e}$ 的输入块为 $\\boldsymbol{O}$，在零初值下 $\\boldsymbol{E}(s)=\\mathbf{0}$，闭环传递函数 $G_{\\text{cl}}(s)=\\begin{pmatrix}\\boldsymbol{C} & \\boldsymbol{O}\\end{pmatrix}\\begin{pmatrix}(s\\boldsymbol{I}-\\boldsymbol{A}+\\boldsymbol{B}\\boldsymbol{K})^{-1} & *\\\\ \\boldsymbol{O} & (s\\boldsymbol{I}-\\boldsymbol{A}+\\boldsymbol{L}\\boldsymbol{C})^{-1}\\end{pmatrix}\\begin{pmatrix}\\boldsymbol{B}\\\\ \\boldsymbol{O}\\end{pmatrix}=\\boldsymbol{C}(s\\boldsymbol{I}-\\boldsymbol{A}+\\boldsymbol{B}\\boldsymbol{K})^{-1}\\boldsymbol{B}$，与无观测器时完全相同！"
+        },
+        {
+          "stepTitle": "第二步：PBH 秩判据 3 行证状态反馈不改变能控性",
+          "detail": "对任意复数 $s\\in\\mathbb{C}$，做初等列分块分解：$$[s\\boldsymbol{I}-(\\boldsymbol{A}-\\boldsymbol{B}\\boldsymbol{K}),\\;\\boldsymbol{B}]=[s\\boldsymbol{I}-\\boldsymbol{A},\\;\\boldsymbol{B}]\\begin{pmatrix}\\boldsymbol{I} & \\boldsymbol{O}\\\\ \\boldsymbol{K} & \\boldsymbol{I}\\end{pmatrix}$$因右乘矩阵 $\\begin{pmatrix}\\boldsymbol{I} & \\boldsymbol{O}\\\\ \\boldsymbol{K} & \\boldsymbol{I}\\end{pmatrix}$ 行列式恒为 $1$（满秩可逆），故对一切 $s\\in\\mathbb{C}$ 恒有 $\\operatorname{rank}[s\\boldsymbol{I}-\\boldsymbol{A}+\\boldsymbol{B}\\boldsymbol{K},\\;\\boldsymbol{B}]=\\operatorname{rank}[s\\boldsymbol{I}-\\boldsymbol{A},\\;\\boldsymbol{B}]$，由 PBH 判据知能控性完全不变！"
+        },
+        {
+          "stepTitle": "第三步：构造并联失控极简反例并给出一般充要判据",
+          "detail": "取两一阶能控子系统 $\\Sigma_1:\\;\\dot{x}_1=-x_1+u$ 与 $\\Sigma_2:\\;\\dot{x}_2=-x_2+2u$，并联后 $\\boldsymbol{A}_p=\\begin{pmatrix}-1 & 0\\\\ 0 & -1\\end{pmatrix},\\;\\boldsymbol{B}_p=\\begin{pmatrix}1\\\\ 2\\end{pmatrix}$。两子系统共享公共极点 $\\lambda=-1$，检验 PBH 矩阵 $\\operatorname{rank}[\\lambda\\boldsymbol{I}-\\boldsymbol{A}_p,\\;\\boldsymbol{B}_p]=\\operatorname{rank}\\begin{pmatrix}0 & 0 & 1\\\\ 0 & 0 & 2\\end{pmatrix}=1<2$（且 $\\boldsymbol{Q}_c=\\begin{pmatrix}1 & -1\\\\ 2 & -2\\end{pmatrix}$ 秩为 $1$），故并联系统**不能控**！一般结论：并联各子系统均能控是必要条件；若各子系统无公共极点则必能控；有公共极点时须用 PBH 判该极点对应输入行是否线性无关。"
+        }
+      ],
+      "finalAnswer": "(1)(2) 严格证毕；(3) 公共极点 $\\lambda=-1$ 下 $\\Sigma_1,\\Sigma_2$ 并联失去能控性（$\\operatorname{rank}\\boldsymbol{Q}_c=1<2$）。",
+      "comment": "紧接 2024 PBH、2025 对偶、2026 串联能控能观，这三小问是 2027 第 8 章证明大题的头号候选！每步 3–5 行全满分逻辑。",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 2（对应 防雷 2）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier1_1_3",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-03",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 1 极高危冷门精配例题（防雷例 1–6）",
+      "title": "【防雷例 3】【防雷 3】最少拍有波纹 vs 无波纹数字控制器 $D(z)$ 设计与控制量对比",
+      "problem": "已知单位负反馈离散系统的广义被控对象（含 ZOH）脉冲传递函数为 $G(z)=\\dfrac{z^{-1}(1+0.5z^{-1})}{(1-z^{-1})(1-0.5z^{-1})}$，输入为单位阶跃信号 $R(z)=\\dfrac{1}{1-z^{-1}}$。（1）设计**最少拍有波纹**数字控制器 $D_1(z)$ 并求输出响应 $y(k)$ 与控制量 $U_1(z)$；（2）设计**最少拍无波纹**数字控制器 $D_2(z)$，说明为何需增加 1 拍并验证 $u_2(k)$ 有限拍后恒定。",
+      "steps": [
+        {
+          "stepTitle": "第一步：先查 $G(z)$ 的滞后阶数与零极点位置",
+          "detail": "$G(z)$ 纯滞后 $d=1$；有限零点 $z=-0.5$（位于**单位圆内**！）；极点 $z=1$ 与 $z=0.5$（无单位圆外不稳定极点）。故 $B_-(z)=1,\\;A_-(z)=1$，输入为阶跃 $m=1$。"
+        },
+        {
+          "stepTitle": "第二步：设计最少拍有波纹 $D_1(z)$（仅吸纯滞后 $z^{-1}$）",
+          "detail": "有波纹设计无需吸收圆内零点 $1+0.5z^{-1}$，直接取最小阶数 $\\Phi_1(z)=z^{-1}$，$\\Phi_{e1}(z)=1-z^{-1}$（满足含 $(1-z^{-1})^1$，仅 1 拍即达稳态 $y(1)=y(2)=\\dots=1$！）。反求控制器：$$D_1(z)=\\frac{1}{G(z)}\\cdot\\frac{\\Phi_1(z)}{1-\\Phi_1(z)}=\\frac{(1-z^{-1})(1-0.5z^{-1})}{z^{-1}(1+0.5z^{-1})}\\cdot\\frac{z^{-1}}{1-z^{-1}}=\\frac{1-0.5z^{-1}}{1+0.5z^{-1}}$$此时控制量 $U_1(z)=D_1(z)\\Phi_{e1}(z)R(z)=\\frac{1-0.5z^{-1}}{1+0.5z^{-1}}=1-z^{-1}+0.5z^{-2}-0.25z^{-3}+\\dots$，因含负实极点 $z=-0.5$，$u_1(k)$ 呈衰减正负交替振荡（采样点间产生**波纹**！）。"
+        },
+        {
+          "stepTitle": "第三步：设计最少拍无波纹 $D_2(z)$（强制吸收圆内零点 $1+0.5z^{-1}$）",
+          "detail": "为消除 $U(z)$ 分母中的 $1+0.5z^{-1}$，必须令 $\\Phi_2(z)$ 吸收 $G(z)$ 的全部有限零点，设 $\\Phi_2(z)=c z^{-1}(1+0.5z^{-1})$。由阶跃无静差条件 $\\Phi_2(1)=1\\implies 1.5c=1\\implies c=\\frac{2}{3}$，故：$$\\Phi_2(z)=\\frac{2}{3}z^{-1}+\\frac{1}{3}z^{-2},\\qquad \\Phi_{e2}(z)=1-\\Phi_2(z)=(1-z^{-1})\\left(1+\\frac{1}{3}z^{-1}\\right)$$此时调节拍数增至 2 拍（$y(1)=\\frac{2}{3},\\;y(2)=y(3)=\\dots=1$），反求控制器：$$D_2(z)=\\frac{(1-z^{-1})(1-0.5z^{-1})}{z^{-1}(1+0.5z^{-1})}\\cdot\\frac{\\frac{2}{3}z^{-1}(1+0.5z^{-1})}{(1-z^{-1})(1+\\frac{1}{3}z^{-1})}=\\frac{\\frac{2}{3}(1-0.5z^{-1})}{1+\\frac{1}{3}z^{-1}}$$检验控制量：$U_2(z)=\\frac{\\Phi_2(z)}{G(z)}R(z)=\\frac{2}{3}(1-0.5z^{-1})=\\frac{2}{3}-\\frac{1}{3}z^{-1}$，为有限长多项式（$u_2(0)=\\frac{2}{3},\\;u_2(1)=-\\frac{1}{3},\\;u_2(k)\\equiv 0\\;(k\\ge 2)$），彻底消除采样点间波纹！"
+        }
+      ],
+      "finalAnswer": "(1) 有波纹：$D_1(z)=\\dfrac{1-0.5z^{-1}}{1+0.5z^{-1}}$（1 拍，$u_1(k)$ 振荡）；(2) 无波纹：$D_2(z)=\\dfrac{\\frac{2}{3}(1-0.5z^{-1})}{1+\\frac{1}{3}z^{-1}}$（2 拍，$u_2(k)$ 两拍归零彻底无波纹）。",
+      "comment": "对比极清晰：有波纹只吸圆外/圆上零点，无波纹连圆内零点 $1+0.5z^{-1}$ 一并吸收！最后一定要像第三步那样显式验算 $U_2(z)$ 为有限多项式，阅卷老师一眼给满分。",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 3（对应 防雷 3）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier1_1_3",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-04",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 1 极高危冷门精配例题（防雷例 1–6）",
+      "title": "【防雷例 4】【防雷 4】无计算器一步解析设计串联超前校正网络 $G_c(s)$",
+      "problem": "已知单位负反馈原系统开环传函 $G_0(s)=\\dfrac{10}{s(s+3)}$，拟串联超前校正网络 $G_c(s)=\\dfrac{1+aTs}{1+Ts}\\;(a>1)$。设计要求：使 $G_c(s)$ 提供的最大超前角满足 $\\sin\\varphi_m=0.6$（即 $\\varphi_m\\approx 36.9^\\circ$），且令校正后系统的剪切频率恰好等于超前网络最大相角频率 $\\omega_c'=\\omega_m$。（1）求参数 $a,\\;\\omega_m,\\;T$ 及 $G_c(s)$；（2）比较校正前后的相角裕度变化并简述超前校正对带宽与抗噪声的影响。",
+      "steps": [
+        {
+          "stepTitle": "第一步：由 $\\sin\\varphi_m=0.6$ 一步定出分度系数 $a$",
+          "detail": "套黄金解析公式：$$a=\\frac{1+\\sin\\varphi_m}{1-\\sin\\varphi_m}=\\frac{1+0.6}{1-0.6}=\\frac{1.6}{0.4}=4,\\qquad \\sqrt{a}=2$$"
+        },
+        {
+          "stepTitle": "第二步：令 $|G_0(\\mathrm{j}\\omega_m)|=\\frac{1}{\\sqrt{a}}$ 精确解出整数剪切频率 $\\omega_m$",
+          "detail": "校正后在 $\\omega_c'=\\omega_m$ 处须满足 $|G_c(\\mathrm{j}\\omega_m)G_0(\\mathrm{j}\\omega_m)|=\\sqrt{a}\\,|G_0(\\mathrm{j}\\omega_m)|=1$，即：$$|G_0(\\mathrm{j}\\omega_m)|=\\frac{10}{\\omega_m\\sqrt{\\omega_m^2+9}}=\\frac{1}{2}\\implies \\omega_m\\sqrt{\\omega_m^2+9}=20$$利用勾股数 $(3,4,5)$ 一眼秒解 $\\omega_m=4\\,\\text{rad/s}$（$4\\times\\sqrt{16+9}=20$，零计算器精确整数！）。"
+        },
+        {
+          "stepTitle": "第三步：求 $T$、$G_c(s)$ 及校正后相角裕度 $\\gamma'$",
+          "detail": "$T=\\dfrac{1}{\\omega_m\\sqrt{a}}=\\dfrac{1}{4\\times 2}=\\dfrac{1}{8}=0.125\\,\\text{s}$，$aT=0.5\\,\\text{s}$，故 $G_c(s)=\\dfrac{1+0.5s}{1+0.125s}=\\dfrac{4(s+2)}{s+8}$。校正后剪切频率 $\\omega_c'=4$ 处的相角裕度：$$\\gamma'=180^\\circ+\\angle G_0(\\mathrm{j}4)+\\varphi_m=180^\\circ-90^\\circ-\\arctan\\!\\left(\\frac{4}{3}\\right)+\\arcsin(0.6)\\approx 90^\\circ-53.1^\\circ+36.9^\\circ=73.8^\\circ$$（原系统未校正时 $|G_0(\\mathrm{j}\\omega_c)|=1\\implies \\omega_c\\approx 2.55$，$\\gamma_0=90^\\circ-\\arctan(2.55/3)\\approx 49.6^\\circ$；超前校正显著提高了相角裕度并拓宽了带宽 $\\omega_c:2.55\\to 4$，动态响应加快，但代价是高频幅值抬升 $+20\\lg 4\\approx 12\\,\\text{dB}$，抗高频噪声能力变差）。"
+        }
+      ],
+      "finalAnswer": "(1) $a=4,\\;\\omega_m=4\\,\\text{rad/s},\\;T=0.125\\,\\text{s},\\;G_c(s)=\\dfrac{1+0.5s}{1+0.125s}$；(2) $\\gamma'=90^\\circ-\\arctan\\frac{4}{3}+\\arcsin 0.6\\approx 73.8^\\circ$（带宽展宽、响应变快、抗高频噪声变差）。",
+      "comment": "浙大在无计算器条件下考超前校正，几乎一定会凑 $a=3$（$30^\\circ$）或 $a=4$（$3$-$4$-$5$ 三角形）这种精确整数，务必把 $a=\\frac{1+\\sin\\varphi_m}{1-\\sin\\varphi_m}$、$|G_0(\\mathrm{j}\\omega_m)|=\\frac{1}{\\sqrt{a}}$、$T=\\frac{1}{\\omega_m\\sqrt{a}}$ 三步背熟！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 4（对应 防雷 4）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier1_4_6",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-05",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 1 极高危冷门精配例题（防雷例 1–6）",
+      "title": "【防雷例 5】【防雷 5】非最小相位全通环节辨别与 $P_R=1$ 广义 Nyquist 条件稳定判别",
+      "problem": "（1）比较 $G_1(s)=\\dfrac{1-s}{1+s}$ 与 $G_2(s)=1$ 的 Bode 幅频与相频特性，说明为何不能仅凭对数幅频图认定系统为最小相位；（2）已知开环不稳定单位负反馈系统 $G(s)=\\dfrac{K(s+1)}{s(s-1)}\\;(K>0)$，用**广义 Nyquist 判据**确定闭环稳定的 $K$ 范围，并用劳斯判据核验。",
+      "steps": [
+        {
+          "stepTitle": "第一步：辨析非最小相位全通环节 $G_1(s)=\\frac{1-s}{1+s}$",
+          "detail": "$|G_1(\\mathrm{j}\\omega)|=\\dfrac{\\sqrt{1+\\omega^2}}{\\sqrt{1+\\omega^2}}\\equiv 1$（$L_1(\\omega)\\equiv 0\\,\\text{dB}$，与 $G_2(s)=1$ 幅频完全相同！）；但相频 $\\angle G_1(\\mathrm{j}\\omega)=-2\\arctan\\omega$（随 $\\omega:0\\to\\infty$ 从 $0^\\circ$ 单调滞后至 $-180^\\circ$，而非 $0^\\circ$）。因此，题目未声明「最小相位」时，仅靠幅频斜率无法唯一确定传函，必须对照相频曲线检查是否存在右半平面零/极点或纯滞后！"
+        },
+        {
+          "stepTitle": "第二步：化简 $G(\\mathrm{j}\\omega)$ 并画完整广义 Nyquist 轨迹（含无穷大半圆！）",
+          "detail": "开环极点为 $s=0$ 与 $s=+1$，故右半平面极点数 $P_R=1$。算频率特性：$$G(\\mathrm{j}\\omega)=\\frac{K(1+\\mathrm{j}\\omega)}{\\mathrm{j}\\omega(\\mathrm{j}\\omega-1)}=\\frac{K(1+\\mathrm{j}\\omega)}{-\\omega^2-\\mathrm{j}\\omega}=\\frac{-K\\big[2\\omega^2+\\mathrm{j}\\omega(\\omega^2-1)\\big]}{\\omega^2(\\omega^2+1)}$$关键点：① $\\omega\\to 0^+$ 时 $G(\\mathrm{j}\\omega)\\sim \\frac{K}{-\\mathrm{j}\\omega}=+\\mathrm{j}\\frac{K}{\\omega}$（虚轴正无穷，实部趋于 $-2K$）；② $\\omega=1$ 时虚部为 $0$，穿越负实轴于 $(-K,\\;0)$；③ $\\omega\\to+\\infty$ 时 $G(\\mathrm{j}\\omega)\\sim \\frac{K}{\\mathrm{j}\\omega}\\to 0$（沿负虚轴进入原点）。从 $\\omega=0^-$（$-\\mathrm{j}\\infty$）到 $\\omega=0^+$（$+\\mathrm{j}\\infty$）按**顺时针**补画 $180^\\circ$ 右侧无穷大半圆弧。"
+        },
+        {
+          "stepTitle": "第三步：用复角净增量严格数包围圈数 $N$ 并用劳斯核验",
+          "detail": "因 $P_R=1$，闭环稳定充要条件为 $Z_R=P_R-N=0\\iff N=+1$（逆时针包围 $(-1,0)$ 一圈）。分两区间核对向量 $1+G(\\mathrm{j}\\omega)$ 的辐角变化：① 当 **$-K<-1$（即 $K>1$）** 时，$(-1,0)$ 位于 $(-K,0)$ 右侧：$\\omega:0^+\\to 1\\to+\\infty$ 期间辐角由 $+90^\\circ\\to+180^\\circ\\to+360^\\circ$（逆时针转 $+270^\\circ$），对称两支合转 $+540^\\circ$，叠加顺时针无穷大半圆转 $-180^\\circ$，净转 $+360^\\circ\\implies N=+1\\implies Z_R=1-1=0$（**闭环稳定**！）；② 当 **$0<K<1$** 时，$(-1,0)$ 位于 $(-K,0)$ 左侧：$\\omega:0^+\\to+\\infty$ 辐角由 $+90^\\circ\\to 0^\\circ$（顺时针转 $-90^\\circ$），双支合转 $-180^\\circ$，叠加顺时针无穷大半圆 $-180^\\circ$，净转 $-360^\\circ\\implies N=-1\\implies Z_R=1-(-1)=2$（存在 2 个右半平面极点，不稳定！）。劳斯核验：闭环特征式 $s^2+(K-1)s+K=0$ 稳 $\\iff K>1$（$0<K<1$ 时确有 2 个右半平面极点），100% 吻合！"
+        }
+      ],
+      "finalAnswer": "(1) $G_1$ 与 $G_2$ 同幅（$0\\,\\text{dB}$）不同相（$-2\\arctan\\omega$ vs $0^\\circ$）；(2) 广义 Nyquist 要求 $N=P_R=1\\iff -K<-1\\iff K>1$（典型条件稳定：增益太小反而失稳！）。",
+      "comment": "无计算器防错神技：遇到 $P_R>0$ 的 Nyquist 题，数完圈数 $N$ 后**立刻用特征多项式劳斯判据 5 秒交叉验证**！只要两者给出的 $K$ 范围完全一致，就 100% 保证无穷大半圆方向和穿越正负号都没画错！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 5（对应 防雷 5）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier1_4_6",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-06",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 1 极高危冷门精配例题（防雷例 1–6）",
+      "title": "【防雷例 6】【防雷 6】离散李雅普诺夫代数方程求稳域 + 负半定 $\\dot{V}\\le 0$ 拉萨尔不变集严证",
+      "problem": "（1）用**离散李雅普诺夫代数方程** $\\boldsymbol{G}^T\\boldsymbol{P}\\boldsymbol{G}-\\boldsymbol{P}=-\\boldsymbol{I}$ 确定离散系统 $\\boldsymbol{x}(k+1)=\\begin{pmatrix}0 & 1\\\\ -a & 0\\end{pmatrix}\\boldsymbol{x}(k)$ 渐近稳定的实参数 $a$ 范围；（2）用李雅普诺夫直接法与**拉萨尔不变集定理**判别非线性系统 $\\dot{x}_1=x_2,\\;\\dot{x}_2=-x_1-x_1^3-x_2$ 在原点的稳定性。",
+      "steps": [
+        {
+          "stepTitle": "第一步：解离散李雅普诺夫方程 $\\boldsymbol{G}^T\\boldsymbol{P}\\boldsymbol{G}-\\boldsymbol{P}=-\\boldsymbol{I}$",
+          "detail": "设对称阵 $\\boldsymbol{P}=\\begin{pmatrix}p_{11} & p_{12}\\\\ p_{12} & p_{22}\\end{pmatrix}$。直接计算 $\\boldsymbol{G}^T\\boldsymbol{P}\\boldsymbol{G}=\\begin{pmatrix}0 & -a\\\\ 1 & 0\\end{pmatrix}\\begin{pmatrix}p_{11} & p_{12}\\\\ p_{12} & p_{22}\\end{pmatrix}\\begin{pmatrix}0 & 1\\\\ -a & 0\\end{pmatrix}=\\begin{pmatrix}a^2 p_{22} & -a p_{12}\\\\ -a p_{12} & p_{11}\\end{pmatrix}$。代入 $\\boldsymbol{G}^T\\boldsymbol{P}\\boldsymbol{G}-\\boldsymbol{P}=-\\boldsymbol{I}$ 得 3 个标量方程：$$\\begin{cases}a^2 p_{22}-p_{11}=-1\\\\ -(1+a)p_{12}=0\\\\ p_{11}-p_{22}=-1\\end{cases}$$当 $a^2\\ne 1$ 时唯一解为 $p_{12}=0,\\;p_{22}=\\dfrac{2}{1-a^2},\\;p_{11}=\\dfrac{1+a^2}{1-a^2}$。由 Sylvester 判据 $\\boldsymbol{P}>0\\iff p_{11}>0$ 且 $p_{11}p_{22}-p_{12}^2>0\\iff 1-a^2>0\\iff -1<a<1$！"
+        },
+        {
+          "stepTitle": "第二步：为非线性阻尼振子构造能量型 $V(\\boldsymbol{x})$",
+          "detail": "对 $\\dot{x}_1=x_2,\\;\\dot{x}_2=-x_1-x_1^3-x_2$，配动能 $+$ 弹性势能积分：$V(\\boldsymbol{x})=\\frac{1}{2}x_2^2+\\int_0^{x_1}(\\sigma+\\sigma^3)\\,\\mathrm{d}\\sigma=\\frac{1}{2}x_2^2+\\frac{1}{2}x_1^2+\\frac{1}{4}x_1^4$。显然 $V(\\boldsymbol{x})$ 全局正定且径向无界（$\\|\\boldsymbol{x}\\|\\to\\infty\\implies V\\to+\\infty$）。"
+        },
+        {
+          "stepTitle": "第三步：求 $\\dot{V}$ 发现仅负半定，用拉萨尔不变集补足渐近稳定证明",
+          "detail": "沿轨线求导：$\\dot{V}=x_2\\dot{x}_2+(x_1+x_1^3)\\dot{x}_1=x_2(-x_1-x_1^3-x_2)+(x_1+x_1^3)x_2=-x_2^2\\le 0$。注意 $\\dot{V}$ 与 $x_1$ 无关，只是**负半定**（不能直接套基础李氏渐近稳定定理！）。检查不变集 $\\dot{V}\\equiv 0$：$$\\dot{V}\\equiv 0\\implies x_2(t)\\equiv 0\\implies \\dot{x}_2(t)\\equiv 0\\;\\xrightarrow{\\text{代回第二方程}}\\;-x_1(t)-x_1^3(t)\\equiv 0\\implies x_1(t)\\equiv 0$$因 $\\dot{V}=0$ 集合内除原点 $\\boldsymbol{x}\\equiv\\mathbf{0}$ 外不含任何完整轨线，由**拉萨尔不变集定理**严格推出：原点是**大范围渐近稳定**的！"
+        }
+      ],
+      "finalAnswer": "(1) $-1<a<1$（对应 $\\boldsymbol{P}=\\operatorname{diag}\\!\\big(\\frac{1+a^2}{1-a^2},\\,\\frac{2}{1-a^2}\\big)>0$）；(2) 原点**大范围渐近稳定**（必须写出拉萨尔不变集验证步骤）。",
+      "comment": "两问都是第 9 章 2027 最热的压轴补位点！切记：算到 $\\dot{V}=-x_2^2\\le 0$ 时千万别草率写「仅李氏稳定」——必须把 $x_2\\equiv 0\\Rightarrow \\dot{x}_2\\equiv 0$ 代回原方程查不变集！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 6（对应 防雷 6）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier1_4_6",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-07",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 2 教材角落冷门精配例题（防雷例 7–12）",
+      "title": "【防雷例 7】【防雷 7】闭环敏感度函数 $S_G^T, S_H^T$ 推导与前向/反馈参数漂移对比",
+      "problem": "某负反馈控制系统前向通道 $G(s)=\\dfrac{10}{s+1}$，反馈通道传感器 $H(s)=1$。（1）推导闭环传函 $T(s)$ 对 $G(s)$ 与 $H(s)$ 的敏感度函数 $S_G^T(s)$ 和 $S_H^T(s)$；（2）计算直流（$s=0$）处的敏感度数值，并比较当 $G$ 或 $H$ 分别发生 $+10\\%$ 漂移时闭环稳态增益的相对变化（近似值与精确值），说明工程启示。",
+      "steps": [
+        {
+          "stepTitle": "第一步：由敏感度定义直接求偏导推导",
+          "detail": "闭环传函 $T=\\dfrac{G}{1+GH}$。求相对变化比：$$S_G^T=\\frac{\\partial T/T}{\\partial G/G}=\\frac{G}{T}\\cdot\\frac{(1+GH)-GH}{(1+GH)^2}=\\frac{1}{1+GH}=\\frac{s+1}{s+11}$$$$S_H^T=\\frac{\\partial T/T}{\\partial H/H}=\\frac{H}{T}\\cdot\\frac{-G^2}{(1+GH)^2}=\\frac{-GH}{1+GH}=\\frac{-10}{s+11}$$"
+        },
+        {
+          "stepTitle": "第二步：代 $s=0$ 量化对比 $+10\\%$ 漂移后果",
+          "detail": "在 $s=0$ 处，$T(0)=\\frac{10}{11}$，$S_G^T(0)=\\frac{1}{11}\\approx 0.091$，$S_H^T(0)=-\\frac{10}{11}\\approx -0.909$。① 若前向 $G$ 漂移 $+10\\%$（$10\\to 11$）：一阶近似 $\\frac{\\Delta T}{T}\\approx S_G^T(0)\\cdot 10\\%=+0.91\\%$（精确值 $\\frac{11/12-10/11}{10/11}=+0.83\\%$，漂移被负反馈压小了 11 倍！）；② 若反馈 $H$ 漂移 $+10\\%$（$1\\to 1.1$）：一阶近似 $\\frac{\\Delta T}{T}\\approx S_H^T(0)\\cdot 10\\%=-9.09\\%$（精确值 $\\frac{10/12-10/11}{10/11}=-8.33\\%$，几乎等比例直接传到输出！）。"
+        }
+      ],
+      "finalAnswer": "(1) $S_G^T(s)=\\dfrac{s+1}{s+11},\\;S_H^T(s)=\\dfrac{-10}{s+11}$；(2) $s=0$ 处为 $\\frac{1}{11}$ 与 $-\\frac{10}{11}$；工程启示：负反馈大幅抑制前向通道参数摄动，但**无法抑制反馈传感器误差**，故反馈测量元件必须高精度！",
+      "comment": "第 1 章 2022 已考前馈与 LTI 证明，敏感度函数是 Ch01 剩下的唯一硬核定量考点，5 分钟背熟白捡 10 分。",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 7（对应 防雷 7）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier2_7_11",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-08",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 2 教材角落冷门精配例题（防雷例 7–12）",
+      "title": "【防雷例 8】【防雷 8】液位储槽工作点泰勒线性化 + 二入二出 MIMO 前馈解耦设计",
+      "problem": "（1）某单容液位储槽满足非线性方程 $2\\dfrac{\\mathrm{d}H}{\\mathrm{d}t}=Q_i-4\\sqrt{H}$，在稳态入流量 $Q_{i0}=8$ 附近求平衡液位 $H_0$，并求线性化后的增量传递函数 $\\dfrac{\\Delta H(s)}{\\Delta Q_i(s)}$；（2）已知二入二出系统传递矩阵 $\\boldsymbol{G}(s)=\\begin{pmatrix}\\frac{1}{s+1} & \\frac{1}{s+2}\\\\ \\frac{2}{s+1} & \\frac{1}{s+1}\\end{pmatrix}$，在其输入端串联前馈解耦阵 $\\boldsymbol{D}(s)=\\begin{pmatrix}1 & D_{12}(s)\\\\ D_{21}(s) & 1\\end{pmatrix}$，求 $D_{12}(s),\\;D_{21}(s)$ 及解耦后的对角传递矩阵 $\\boldsymbol{W}(s)=\\boldsymbol{G}(s)\\boldsymbol{D}(s)$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：求稳态平衡点并做增量一阶泰勒展开",
+          "detail": "稳态时 $\\frac{\\mathrm{d}H}{\\mathrm{d}t}=0\\implies 4\\sqrt{H_0}=Q_{i0}=8\\implies H_0=4$。记非线性出流 $Q_o(H)=4\\sqrt{H}$，在 $H_0=4$ 处求导：$\\left.\\frac{\\mathrm{d}Q_o}{\\mathrm{d}H}\\right|_{H_0=4}=\\left.\\frac{2}{\\sqrt{H}}\\right|_{4}=1$。令 $H=H_0+\\Delta H,\\;Q_i=Q_{i0}+\\Delta Q_i$ 代入原方程，稳态常数项 $8-8=0$ 严格消去，得线性增量方程：$$2\\frac{\\mathrm{d}\\Delta H}{\\mathrm{d}t}+\\Delta H=\\Delta Q_i\\implies \\frac{\\Delta H(s)}{\\Delta Q_i(s)}=\\frac{1}{2s+1}$$"
+        },
+        {
+          "stepTitle": "第二步：令 $\\boldsymbol{G}(s)\\boldsymbol{D}(s)$ 非对角元恒为零秒解 MIMO 解耦器",
+          "detail": "计算乘积非对角元并令其为 $0$：$$\\begin{cases}(1,2)\\text{ 元：}\\;\\frac{1}{s+1}D_{12}(s)+\\frac{1}{s+2}=0\\implies D_{12}(s)=-\\dfrac{s+1}{s+2}\\\\ (2,1)\\text{ 元：}\\;\\frac{2}{s+1}+\\frac{1}{s+1}D_{21}(s)=0\\implies D_{21}(s)=-2\\end{cases}$$代入算两个对角通道：$W_{11}(s)=\\frac{1}{s+1}-\\frac{2}{s+2}=\\frac{-s}{(s+1)(s+2)}$，$W_{22}(s)=-\\frac{2}{s+2}+\\frac{1}{s+1}=\\frac{-s}{(s+1)(s+2)}$，故 $\\boldsymbol{W}(s)=\\operatorname{diag}\\!\\left(\\dfrac{-s}{(s+1)(s+2)},\\;\\dfrac{-s}{(s+1)(s+2)}\\right)$（两通道彻底解耦！）。"
+        }
+      ],
+      "finalAnswer": "(1) $H_0=4$，$\\dfrac{\\Delta H(s)}{\\Delta Q_i(s)}=\\dfrac{1}{2s+1}$；(2) $D_{12}(s)=-\\dfrac{s+1}{s+2},\\;D_{21}(s)=-2$，$\\boldsymbol{W}(s)=\\operatorname{diag}\\!\\left(\\dfrac{-s}{(s+1)(s+2)},\\;\\dfrac{-s}{(s+1)(s+2)}\\right)$。",
+      "comment": "线性化最易漏写的扣分点是「忘记交代增量变量 $\\Delta H=H-H_0$ 与平衡点常数项抵消」；MIMO 解耦直接令乘积非对角元为 $0$ 即可，记得最后检查解耦器物理可实现性（分子阶次 $\\le$ 分母阶次，本题均满足！）。",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 8（对应 防雷 8）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier2_7_11",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-09",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 2 教材角落冷门精配例题（防雷例 7–12）",
+      "title": "【防雷例 9】【防雷 9】右半平面零点「反向响应」精确解析 + 凯莱-哈密顿求重根矩阵 $\\mathrm{e}^{\\boldsymbol{A}t}$",
+      "problem": "（1）已知含右半平面零点的闭环系统 $\\Phi(s)=\\dfrac{2(1-s)}{(s+1)(s+2)}$，求单位阶跃响应 $y(t)$，证明其在 $t=0^+$ 出现反向响应（下冲）并求最大负向谷值 $y_{\\min}$；（2）用**凯莱-哈密顿定理**求含二重特征值矩阵 $\\boldsymbol{A}=\\begin{pmatrix}-1 & 1 & 0\\\\ 0 & -1 & 0\\\\ 0 & 0 & -2\\end{pmatrix}$ 的状态转移矩阵 $\\mathrm{e}^{\\boldsymbol{A}t}$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：求非最小相位系统阶跃响应与精确下冲谷值",
+          "detail": "部分分式展开：$Y(s)=\\dfrac{2(1-s)}{s(s+1)(s+2)}=\\dfrac{1}{s}-\\dfrac{4}{s+1}+\\dfrac{3}{s+2}$，反变换得：$$y(t)=1-4\\mathrm{e}^{-t}+3\\mathrm{e}^{-2t}\\;(t\\ge 0)$$验算初始斜率：$\\dot{y}(t)=4\\mathrm{e}^{-t}-6\\mathrm{e}^{-2t}\\implies \\dot{y}(0^+)=-2<0$，而稳态值 $y(\\infty)=1>0$，故输出先向**负方向下冲**再爬升！令 $\\dot{y}(t_v)=0\\implies 4\\mathrm{e}^{-t_v}=6\\mathrm{e}^{-2t_v}\\implies \\mathrm{e}^{-t_v}=\\frac{2}{3}\\;(t_v=\\ln\\frac{3}{2})$，代入得最大负向谷值 $y_{\\min}=1-4(\\frac{2}{3})+3(\\frac{4}{9})=-\\dfrac{1}{3}$！"
+        },
+        {
+          "stepTitle": "第二步：凯莱-哈密顿重根求导法算 $\\mathrm{e}^{\\boldsymbol{A}t}$",
+          "detail": "$\\boldsymbol{A}$ 的特征值为二重根 $\\lambda_{1,2}=-1$ 与单根 $\\lambda_3=-2$。设二次多项式 $r(\\lambda)=\\alpha_0+\\alpha_1\\lambda+\\alpha_2\\lambda^2$，在特征值处匹配 $f(\\lambda)=\\mathrm{e}^{\\lambda t}$（**二重根处须同时匹配一阶导数！**）：$$\\begin{cases}r(-1)=\\alpha_0-\\alpha_1+\\alpha_2=\\mathrm{e}^{-t}\\\\ r'(-1)=\\alpha_1-2\\alpha_2=t\\mathrm{e}^{-t}\\\\ r(-2)=\\alpha_0-2\\alpha_1+4\\alpha_2=\\mathrm{e}^{-2t}\\end{cases}$$由第一式减第三式得 $\\alpha_1-3\\alpha_2=\\mathrm{e}^{-t}-\\mathrm{e}^{-2t}$，再与第二式相减立得 $\\alpha_2=\\mathrm{e}^{-2t}+(t-1)\\mathrm{e}^{-t}$，回代得 $\\alpha_1=2\\mathrm{e}^{-2t}+(3t-2)\\mathrm{e}^{-t}$，$\\alpha_0=\\mathrm{e}^{-2t}+2t\\mathrm{e}^{-t}$。代入 $\\mathrm{e}^{\\boldsymbol{A}t}=\\alpha_0\\boldsymbol{I}+\\alpha_1\\boldsymbol{A}+\\alpha_2\\boldsymbol{A}^2$（利用 $\\boldsymbol{A}^2=\\begin{pmatrix}1 & -2 & 0\\\\ 0 & 1 & 0\\\\ 0 & 0 & 4\\end{pmatrix}$），精确化简得：$$\\mathrm{e}^{\\boldsymbol{A}t}=\\begin{pmatrix}\\mathrm{e}^{-t} & t\\mathrm{e}^{-t} & 0\\\\ 0 & \\mathrm{e}^{-t} & 0\\\\ 0 & 0 & \\mathrm{e}^{-2t}\\end{pmatrix}$$"
+        }
+      ],
+      "finalAnswer": "(1) $y(t)=1-4\\mathrm{e}^{-t}+3\\mathrm{e}^{-2t}$，反向谷值 $y_{\\min}=-\\dfrac{1}{3}$（在 $t_v=\\ln\\frac{3}{2}$ 处）；(2) $\\mathrm{e}^{\\boldsymbol{A}t}=\\begin{pmatrix}\\mathrm{e}^{-t} & t\\mathrm{e}^{-t} & 0\\\\ 0 & \\mathrm{e}^{-t} & 0\\\\ 0 & 0 & \\mathrm{e}^{-2t}\\end{pmatrix}$。",
+      "comment": "记住规律：闭环含**奇数个**右半平面实零点必出现初始反向响应（下冲）；凯莱-哈密顿算 $n$ 阶矩阵指数永远不用求 $(s\\boldsymbol{I}-\\boldsymbol{A})^{-1}$ 伴随阵，对重根只需多写一句 $r'(\\lambda_1)=t\\mathrm{e}^{\\lambda_1 t}$！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 9（对应 防雷 9）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier2_7_11",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-10",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 2 教材角落冷门精配例题（防雷例 7–12）",
+      "title": "【防雷例 10】【防雷 10】含二重极点的 $0^\\circ$ 正反馈根轨迹绘制与分离点归属辨别",
+      "problem": "已知单位**正反馈**控制系统开环传递函数为 $G(s)=\\dfrac{K^*}{s(s+2)^2}\\;(K^*>0)$，请严格应用 $0^\\circ$ 根轨迹推广法则：（1）确定实轴根轨迹段与渐近线；（2）求二重极点 $s=-2$ 处的出射角；（3）求方程 $\\sum\\frac{1}{d-p_i}=0$ 的全部实根并判别各根归属 $0^\\circ$ 还是 $180^\\circ$ 分支，判断闭环是否可能稳定。",
+      "steps": [
+        {
+          "stepTitle": "第一步：确定 $0^\\circ$ 实轴段与渐近线（注意与 $180^\\circ$ 的区别！）",
+          "detail": "开环极点 $p_1=0,\\;p_{2,3}=-2$（$n=3,m=0$）。$0^\\circ$ 根轨迹实轴规则为「右侧零极点总数为**偶数**（含 $0$）」：检查 $(0,+\\infty)$ 右侧有 $0$ 个（偶！），$(-2,0)$ 右侧有 $1$ 个（奇），$(-\\infty,-2)$ 右侧有 $3$ 个（奇）。故实轴段仅为 **$[0,+\\infty)$**！渐近线交点 $\\sigma_a=\\dfrac{0-2-2}{3}=-\\dfrac{4}{3}$，倾角 $\\varphi_a=\\dfrac{2k\\pi}{3}=0^\\circ,\\;120^\\circ,\\;240^\\circ\\;(k=0,1,2)$。"
+        },
+        {
+          "stepTitle": "第二步：算二重极点 $s=-2$ 的出射角（千万别忘除以重数 $q=2$！）",
+          "detail": "对二重极点 $p_{2,3}=-2$（$q=2$），套 $0^\\circ$ 出射角公式：$$2\\theta_d=0^\\circ-\\angle(-2-0)+2k\\pi=-180^\\circ+360^\\circ k\\implies \\theta_d=\\pm 90^\\circ$$即两条分支从 $s=-2$ 处沿**垂直于实轴的 $+90^\\circ$ 与 $-90^\\circ$ 方向**射出，最终趋向 $120^\\circ$ 与 $240^\\circ$ 渐近线！"
+        },
+        {
+          "stepTitle": "第三步：判别分离点归属与闭环稳定性",
+          "detail": "特征式 $s(s+2)^2-K^*=s^3+4s^2+4s-K^*=0$。求导 $\\frac{\\mathrm{d}}{\\mathrm{d}s}[s(s+2)^2]=(s+2)(3s+2)=0$ 得两实根 $d_1=-2$ 与 $d_2=-\\frac{2}{3}$。校验对应 $K^*=d(d+2)^2$ 的符号：$d_1=-2$ 对应 $K^*=0$（即二重极点本身出发点，属 $0^\\circ$）；$d_2=-\\frac{2}{3}$ 对应 $K^*=-\\frac{32}{27}<0$，故 $d_2=-\\frac{2}{3}$ **不属于 $0^\\circ$ 分支，而是 $180^\\circ$ 负反馈根轨迹的分离点**！又因分支 1 从 $s=0$ 沿 $[0,+\\infty)$ 直接进入右半平面（且特征式常数项 $-K^*<0$ 缺号），故对一切 $K^*>0$ 闭环**恒不稳定**！"
+        }
+      ],
+      "finalAnswer": "(1) 实轴段 $[0,+\\infty)$，渐近线 $\\sigma_a=-\\frac{4}{3}$、$\\varphi_a=0^\\circ,120^\\circ,240^\\circ$；(2) 二重极点 $s=-2$ 出射角 $\\pm 90^\\circ$；(3) $d_2=-\\frac{2}{3}$ 属 $180^\\circ$ 分支，正反馈 $K^*>0$ 恒不稳定。",
+      "comment": "2026-T3 刚考过 $a\\in(-\\infty,+\\infty)$ 跨越 $0^\\circ/180^\\circ$！记住两处易丢分点：① $q$ 重极点出射角必除以 $q$；② 解出分离点后务必代入 $K^*(d)$ 验正负，严防把 $180^\\circ$ 分离点错画进 $0^\\circ$ 轨迹！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 10（对应 防雷 10）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier2_7_11",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-11",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 2 教材角落冷门精配例题（防雷例 7–12）",
+      "title": "【防雷例 11】【防雷 11】3 阶朱利（Jury）快捷判稳 + 非整数拍纯滞后修正 Z 变换",
+      "problem": "（1）用**3 阶朱利判据**求离散系统特征方程 $D(z)=z^3-1.5z^2+0.5z+K=0$ 闭环稳定的实数 $K$ 范围（并用双线性 W 变换交叉验证）；（2）已知含非整数拍纯滞后的连续环节 $G(s)=\\dfrac{\\mathrm{e}^{-1.3s}}{s+1}$，采样周期 $T=1\\,\\text{s}$，求其脉冲传递函数 $G(z)=\\mathcal{Z}[G(s)]$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：套 3 阶朱利 4 条快捷不等式（20 秒出解！）",
+          "detail": "这里 $a_3=1>0,\\;a_2=-1.5,\\;a_1=0.5,\\;a_0=K$。逐条列写 4 个充要条件：① $D(1)=1-1.5+0.5+K=K>0\\implies K>0$；② $D(-1)=-1-1.5-0.5+K=K-3<0\\implies K<3$；③ $|a_0|<a_3\\implies |K|<1$；④ $|a_0^2-a_3^2|>|a_0 a_2-a_3 a_1|\\implies 1-K^2>|{-1.5K-0.5}|=1.5K+0.5$（因 $K\\in(0,1)$）。解二次不等式 $K^2+1.5K-0.5<0\\implies 2K^2+3K-1<0$，求根得 $K=\\dfrac{-3\\pm\\sqrt{17}}{4}$，取交集立得 **$0<K<\\dfrac{\\sqrt{17}-3}{4}\\approx 0.2808$**！"
+        },
+        {
+          "stepTitle": "第二步：用修正 Z 变换精准处理非整数拍纯滞后 $\\tau=1.3T$",
+          "detail": "拆分纯滞后：$\\tau=1.3\\,\\text{s}=1\\cdot T+0.3T$，故整数拍 $N=1$、小数拍 $\\delta=0.3T$。**关键防坑公式**：修正参数 $m=1-\\dfrac{\\delta}{T}=1-0.3=0.7$（千万别写反成 $0.3$！）。查常用修正 Z 变换表 $\\mathcal{Z}_m\\!\\left[\\frac{1}{s+a}\\right]=\\dfrac{\\mathrm{e}^{-amT}}{z-\\mathrm{e}^{-aT}}$，并乘以纯滞后移位因子 $z^{-N}=z^{-1}$，立得：$$G(z)=z^{-1}\\cdot\\frac{\\mathrm{e}^{-0.7}}{z-\\mathrm{e}^{-1}}=\\frac{\\mathrm{e}^{-0.7}}{z(z-\\mathrm{e}^{-1})}$$（直接核对时域首项：$g(kT)=\\mathrm{e}^{-(k-1.3)}u(k-1.3)$，则 $g(0)=0,\\;g(1)=0,\\;g(2)=\\mathrm{e}^{-0.7}$，与长除 $G(z)=\\mathrm{e}^{-0.7}z^{-2}+\\mathrm{e}^{-1.7}z^{-3}+\\dots$ 100% 吻合！）。"
+        }
+      ],
+      "finalAnswer": "(1) $0<K<\\dfrac{\\sqrt{17}-3}{4}$；(2) $G(z)=\\dfrac{\\mathrm{e}^{-0.7}}{z(z-\\mathrm{e}^{-1})}$。",
+      "comment": "遇到 3 阶离散判稳用朱利 4 条不等式比 W 变换快一倍；遇到非整数拍滞后，写完修正 Z 变换立刻用「算 $g(2T)$ 时域值对照 $z^{-2}$ 系数」2 秒验算，永远不会把 $m=1-\\delta/T$ 搞反！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 11（对应 防雷 11）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier2_7_11",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-12",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 2 教材角落冷门精配例题（防雷例 7–12）",
+      "title": "【防雷例 12】【防雷 12】非标准非线性框图等效化简 + $P_R=1$ 开环不稳定系统极限环反直觉判别",
+      "problem": "（1）某非线性系统由非线性环节 $N(A)$（输入 $E$、输出 $Y_N$）与局部负反馈通道 $H_1(s)=\\dfrac{1}{s+1}$ 并联形成内环，外环经 $G_1(s)=\\dfrac{2}{s(s+2)}$ 做单位负反馈（外输入 $R=0$）。求化为标准型 $1+N(A)G_{\\text{eq}}(s)=0$ 时的等效线性传函 $G_{\\text{eq}}(s)$；（2）设饱和非线性 $N(A)\\in(0,1]$（随 $A$ 增大严格单调递减，当 $A=A_0$ 时 $N(A_0)=0.5$）与开环不稳定对象 $G(s)=\\dfrac{2(s+1)}{s(s-1)}$ 构成标准负反馈，用**广义 Nyquist 描述函数法**判断是否存在极限环、求振荡频率并判别其稳定性（顺便指出若换成死区特性结论如何变化）。",
+      "steps": [
+        {
+          "stepTitle": "第一步：令外输入 $R=0$ 拆解非标准非线性框图",
+          "detail": "保持非线性模块 $Y_N=N(A)E$ 独立不动！由信号流图/求和点关系，内环负反馈与外环单位负反馈均汇聚到 $N(A)$ 输入端：$E=-H_1(s)Y_N-G_1(s)Y_N=-[H_1(s)+G_1(s)]Y_N$。因此等效线性传函为：$$G_{\\text{eq}}(s)=-\\frac{E(s)}{Y_N(s)}=H_1(s)+G_1(s)=\\frac{1}{s+1}+\\frac{2}{s(s+2)}=\\frac{s^2+4s+2}{s(s+1)(s+2)}$$直接得到标准谐波平衡方程 $1+N(A)G_{\\text{eq}}(s)=0$！"
+        },
+        {
+          "stepTitle": "第二步：先用广义 Nyquist 划出 $P_R=1$ 的真实稳定区与不稳定区",
+          "detail": "由防雷例 5（取 $K=2$）已知：$G(s)=\\dfrac{2(s+1)}{s(s-1)}$ 有 $P_R=1$ 个右半平面极点，在 $\\omega=1\\,\\text{rad/s}$ 处穿越负实轴于 $(-2,\\;0)$。特征式 $s^2+(2N-1)s+2N=0$ 稳定 $\\iff 2N>1\\iff -\\dfrac{1}{N}\\in(-2,\\;0)$！因此，**$(-2,\\;0)$ 区间才是稳定区（$N_{\\text{enc}}=+1=P_R$）**，而左侧 **$(-\\infty,\\;-2)$ 是不稳定区（$Z_R=2$）**！负倒描述函数 $-\\dfrac{1}{N(A)}$ 从 $-1$（小振幅 $A\\to 0$）出发，随 $A$ 增大向左移动，在 $(-2,\\;0)$ 处与 $G(\\mathrm{j}\\omega)$ 相交：$$-\\frac{1}{N(A^*)}=-2\\implies N(A^*)=0.5\\implies A^*=A_0,\\qquad \\omega^*=1\\,\\text{rad/s}$$"
+        },
+        {
+          "stepTitle": "第三步：用「穿入方向」本质铁律判稳定性（打破机械背左右！）",
+          "detail": "沿 **$A$ 增大方向**，饱和特性的 $-\\frac{1}{N(A)}$ 向左越过 $(-2,0)$，是由**稳定区 $(-2,0)$ 穿出进入不稳定区 $(-\\infty,-2)$**！（微扰验算：若 $A>A_0$ 则落入不稳定区，振幅继续发散；若 $A<A_0$ 则落入稳定区，振幅衰减至 $0$！）故该饱和系统在 $(A_0,\\;\\omega^*=1\\,\\text{rad/s})$ 处为**不稳定极限环**（即吸引域边界：小扰动稳定、大扰动饱和失稳！）。反之，若换成**死区非线性**（$N(A)$ 随 $A$ 增大从 $0$ 增至 $1$），$-\\frac{1}{N(A)}$ 从 $-\\infty$ 向右由不稳定区穿入稳定区 $(-2,0)$，则形成**稳定极限环**！"
+        }
+      ],
+      "finalAnswer": "(1) $G_{\\text{eq}}(s)=\\dfrac{s^2+4s+2}{s(s+1)(s+2)}$；(2) 饱和系统在 $\\omega^*=1\\,\\text{rad/s},\\;N(A^*)=0.5$ 处存在**不稳定极限环**（若换为死区特性则为**稳定极限环**）。",
+      "comment": "超级防坑压轴例题！在常规 $P_R=0$ 系统里饱和向左穿出曲线往往给稳定极限环，但在 $P_R=1$ 条件稳定系统里稳定区翻到了右侧 $(-2,0)$，结果恰好反过来！考场死守唯一本质铁律：**「沿 $A$ 增大由不稳定区穿入稳定区 ⇒ 稳定极限环；由稳定区穿入不稳定区 ⇒ 不稳定极限环」**！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 12（对应 防雷 12）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier2_12_15",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-13",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 3 考前暗雷补丁精配例题（防雷例 13–15）",
+      "title": "【防雷例 13】【防雷补丁 13】动态误差系数法求非典型组合输入稳态误差 $e_{ss}(t)$",
+      "problem": "已知单位负反馈系统开环传函 $G(s)=\\dfrac{10}{s(s+2)}$，闭环稳定。当输入信号为组合多项式 $r(t)=2+3t+t^2\\;(t\\ge 0)$ 时，用**动态误差系数法**求稳态误差随时间变化的解析表达式 $e_{ss}(t)$。",
+      "steps": [
+        {
+          "stepTitle": "第一步：写出闭环误差传递函数 $\\Phi_e(s)$ 并按升幂长除展开",
+          "detail": "$$\\Phi_e(s)=\\frac{1}{1+G(s)}=\\frac{s(s+2)}{s^2+2s+10}=\\frac{2s+s^2}{10+2s+s^2}$$做升幂长除（因 $r(t)$ 最高二次，只需展到 $s^2$ 项！）：$$\\Phi_e(s)=\\frac{1}{5}s+\\frac{s^2-\\frac{2}{5}s^2-\\dots}{10+2s+s^2}=\\frac{1}{5}s+\\frac{3}{50}s^2+O(s^3)$$读出动态误差系数：$c_0=0,\\;c_1=\\dfrac{1}{5},\\;\\dfrac{c_2}{2!}=\\dfrac{3}{50}$（即 $c_2=\\dfrac{3}{25}$）。"
+        },
+        {
+          "stepTitle": "第二步：代入各阶导数直接写出 $e_{ss}(t)$",
+          "detail": "算输入各阶导数：$r(t)=2+3t+t^2$，$\\dot{r}(t)=3+2t$，$\\ddot{r}(t)=2$，$r^{(k)}(t)\\equiv 0\\;(k\\ge 3)$。代入级数公式：$$e_{ss}(t)=c_0 r(t)+c_1\\dot{r}(t)+\\frac{c_2}{2!}\\ddot{r}(t)=0+\\frac{1}{5}(3+2t)+\\frac{3}{50}\\times 2=\\frac{2}{5}t+\\frac{18}{25}$$（提示：因为 $G(s)$ 为 I 型系统，输入含抛物线 $t^2$ 项导致 $e_{ss}(t)$ 随时间线性发散，常规终值定理只能给出 $\\infty$，而动态误差系数法给出了精确时间函数！）。"
+        }
+      ],
+      "finalAnswer": "$c_0=0,\\;c_1=\\dfrac{1}{5},\\;c_2=\\dfrac{3}{25}$；稳态误差时间表达式 $e_{ss}(t)=\\dfrac{2}{5}t+\\dfrac{18}{25}$。",
+      "comment": "遇到非标准组合输入或题目直接要求写「稳态误差表达式 $e_{ss}(t)$」时，终值定理直接失效，动态误差系数法（升幂长除 $\\Phi_e(s)$）就是唯一满分利器！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 13（对应 Tier 3 补丁 1）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier2_12_15",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-14",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 3 考前暗雷补丁精配例题（防雷例 13–15）",
+      "title": "【防雷例 14】【防雷补丁 14】状态反馈消阶跃静差双方案：前馈增益标定 $N$ vs 误差积分器增广",
+      "problem": "已知二阶系统 $\\dot{\\boldsymbol{x}}=\\begin{pmatrix}0 & 1\\\\ -2 & -3\\end{pmatrix}\\boldsymbol{x}+\\begin{pmatrix}0\\\\ 1\\end{pmatrix}u$，$y=\\begin{pmatrix}1 & 0\\end{pmatrix}\\boldsymbol{x}$。（1）**方案 A（前馈标定）**：设计 $u=Nr-\\boldsymbol{K}\\boldsymbol{x}$ 使闭环极点位于 $s_{1,2}=-2,-4$ 且单位阶跃无静差，求 $\\boldsymbol{K}$ 与 $N$；（2）**方案 B（误差积分增广）**：引入积分器状态 $\\dot{x}_I=r-y$，设计 $u=-\\boldsymbol{K}_x\\boldsymbol{x}+K_I x_I$ 使 3 阶增广闭环极点位于 $-2,-4,-5$，比较两方案鲁棒性差异。",
+      "steps": [
+        {
+          "stepTitle": "第一步：方案 A 配极点并由直流增益定前馈标定系数 $N$",
+          "detail": "能控标准型直接对比系数！期望特征式 $(s+2)(s+4)=s^2+6s+8$，原特征式 $s^2+3s+2$，立得 $\\boldsymbol{K}=[8-2,\\;6-3]=[6,\\;3]$。闭环传函 $\\Phi(s)=\\boldsymbol{C}(s\\boldsymbol{I}-\\boldsymbol{A}+\\boldsymbol{B}\\boldsymbol{K})^{-1}\\boldsymbol{B}N=\\dfrac{N}{s^2+6s+8}$。令单位阶跃无静差 $\\Phi(0)=\\dfrac{N}{8}=1\\implies N=8$！"
+        },
+        {
+          "stepTitle": "第二步：方案 B 写 3 阶增广状态方程并配极点",
+          "detail": "取增广状态 $\\tilde{\\boldsymbol{x}}=\\begin{pmatrix}\\boldsymbol{x}\\\\ x_I\\end{pmatrix}$，代入 $u=-k_1 x_1-k_2 x_2+K_I x_I$：$$\\dot{\\tilde{\\boldsymbol{x}}}=\\begin{pmatrix}0 & 1 & 0\\\\ -(2+k_1) & -(3+k_2) & K_I\\\\ -1 & 0 & 0\\end{pmatrix}\\tilde{\\boldsymbol{x}}+\\begin{pmatrix}0\\\\ 0\\\\ 1\\end{pmatrix}r$$算闭环特征式：$\\det(s\\boldsymbol{I}-\\tilde{\\boldsymbol{A}}_{\\text{cl}})=s^3+(3+k_2)s^2+(2+k_1)s+K_I$。对照目标 $(s+2)(s+4)(s+5)=s^3+11s^2+38s+40$，一眼读出 $k_2=8,\\;k_1=36,\\;K_I=40$，即 $\\boldsymbol{K}_x=[36,\\;8],\\;K_I=40$！"
+        },
+        {
+          "stepTitle": "第三步：鲁棒性对比（必写简答得分句）",
+          "detail": "方案 A（前馈 $N$）依赖对象模型精确值，一旦被控对象参数摄动或存在常值外扰即重新产生静差；方案 B（增广积分器）在回路中引入 I 型积分作用，只要闭环仍稳定，对参数摄动与常值扰动均具有**鲁棒无静差**特性！"
+        }
+      ],
+      "finalAnswer": "(1) 方案 A：$\\boldsymbol{K}=[6,\\;3],\\;N=8$；(2) 方案 B：$\\boldsymbol{K}_x=[36,\\;8],\\;K_I=40$（具鲁棒无静差抗常值扰动能力）。",
+      "comment": "2021-T9 已考过方案 A 前馈标定，方案 B「加误差积分器增广状态反馈」随时可能在 2027 作为压轴大题最后一问登场！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 14（对应 Tier 3 补丁 2）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier2_12_15",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-15",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 3 考前暗雷补丁精配例题（防雷例 13–15）",
+      "title": "【防雷例 15】【防雷补丁 15】频域谐振峰值 $M_r,\\omega_r$ 反求系统参数并与相角裕度 $\\gamma$ 互算",
+      "problem": "已知单位负反馈典型二阶系统开环传函 $G(s)=\\dfrac{K}{s(s+a)}\\;(K,a>0)$，测得其闭环谐振峰值 $M_r=\\dfrac{2\\sqrt{3}}{3}$、谐振频率 $\\omega_r=2\\sqrt{2}\\,\\text{rad/s}$。（1）反求系统阻尼比 $\\zeta$、自然频率 $\\omega_n$ 及参数 $a,\\;K$；（2）求开环剪切频率 $\\omega_c$ 与精确相角裕度 $\\gamma$，并与工程近似式 $\\gamma(^\\circ)\\approx 100\\zeta$ 比较。",
+      "steps": [
+        {
+          "stepTitle": "第一步：由 $M_r$ 与 $\\omega_r$ 反解 $\\zeta,\\omega_n$ 及 $a,K$",
+          "detail": "套二阶谐振峰值公式（$0<\\zeta<\\frac{\\sqrt{2}}{2}$）：$$M_r=\\frac{1}{2\\zeta\\sqrt{1-\\zeta^2}}=\\frac{2}{\\sqrt{3}}\\implies 4\\zeta^2(1-\\zeta^2)=\\frac{3}{4}\\implies (4\\zeta^2-1)(4\\zeta^2-3)=0$$因须满足 $\\zeta<\\frac{\\sqrt{2}}{2}\\;(\\zeta^2<\\frac{1}{2})$，舍去 $\\zeta^2=\\frac{3}{4}$，唯一得 **$\\zeta=\\dfrac{1}{2}$**！再代入 $\\omega_r=\\omega_n\\sqrt{1-2\\zeta^2}=\\omega_n\\cdot\\dfrac{\\sqrt{2}}{2}=2\\sqrt{2}\\implies \\omega_n=4\\,\\text{rad/s}$。对照标准二阶闭环式 $s^2+as+K=s^2+2\\zeta\\omega_n s+\\omega_n^2$ 得：$a=2\\zeta\\omega_n=4,\\;K=\\omega_n^2=16$。"
+        },
+        {
+          "stepTitle": "第二步：求精确剪切频率 $\\omega_c$ 与相角裕度 $\\gamma$",
+          "detail": "令 $|G(\\mathrm{j}\\omega_c)|=\\dfrac{16}{\\omega_c\\sqrt{\\omega_c^2+16}}=1\\implies \\omega_c^4+16\\omega_c^2-256=0$，解正根：$$\\omega_c^2=\\frac{-16+\\sqrt{256+1024}}{2}=8(\\sqrt{5}-1)\\implies \\omega_c=2\\sqrt{2(\\sqrt{5}-1)}\\approx 3.145\\,\\text{rad/s}$$精确相角裕度：$$\\gamma=180^\\circ-90^\\circ-\\arctan\\!\\left(\\frac{\\omega_c}{4}\\right)=\\arctan\\!\\left(\\frac{4}{\\omega_c}\\right)=\\arctan\\!\\left(\\sqrt{\\frac{2}{\\sqrt{5}-1}}\\right)=\\arctan\\!\\left(\\sqrt{\\frac{\\sqrt{5}+1}{2}}\\right)\\approx 51.83^\\circ$$与工程速算近似 $\\gamma\\approx 100\\zeta=50^\\circ$ 高度吻合（误差仅 $1.8^\\circ$）！"
+        }
+      ],
+      "finalAnswer": "(1) $\\zeta=0.5,\\;\\omega_n=4\\,\\text{rad/s},\\;a=4,\\;K=16$；(2) $\\omega_c=2\\sqrt{2(\\sqrt{5}-1)}\\approx 3.145\\,\\text{rad/s}$，$\\gamma=\\arctan\\sqrt{\\frac{\\sqrt{5}+1}{2}}\\approx 51.83^\\circ$（对比 $100\\zeta=50^\\circ$）。",
+      "comment": "解 $M_r$ 二次方程时一定会冒出两个正根（一个 $<0.707$、一个 $>0.707$），**必须舍去 $\\zeta\\ge\\frac{\\sqrt{2}}{2}$ 的伪根**——这是无计算器频域题最隐蔽的扣分陷阱！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027考纲冷门精配",
+        "pdfPage": 1,
+        "itemRef": "防雷例 15（对应 Tier 3 补丁 3）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier2_12_15",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-s-01",
+      "kind": "summary",
+      "examWeight": "core",
+      "section": "四、考前 3 天轻量扫雷路线与 15 题型触发器总览",
+      "title": "845 冷门考点 3 天轻量防雷路线（每天 40 分钟兜底 20–35 分突袭题）",
+      "overview": "这 15 道冷门精配例题已将 2027 考纲内所有「低频高危欠账点」一网打尽。主线刷完 2020–2026 真题后，只需每天抽 **40 分钟、3 天完成一次精准扫雷**，即可把浙大每年 20–35 分的冷门突袭题牢牢锁进 130+ 分数段。",
+      "patterns": [
+        {
+          "typeName": "Day 1 · 现代控制 + 离散状态空间防雷（防雷例 1、2、9、14）",
+          "triggers": "离散状态反馈/无差拍、现时观测器、分离定理/PBH/并联证明、重根 e^(At)、状态反馈消静差",
+          "method": "把现时观测器换 C→CG、分离定理分块上三角证明、PBH 右乘满秩阵证明和增广积分器手写一遍即可焊死。",
+          "pitfall": "现时观测器忘换 CG、重根凯莱-哈密顿忘匹配导数方程。",
+          "relatedRefs": "防雷例 1, 防雷例 2, 防雷例 9, 防雷例 14"
+        },
+        {
+          "typeName": "Day 2 · 离散综合 + 校正 + 频域盲区防雷（防雷例 3、4、5、11、15）",
+          "triggers": "最少拍有/无波纹 D(z)、超前一步公式、非最小相位/PR>0 广义 Nyquist、3 阶朱利、修正 Z 变换、Mr/ωr",
+          "method": "背牢最少拍零点吸收区别、超前 a=3/4 黄金解析式、3 阶朱利 4 不等式与 m=1−δ/T，并记熟连续离散 5 大异同表。",
+          "pitfall": "最少拍无波纹漏吸圆内零点；PR>0 奈氏图忘补顺时针无穷大半圆；Mr 反求忘舍去 ζ≥0.707 伪根。",
+          "relatedRefs": "防雷例 3, 防雷例 4, 防雷例 5, 防雷例 11, 防雷例 15"
+        },
+        {
+          "typeName": "Day 3 · 非线性深水区 + 经典暗角防雷（防雷例 6、7、8、10、12、13）",
+          "triggers": "离散李氏方程、负半定拉萨尔不变集、敏感度、工作点线性化/MIMO 解耦、0° 根轨迹、非标准 DF 与 PR>0 极限环、动态误差系数",
+          "method": "重点演练 G^TPG−P=−Q、拉萨尔不变集代入回原方程、0° 根轨迹重极点除以 q，以及 PR>0 极限环穿入稳定区本质。",
+          "pitfall": "算到 V̇≤0 直接下结论「仅李氏稳定」漏用拉萨尔；在 PR>0 时错背左右穿行口诀。",
+          "relatedRefs": "防雷例 6, 防雷例 7, 防雷例 8, 防雷例 10, 防雷例 12, 防雷例 13"
+        }
+      ],
+      "takeaway": "考场遇到陌生冷门题的 3 秒镇定口诀：**先查是不是连续公式的离散镜像 → 再退回教材原始定义（增量展开 / PBH 秩 / 广义 Nyquist / 拉萨尔）→ 算完用迹或劳斯 5 秒反代校验！**",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "2027 考纲冲刺策略",
+        "pdfPage": 1,
+        "itemRef": "3 天轻量防雷路线"
+      },
+      "verification": {
+        "method": "checked",
+        "verified": true
+      }
+    }
+  ]
+}

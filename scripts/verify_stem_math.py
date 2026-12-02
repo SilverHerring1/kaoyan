@@ -2601,6 +2601,125 @@ def run_all_checks() -> list[tuple[str, bool, str]]:
           and sp.simplify(neg_inv_26_9 - (sp.Rational(1, 2) - sp.I * A26_s)) == 0 and G_26_9 == sp.Rational(1, 2) - sp.Rational(3, 2) * sp.I,
           "Verified 2026 T1-T9 (caught T3(2) a<0 sign flip, T7(1) TRUE +2*K1*K2 vs P.14 missing -L3, T9 complex DF w=2 & A=1.5)")
 
+    # ==================== Exam-04: 845 Cold-Spot Special (15 Handcrafted No-Calc Examples) ====================
+    # 183. Ex 1-3: Discrete Deadbeat + Pred/Current Observers, Separation/PBH/Parallel, Ripple vs Ripple-Free D(z)
+    G_e41 = sp.Matrix([[1, 1], [0, 1]])
+    H_e41 = sp.Matrix([sp.Rational(1, 2), 1])
+    C_e41 = sp.Matrix([[1, 0]])
+    K_e41 = sp.Matrix([[1, sp.Rational(3, 2)]])
+    L_e41 = sp.Matrix([2, 1])
+    Lc_e41 = sp.Matrix([1, 1])
+    # Ex 2 parallel uncontrollable counterexample
+    Ap_e42 = sp.Matrix([[-1, 0], [0, -1]])
+    Bp_e42 = sp.Matrix([1, 2])
+    # Ex 3 deadbeat ripple vs ripple-free D(z)
+    zm = sp.Symbol("zm")  # represents z^(-1)
+    Gz_e43 = zm * (1 + sp.Rational(1, 2) * zm) / ((1 - zm) * (1 - sp.Rational(1, 2) * zm))
+    D1_e43 = sp.simplify(1 / Gz_e43 * zm / (1 - zm))
+    Phi2_e43 = sp.Rational(2, 3) * zm * (1 + sp.Rational(1, 2) * zm)
+    D2_e43 = sp.simplify(1 / Gz_e43 * Phi2_e43 / (1 - Phi2_e43))
+    U2_e43 = sp.simplify(Phi2_e43 / Gz_e43 / (1 - zm))
+    check(
+        "ctrl_exam04_tier1_1_3",
+        (G_e41 - H_e41 * K_e41)**2 == sp.zeros(2, 2)
+        and (G_e41 - L_e41 * C_e41)**2 == sp.zeros(2, 2)
+        and (G_e41 - Lc_e41 * C_e41 * G_e41)**2 == sp.zeros(2, 2)
+        and sp.Matrix.hstack(Bp_e42, Ap_e42 * Bp_e42).rank() == 1
+        and sp.simplify(D1_e43 - (1 - sp.Rational(1, 2) * zm) / (1 + sp.Rational(1, 2) * zm)) == 0
+        and sp.simplify(D2_e43 - sp.Rational(2, 3) * (1 - sp.Rational(1, 2) * zm) / (1 + sp.Rational(1, 3) * zm)) == 0
+        and sp.expand(U2_e43 - (sp.Rational(2, 3) - sp.Rational(1, 3) * zm)) == 0,
+        "exam-04 Ex1-3: deadbeat K=[1,1.5], L=[2,1], Lc=[1,1]; parallel rank=1; ripple/ripple-free D(z) & finite U2(z) exact",
+    )
+
+    # 184. Ex 4-6: Analytical Lead Compensator, Non-Min-Phase & PR=1 Nyquist, Discrete Lyapunov & LaSalle
+    # Ex 4: a=4, wm=4, T=1/8, |Gc(j4)G0(j4)| = 1
+    G0_e44 = 10 / (4 * sp.I * (4 * sp.I + 3))
+    Gc_e44 = (1 + sp.Rational(1, 2) * 4 * sp.I) / (1 + sp.Rational(1, 8) * 4 * sp.I)
+    mag_e44 = sp.simplify(sp.Abs(Gc_e44 * G0_e44))
+    pm_e44 = float(sp.N(180 + sp.arg(Gc_e44 * G0_e44) * 180 / sp.pi))
+    # Ex 5: G1=(1-s)/(1+s) all-pass; G=K(s+1)/(s(s-1)) at w=1 gives -K
+    w_e4 = sp.Symbol("w_e4", positive=True)
+    G1_e45 = (1 - sp.I * w_e4) / (1 + sp.I * w_e4)
+    G5_at_1 = sp.simplify(K23 * (sp.I + 1) / (sp.I * (sp.I - 1)))
+    # Ex 6: Discrete Lyapunov G^T P G - P = -I for G=[[0,1],[-a,0]]
+    a_e46 = sp.Symbol("a_e46", real=True)
+    G_e46 = sp.Matrix([[0, 1], [-a_e46, 0]])
+    P_e46 = sp.Matrix([[(1 + a_e46**2) / (1 - a_e46**2), 0], [0, 2 / (1 - a_e46**2)]])
+    lyap_res_e46 = sp.simplify(G_e46.T * P_e46 * G_e46 - P_e46 + sp.eye(2))
+    # Ex 6(2): LaSalle V = x2^2/2 + x1^2/2 + x1^4/4 -> Vdot = -x2^2
+    x1_l, x2_l = sp.symbols("x1_l x2_l", real=True)
+    V_e46 = x2_l**2 / 2 + x1_l**2 / 2 + x1_l**4 / 4
+    Vdot_e46 = sp.simplify(sp.diff(V_e46, x1_l) * x2_l + sp.diff(V_e46, x2_l) * (-x1_l - x1_l**3 - x2_l))
+    check(
+        "ctrl_exam04_tier1_4_6",
+        mag_e44 == 1 and abs(pm_e44 - 73.74) < 0.05
+        and sp.simplify(sp.Abs(G1_e45)) == 1 and G5_at_1 == -K23
+        and lyap_res_e46 == sp.zeros(2, 2)
+        and Vdot_e46 == -x2_l**2,
+        f"exam-04 Ex4-6: lead |GcG0(j4)|={mag_e44} (PM={pm_e44:.2f} deg), all-pass |G1|=1, G(j1)=-K, discrete Lyap & Vdot=-x2^2 exact",
+    )
+
+    # 185. Ex 7-11: Sensitivity, Linearization+MIMO Decoupling, Undershoot+Cayley-Hamilton, 0-deg RL, Jury+ModZ
+    # Ex 7: S_G^T(0)=1/11, S_H^T(0)=-10/11
+    G_s7, H_s7 = sp.symbols("G_s7 H_s7", positive=True)
+    T_s7 = G_s7 / (1 + G_s7 * H_s7)
+    SG_7 = sp.simplify((G_s7 / T_s7) * sp.diff(T_s7, G_s7)).subs({G_s7: 10, H_s7: 1})
+    SH_7 = sp.simplify((H_s7 / T_s7) * sp.diff(T_s7, H_s7)).subs({G_s7: 10, H_s7: 1})
+    # Ex 8: MIMO decoupling G*D diagonal
+    G_m8 = sp.Matrix([[1 / (s23 + 1), 1 / (s23 + 2)], [2 / (s23 + 1), 1 / (s23 + 1)]])
+    D_m8 = sp.Matrix([[1, -(s23 + 1) / (s23 + 2)], [-2, 1]])
+    W_m8 = sp.simplify(G_m8 * D_m8)
+    # Ex 9: Undershoot y(t)=1-4e^-t+3e^-2t, min=-1/3 at ln(3/2); Cayley-Hamilton repeated root e^(At)
+    y_e49 = 1 - 4 * sp.exp(-t23) + 3 * sp.exp(-2 * t23)
+    y_e49_min = sp.simplify(y_e49.subs(t23, sp.log(sp.Rational(3, 2))))
+    A_e49 = sp.Matrix([[-1, 1, 0], [0, -1, 0], [0, 0, -2]])
+    eA_e49 = sp.simplify(sp.exp(A_e49 * t23))
+    # Ex 10: d/ds [s(s+2)^2] = (s+2)(3s+2) -> d=-2/3 gives K* = -32/27 < 0
+    K_d10 = (-sp.Rational(2, 3)) * (-sp.Rational(2, 3) + 2)**2
+    # Ex 11: Jury upper bound (sqrt(17)-3)/4; Mod Z g(2) = exp(-0.7)
+    K_j11_max = (sp.sqrt(17) - 3) / 4
+    D_j11 = z23**3 - sp.Rational(3, 2) * z23**2 + sp.Rational(1, 2) * z23 + sp.Rational(1, 4)
+    j11_inside_ok = all(abs(complex(r.evalf())) < 1 for r in sp.nroots(D_j11))
+    D_j11_out = z23**3 - sp.Rational(3, 2) * z23**2 + sp.Rational(1, 2) * z23 + sp.Rational(3, 10)
+    j11_outside_ok = any(abs(complex(r.evalf())) > 1 for r in sp.nroots(D_j11_out))
+    check(
+        "ctrl_exam04_tier2_7_11",
+        SG_7 == sp.Rational(1, 11) and SH_7 == -sp.Rational(10, 11)
+        and W_m8[0, 1] == 0 and W_m8[1, 0] == 0
+        and sp.simplify(W_m8[0, 0] + s23 / ((s23 + 1) * (s23 + 2))) == 0
+        and sp.diff(y_e49, t23).subs(t23, 0) == -2 and y_e49_min == -sp.Rational(1, 3)
+        and eA_e49 == sp.Matrix([[sp.exp(-t23), t23 * sp.exp(-t23), 0], [0, sp.exp(-t23), 0], [0, 0, sp.exp(-2 * t23)]])
+        and K_d10 == -sp.Rational(32, 27)
+        and j11_inside_ok and j11_outside_ok and abs(float(K_j11_max) - 0.280776) < 1e-4,
+        f"exam-04 Ex7-11: S=({SG_7},{SH_7}), MIMO diag, undershoot=-1/3, e^At exact, 0-deg RL, Jury K_max={float(K_j11_max):.4f}",
+    )
+
+    # 186. Ex 12-15: Non-standard DF + PR=1 Limit Cycle, Dynamic Error Coeffs, Integral Augmentation, Mr/wr <-> PM
+    Geq_e412 = sp.together(1 / (s23 + 1) + 2 / (s23 * (s23 + 2)))
+    # Ex 12(2): s^2 + (2N - 1)s + 2N -> stable iff N > 0.5 (-1/N in (-2, 0))
+    # Ex 13: Phi_e(s) = (s^2+2s)/(s^2+2s+10) = s/5 + 3/50 s^2 + ... -> e_ss(t) = 2/5*t + 18/25
+    Phi_e13 = (s23**2 + 2 * s23) / (s23**2 + 2 * s23 + 10)
+    ser_e13 = sp.series(Phi_e13, s23, 0, 3).removeO()
+    ess_e13 = sp.simplify(ser_e13.coeff(s23, 1) * (3 + 2 * t23) + ser_e13.coeff(s23, 2) * 2)
+    # Ex 14: Scheme A K=[6,3], N=8; Scheme B augmented Kx=[36,8], KI=40 -> (s+2)(s+4)(s+5)
+    A_aug14 = sp.Matrix([[0, 1, 0], [-(2 + 36), -(3 + 8), 40], [-1, 0, 0]])
+    char_aug14 = sp.expand((s23 * sp.eye(3) - A_aug14).det())
+    # Ex 15: zeta=1/2, wn=4 -> Mr=2/sqrt(3), wr=2*sqrt(2), wc=2*sqrt(2*(sqrt(5)-1)), PM=atan(sqrt((sqrt(5)+1)/2))
+    Mr_15 = sp.simplify(1 / (2 * sp.Rational(1, 2) * sp.sqrt(1 - sp.Rational(1, 4))))
+    wr_15 = sp.simplify(4 * sp.sqrt(1 - 2 * sp.Rational(1, 4)))
+    wc_15 = 2 * sp.sqrt(2 * (sp.sqrt(5) - 1))
+    mag_15 = sp.simplify(16 / (wc_15 * sp.sqrt(wc_15**2 + 16)))
+    pm_15 = float(sp.N(sp.atan(4 / wc_15) * 180 / sp.pi))
+    check(
+        "ctrl_exam04_tier2_12_15",
+        sp.simplify(Geq_e412 - (s23**2 + 4 * s23 + 2) / (s23 * (s23 + 1) * (s23 + 2))) == 0
+        and sp.simplify(ess_e13 - (sp.Rational(2, 5) * t23 + sp.Rational(18, 25))) == 0
+        and char_aug14 == sp.expand((s23 + 2) * (s23 + 4) * (s23 + 5))
+        and Mr_15 == 2 * sp.sqrt(3) / 3 and wr_15 == 2 * sp.sqrt(2)
+        and mag_15 == 1 and abs(pm_15 - 51.83) < 0.05,
+        f"exam-04 Ex12-15: Geq exact, e_ss(t)=2t/5+18/25, aug poles (-2,-4,-5), Mr=2sqrt(3)/3, PM={pm_15:.2f} deg",
+    )
+
     return results
 
 
