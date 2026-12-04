@@ -429,9 +429,22 @@ export function initWritingView(store) {
           </div>
         </div>
         ${bodyHtml}
-        ${state.showClicheDiff && sentence.clicheAvoided ? `
+        ${state.showClicheDiff && (sentence.sourceOriginal || sentence.clicheAvoided) ? `
           <div class="writing-cliche-note">
-            <strong>防雷同拆解：</strong>${escapeHtml(sentence.clicheAvoided)}
+            ${sentence.sourceOriginal ? `
+              <div class="writing-orig-block">
+                <div class="writing-orig-head">
+                  <span class="writing-orig-tag">AI 归来原句</span>
+                  ${sentence.sourceRef ? `<span class="writing-orig-ref">${escapeHtml(sentence.sourceRef)}</span>` : ''}
+                </div>
+                <p class="writing-orig-text">${escapeHtml(sentence.sourceOriginal)}</p>
+              </div>
+            ` : ''}
+            ${sentence.clicheAvoided ? `
+              <div class="writing-diff-line">
+                <strong>脱模改了哪些：</strong>${escapeHtml(sentence.clicheAvoided)}
+              </div>
+            ` : ''}
           </div>
         ` : ''}
         ${sentence.tip && state.drillLevel === 'L0' ? `
@@ -935,7 +948,7 @@ export function initWritingView(store) {
                     ${state.useAlt ? '句式：备选替换版' : '句式：专属主推版'}
                   </button>
                   <button type="button" class="btn btn-xs ${state.showClicheDiff ? 'btn-accent-soft' : 'btn-ghost'}" data-action="toggle-cliche" aria-pressed="${state.showClicheDiff}">
-                    防雷同对照
+                    原句 / 防雷同对照
                   </button>
                 </div>
               </div>

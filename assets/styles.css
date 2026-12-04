@@ -3811,14 +3811,65 @@ dialog.stem-ref-drawer[open]:where(:not([data-closing]))::backdrop {
 }
 
 .writing-cliche-note {
-  margin-top: 0.2rem;
-  padding: 0.55rem 0.75rem;
+  margin-top: 0.25rem;
+  padding: 0.65rem 0.8rem;
   border-radius: var(--radius-sm);
   background: var(--amber-soft);
   border: 1px solid var(--amber-border);
   color: #5c3700;
   font-size: 0.81rem;
   line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.writing-orig-block {
+  padding: 0.5rem 0.68rem;
+  border-radius: calc(var(--radius-sm) - 2px);
+  background: rgba(255, 255, 255, 0.72);
+  border-left: 3px solid #d97706;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.writing-orig-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.writing-orig-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(217, 119, 6, 0.14);
+  color: #92400e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.writing-orig-ref {
+  font-size: 0.74rem;
+  color: #78350f;
+  opacity: 0.86;
+}
+
+.writing-orig-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.writing-diff-line {
+  color: #5c3700;
 }
 
 .writing-tip-line {

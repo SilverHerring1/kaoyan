@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "style": "方案 A · 稳健自然外刊风（防雷同脱模润色）",
     "sources": [
       "1.27考研英语大作文模板（英一英二通用）.pdf（88 页，AI 归来）——保留最大公约数逻辑骨架",
@@ -9,7 +9,7 @@
     "principles": [
       "保留高性价比通用结构（只换首段、二三段通用），不额外增加背诵负担",
       "彻底铲除万人撞车套话（如 As is vividly depicted / With the rapid development / Definitely no one can deny / spare no pains / Only in this way can we embrace a brighter future）",
-      "改用拼写友好、复用站内词库的 The Guardian / Economist 社论句式，每句均提供主推版 + 轻量替换版 + 避雷对照"
+      "改用拼写友好、复用站内词库的 The Guardian / Economist 社论句式，每句均提供主推版 + 轻量替换版 + AI 归来原句与防雷同对照"
     ],
     "totalTrainableSentences": 49,
     "totalModels": 9
@@ -45,7 +45,9 @@
               "end_year": "2023",
               "overall_trend": "a broad expansion across major categories"
             },
-            "tip": "主语直接用 The table / chart / line graph；多方向变化可将 overall_trend 换为 `divergent paths across categories`。"
+            "tip": "主语直接用 The table / chart / line graph；多方向变化可将 overall_trend 换为 `divergent paths across categories`。",
+            "sourceRef": "大作文 P9–11 · 动态图总体描述（待选 1）",
+            "sourceOriginal": "The chart above illustrates the changes in 主题词 from 年份 to 年份, during which it rose steadily. / ...among which the rise in 单项 was the most striking."
           },
           {
             "id": "big-o-dyn-2",
@@ -70,7 +72,9 @@
               "val_b1": "83.7",
               "val_b2": "98.2"
             },
-            "tip": "若只有 1 条折线（单方向），把后半句改为时间分段对比：from 2012 to 2016 ... before accelerating to ...。"
+            "tip": "若只有 1 条折线（单方向），把后半句改为时间分段对比：from 2012 to 2016 ... before accelerating to ...。",
+            "sourceRef": "大作文 P17 · 动态图细节描述（公式 1）",
+            "sourceOriginal": "To be specific, Sth1. increased remarkably from 数量 to 数量. Meanwhile (However), Sth2. increased modestly from 数量 to 数量 during the same period."
           },
           {
             "id": "big-o-dyn-3",
@@ -86,7 +90,9 @@
             "exampleFill": {
               "phenomenon": "Chinese families are upgrading both their living standards and everyday convenience"
             },
-            "tip": "若首段已超过 65 词且趋势一目了然，可用最凝练的 `Behind these numbers lies a wider shift: ...` 收束，防止头重脚轻。"
+            "tip": "若首段已超过 65 词且趋势一目了然，可用最凝练的 `Behind these numbers lies a wider shift: ...` 收束，防止头重脚轻。",
+            "sourceRef": "大作文 P24–25 · 图表社会现象（升级前 / 待选 2 + 方案 1）",
+            "sourceOriginal": "The purpose of the chart is to remind us that ... / It is apparent from the statistics that 主题词 has been developing/improving rapidly in recent years."
           }
         ]
       },
@@ -113,7 +119,9 @@
               "topic": "parents' perceived benefits of outdoor activities for children",
               "top_item": "nurturing curiosity and observational skills"
             },
-            "tip": "3D 静态视角：分布（breaks down）、主导（taking the lead）、差距（a marked gap）。"
+            "tip": "3D 静态视角：分布（breaks down）、主导（taking the lead）、差距（a marked gap）。",
+            "sourceRef": "大作文 P12 · 静态图总体描述（3D 法 待选 1）",
+            "sourceOriginal": "The bar chart above presents the distribution of 主题词 in 年份, with 单项 accounting for the largest share."
           },
           {
             "id": "big-o-sta-2",
@@ -135,7 +143,9 @@
               "item_3": "parent-child interaction",
               "pct_3": "33.2%"
             },
-            "tip": "静态图只挑 2～3 个核心极值写，切忌面面俱到导致第一段超 80 词。"
+            "tip": "静态图只挑 2～3 个核心极值写，切忌面面俱到导致第一段超 80 词。",
+            "sourceRef": "大作文 P20 · 静态图细节描述（公式 1）",
+            "sourceOriginal": "The percentages/proportions of 主题词1, 主题词2, 主题词3, 主题词4 account for X%, X%, X% and X% respectively. Notably, 占比最多的主题词 tops the list, at X%, followed by 占比次多的主题词 at X%."
           },
           {
             "id": "big-o-sta-3",
@@ -151,7 +161,9 @@
             "exampleFill": {
               "phenomenon": "families increasingly value hands-on exploration alongside academic study"
             },
-            "tip": "态度类静态图（如 2026 英一/英二）用 `growing consensus` 或 `mixed yet pragmatic attitude` 极为精准。"
+            "tip": "态度类静态图（如 2026 英一/英二）用 `growing consensus` 或 `mixed yet pragmatic attitude` 极为精准。",
+            "sourceRef": "大作文 P24–27 · 静态图社会现象（待选 3 + 方案 4）",
+            "sourceOriginal": "Despite its apparent simplicity, the chart highlights the core information that 主题词 has drawn growing attention from the public / People attach importance to 主题词."
           }
         ]
       },
@@ -181,7 +193,9 @@
               "right_chart": "bar chart",
               "right_focus": "their leading reservations"
             },
-            "tip": "遇到 2024 英一「左漫画+右图表」时，直接将 `left_chart` 换为 `cartoon`、`gauges` 换为 `depicts` 即可无缝复用！"
+            "tip": "遇到 2024 英一「左漫画+右图表」时，直接将 `left_chart` 换为 `cartoon`、`gauges` 换为 `depicts` 即可无缝复用！",
+            "sourceRef": "大作文 P14 · 双图表总体描述（待选 3 / 待选 1）",
+            "sourceOriginal": "The two charts present 总主题: the pie chart shows 图1内容, while the bar chart on the right lists 图2内容."
           },
           {
             "id": "big-o-dual-2",
@@ -202,7 +216,9 @@
               "right_second": "affordability",
               "right_pct_2": "24.9%"
             },
-            "tip": "2026 英一双图把 39.3% 完全接受 + 32.8% 部分接受合并概括为 `over seven in ten (72.1% combined)`，数据提炼感立现！"
+            "tip": "2026 英一双图把 39.3% 完全接受 + 32.8% 部分接受合并概括为 `over seven in ten (72.1% combined)`，数据提炼感立现！",
+            "sourceRef": "大作文 P28 · 双图表细节描述（2026 英一例）",
+            "sourceOriginal": "To be specific, the proportions of respondents who fully accept, partially accept and reject these robots account for 39.3%, 32.8% and 27.9% respectively. Notably, safety tops the list of consumers' major concerns, at 46.3%, followed by price at 24.9%."
           },
           {
             "id": "big-o-dual-3",
@@ -219,7 +235,9 @@
               "topic_short": "robot-assisted eldercare",
               "key_tension": "product safety and cost"
             },
-            "tip": "若左右双图不存在矛盾（如 2024 公园漫画+数量增长），改用 `Clearly, expanded {topic_short} is already translating into everyday convenience.`。"
+            "tip": "若左右双图不存在矛盾（如 2024 公园漫画+数量增长），改用 `Clearly, expanded {topic_short} is already translating into everyday convenience.`。",
+            "sourceRef": "大作文 P26–27 · 双图表社会现象（待选 2 + 方案 4）",
+            "sourceOriginal": "It is apparent from the statistics that 主题词 has drawn growing attention from the public, with ... as their top concern."
           }
         ]
       },
@@ -247,7 +265,9 @@
               "action": "gather to watch a spirited dragon-boat race",
               "detail": "excitement written across their faces"
             },
-            "tip": "若为双图对比，将冒号后改为 `on the left, ...; on the right, by contrast, ...`；若为对话图，用间接转述 `one remarks that ..., whereas the other counters that ...`。"
+            "tip": "若为双图对比，将冒号后改为 `on the left, ...; on the right, by contrast, ...`；若为对话图，用间接转述 `one remarks that ..., whereas the other counters that ...`。",
+            "sourceRef": "大作文 P69–72 · 图画描述引入 + 一幅图非对话公式",
+            "sourceOriginal": "As is symbolically depicted in the picture above, 环境 + 基本动作(do) + 主体, 形容词1 as well as 形容词2, 主要动作(doing), with 细节 (e.g. a sweet smile on his face)."
           },
           {
             "id": "big-o-pic-2",
@@ -263,7 +283,9 @@
             "exampleFill": {
               "caption_paraphrase": "such traditional festivals are regaining vitality in the modern village"
             },
-            "tip": "如果画面已有足够细节且无文字，可跳过本句直接接尾句点题。"
+            "tip": "如果画面已有足够细节且无文字，可跳过本句直接接尾句点题。",
+            "sourceRef": "大作文 P74 · 图画下方标题/字幕转述",
+            "sourceOriginal": "Below the drawing, there is a caption which reads: ... / The caption beneath the drawing reads: ..."
           },
           {
             "id": "big-o-pic-3",
@@ -279,7 +301,9 @@
             "exampleFill": {
               "theme_statement": "keeping cultural traditions alive depends on active participation across generations"
             },
-            "tip": "图画类万能核心公式：品质/精神 + `matters far more than ...` / `remains indispensable to ...`。"
+            "tip": "图画类万能核心公式：品质/精神 + `matters far more than ...` / `remains indispensable to ...`。",
+            "sourceRef": "大作文 P78–79 · 图画主题阐述（升级后 + 方案 1）",
+            "sourceOriginal": "The primary intention of the drawing is to remind the whole society that 主题词 is so indispensable that the subject deserves the highest level of attention and consideration."
           }
         ]
       },
@@ -305,7 +329,9 @@
               "common_myth": "admitting uncertainty undermines professional credibility",
               "author_claim": "honesty about what we do not know actually fosters deeper trust"
             },
-            "tip": "转述铁律：换动词、换词性、合并两句为一句，绝不连续照抄题干超过 5 个词。"
+            "tip": "转述铁律：换动词、换词性、合并两句为一句，绝不连续照抄题干超过 5 个词。",
+            "sourceRef": "大作文 P83–84 · 文字作文第一句（引出主题待选 4 + 改写观点待选 1）",
+            "sourceOriginal": "With the rapid advancement of society and technology, 主题词 has become a common phenomenon/problem in our daily lives. The author believes that + 文字中作者的观点."
           },
           {
             "id": "big-o-txt-2",
@@ -320,7 +346,9 @@
             "exampleFill": {
               "stance_reason": "credibility in modern workplaces rests as much on integrity as on technical certainty"
             },
-            "tip": "文字题干必问 `whether or to what extent you agree`，本句绝不可省！"
+            "tip": "文字题干必问 `whether or to what extent you agree`，本句绝不可省！",
+            "sourceRef": "大作文 P85 · 文字作文第二句（表明态度）",
+            "sourceOriginal": "I fully agree with the author's viewpoint. / I share the author's view to a large extent, but I also believe that ..."
           }
         ]
       }
@@ -337,7 +365,9 @@
       ],
       "clicheAvoided": "彻底替换烂大街的 `There are several/a host of reasons accounting for this phenomenon from my perspective.`，短小干练、完全外刊化。",
       "exampleFill": {},
-      "tip": "第二段开头只需 8–12 词起承转合，把字数留给后面三条有血有肉的论证！"
+      "tip": "第二段开头只需 8–12 词起承转合，把字数留给后面三条有血有肉的论证！",
+      "sourceRef": "大作文 P31 · 第四句 第二段过渡句（升级前 / 待选 3–4）",
+      "sourceOriginal": "There are many reasons to explain my idea. → A variety of reasons can be cited to account for this phenomenon. / Several factors contribute to this phenomenon."
     },
     "reasonFrames": [
       {
@@ -354,7 +384,9 @@
           "driver_clause": "rising living standards and targeted public investment",
           "dim_benefit": "wider access to reliable public services and everyday convenience"
         },
-        "tip": "把「六大维度语料」直接注入 `{dim_benefit}` 即可秒出高分句！"
+        "tip": "把「六大维度语料」直接注入 `{dim_benefit}` 即可秒出高分句！",
+        "sourceRef": "大作文 P39–40 · 方案三 同位语/宾语从句 + 常用短语",
+        "sourceOriginal": "Definitely no one can deny the fact that 主题词 plays a crucial/vital/pivotal role in 某方面. / There is no doubt that ..."
       },
       {
         "id": "big-r-inversion",
@@ -373,7 +405,9 @@
           "dim_benefit_1": "seniors' daily safety and independence",
           "dim_benefit_2": "the practical strain placed on working families"
         },
-        "tip": "注意主语单复数：单数/动名词用 `does`，复数名词（如 `outdoor activities`）用 `do`！"
+        "tip": "注意主语单复数：单数/动名词用 `does`，复数名词（如 `outdoor activities`）用 `do`！",
+        "sourceRef": "大作文 P48 · 方案四 Not only...but also 倒装",
+        "sourceOriginal": "Not only does 主题词 increase 某方面, but it also enables them to 某方面."
       },
       {
         "id": "big-r-contrast",
@@ -392,7 +426,9 @@
           "comparative_edge": "round-the-clock monitoring and timely alerts",
           "dim_benefit": "a more sustainable balance between work and caregiving"
         },
-        "tip": "用 `, thereby doing` 代替累赘的 `, which is making it easier to ...`，简洁优雅。"
+        "tip": "用 `, thereby doing` 代替累赘的 `, which is making it easier to ...`，简洁优雅。",
+        "sourceRef": "大作文 P51–52 · 方案六 对比论证（公式 1）",
+        "sourceOriginal": "Compared with B, A can 小方面, so as to / thereby 大方面."
       },
       {
         "id": "big-r-example",
@@ -410,7 +446,9 @@
           "case_action": "upgrading community clinics and smart-care pilots",
           "case_outcome": "improved residents' sense of security and daily satisfaction"
         },
-        "tip": "备 2 个万能微场景（社区生活 / 高校校园）即可覆盖 90% 考研真题。"
+        "tip": "备 2 个万能微场景（社区生活 / 高校校园）即可覆盖 90% 考研真题。",
+        "sourceRef": "大作文 P33–34 · 方案一 举例论证（室友 Kevin / 家乡路线）",
+        "sourceOriginal": "For instance, my roommate, Kevin, is passionate about ..., which brings him ... During this period, all of us admire his capacity. / For instance, my hometown, a livable city, places a high priority on ..., which enables residents to ..."
       },
       {
         "id": "big-r-conditional",
@@ -430,7 +468,9 @@
           "consequence_target": "an aging population",
           "missing_benefit": "maintain both dignity and long-term well-being"
         },
-        "tip": "家电/消费类中性题不必硬扣帽子，换用 `Without ...` 务实收尾更显克制。"
+        "tip": "家电/消费类中性题不必硬扣帽子，换用 `Without ...` 务实收尾更显克制。",
+        "sourceRef": "大作文 P50 · 方案五 虚拟语气恐吓法",
+        "sourceOriginal": "If everyone failed to do Sth., our society would be confronted with an unpromising and fruitless future. / If we ignored the importance of Sth., we would never become a better version of ourselves."
       }
     ],
     "controversyBlock": {
@@ -450,7 +490,9 @@
         "merit": "broadens access to knowledge and cuts everyday friction",
         "risk": "erode face-to-face connection and fuel distraction"
       },
-      "tip": "仅在题目明显呈现正反冲突（如 2026 养老机器人接受 vs 担忧、网络利弊、AI 替代）时启用。"
+      "tip": "仅在题目明显呈现正反冲突（如 2026 养老机器人接受 vs 担忧、网络利弊、AI 替代）时启用。",
+      "sourceRef": "大作文 P56–57 · 补充讲解：争议话题正反论证",
+      "sourceOriginal": "Every situation has its pros and cons, and this issue is not exempt. On the one hand, some people hold the view that ... On the other hand, the rest insist that ... Nevertheless, when we are confronted with 主题词, we should be sensible enough to discard the dross and select the essence."
     },
     "dimensions": [
       {
@@ -680,7 +722,9 @@
         "exampleFill": {
           "topic_short": "safe and accessible eldercare technology"
         },
-        "tip": "若题目偏负面问题（如网瘾、焦虑），可换用 alt 版 `warrants sustained attention and practical safeguards`。"
+        "tip": "若题目偏负面问题（如网瘾、焦虑），可换用 alt 版 `warrants sustained attention and practical safeguards`。",
+        "sourceRef": "大作文 P58–59 · 第八句 总结全文（方案一 公式 1 & 公式 3）",
+        "sourceOriginal": "It is not difficult to draw the conclusion that enough attention must be paid to 主题词 by ourselves and our community. / The discussion leads us to the realization that 主题词 is not an option, but a necessity."
       },
       "measures": [
         {
@@ -701,7 +745,9 @@
             "exampleFill": {
               "policy_goal": "guarantee safety standards and widen public access"
             },
-            "tip": "适用于几乎所有宏观社会、科技、环保、基础设施类考题。"
+            "tip": "适用于几乎所有宏观社会、科技、环保、基础设施类考题。",
+            "sourceRef": "大作文 P62 · 第九、十句 措施角度：政府作为",
+            "sourceOriginal": "It is imperative for the authorities to make strict laws / formulate policies / allocate more funds to ..."
           }
         },
         {
@@ -721,7 +767,9 @@
             "exampleFill": {
               "inst_goal": "delivering reliable, people-centered solutions"
             },
-            "tip": "消费、科技、教育类题目百搭（学校类把 enterprises 换为 universities）。"
+            "tip": "消费、科技、教育类题目百搭（学校类把 enterprises 换为 universities）。",
+            "sourceRef": "大作文 P63 · 第九、十句 措施角度：企业举措（2025/2026 真题例）",
+            "sourceOriginal": "For another, enterprises ought to spare no pains to enhance/improve product quality and reduce commodity prices."
           }
         },
         {
@@ -741,7 +789,9 @@
             "exampleFill": {
               "media_goal": "practical success stories and informed public debate"
             },
-            "tip": "文化传承、环保、健康素养、关爱老人等话题极佳。"
+            "tip": "文化传承、环保、健康素养、关爱老人等话题极佳。",
+            "sourceRef": "大作文 P62 · 第九、十句 措施角度：媒体呼吁",
+            "sourceOriginal": "New media platforms, ranging from short video apps to social media, should appeal to users to adopt a sustainable lifestyle. / Social media platforms should play a pivotal role in raising public awareness of ..."
           }
         },
         {
@@ -761,7 +811,9 @@
             "exampleFill": {
               "personal_goal": "balancing convenience with real human care"
             },
-            "tip": "图画品质类（坚持/习惯/阅读/户外活动）及文字材料题必选！"
+            "tip": "图画品质类（坚持/习惯/阅读/户外活动）及文字材料题必选！",
+            "sourceRef": "大作文 P62 · 第九、十句 措施角度：个人行为 + 家庭教育",
+            "sourceOriginal": "We should spare no pains to ... and make the \"global village\" better. / Parents and teachers should set a good example for children ... through their own behavior."
           }
         }
       ],
@@ -782,7 +834,9 @@
           "balance_a": "technological convenience",
           "balance_b": "human warmth"
         },
-        "tip": "倒装如需保留，前文第二段已有 `not only does` / `were ... to`，结尾用干净的陈述句收束反而更显高级。"
+        "tip": "倒装如需保留，前文第二段已有 `not only does` / `were ... to`，结尾用干净的陈述句收束反而更显高级。",
+        "sourceRef": "大作文 P65 · 第十一句 畅想未来（待选 2 & 待选 3）",
+        "sourceOriginal": "Only through the joint efforts of all people can we effectively solve the problem / advance social progress. / In this way, hopefully, we may embrace a brighter and more promising future."
       }
     }
   },
@@ -846,7 +900,9 @@
               "recipient": "Paul",
               "topic": "our upcoming craft-making exhibition"
             },
-            "tip": "如果对方来信提及困难/坏消息，替换为 `I was sorry to hear about {issue}, and I hope things are improving.`。"
+            "tip": "如果对方来信提及困难/坏消息，替换为 `I was sorry to hear about {issue}, and I hope things are improving.`。",
+            "sourceRef": "小作文 P4–5 · 被动写信第一段 背景提要",
+            "sourceOriginal": "Thanks for your email. I'm so pleased/glad to hear that you are interested in ... / I hope this letter/email finds you well."
           },
           {
             "id": "sm-o-pas-2",
@@ -862,7 +918,9 @@
               "detail_focus": "the exhibition schedule",
               "second_purpose": "coordinate your generous offer to help"
             },
-            "tip": "务必把题干两个要点都在首段或次段显性回应，避免漏点扣分！"
+            "tip": "务必把题干两个要点都在首段或次段显性回应，避免漏点扣分！",
+            "sourceRef": "小作文 P7–8 · 被动写信第一段 来信意图",
+            "sourceOriginal": "I am writing this letter in order to provide further details about the plan / tell you more about ..."
           }
         ],
         "closing": {
@@ -877,7 +935,9 @@
           ],
           "clicheAvoided": "替换千篇一律的 `I would be grateful if you could reply at your earliest convenience. I am looking forward to hearing from you soon.`。",
           "exampleFill": {},
-          "tip": "熟人邮件切忌过度官腔；简短真诚的一句话收尾最加分。"
+          "tip": "熟人邮件切忌过度官腔；简短真诚的一句话收尾最加分。",
+          "sourceRef": "小作文 P25–26 · 书信第三段 表示情感 + 期待回信",
+          "sourceOriginal": "For more information about the activity, please do not hesitate to contact me. I am looking forward to hearing from you soon."
         }
       },
       {
@@ -911,7 +971,9 @@
               "action_purpose": "warmly invite you to lead a student team in",
               "topic": "our upcoming International Innovation Contest"
             },
-            "tip": "意图动词池：`warmly invite you to` / `offer several practical suggestions on` / `apply for` / `draw your attention to`。"
+            "tip": "意图动词池：`warmly invite you to` / `offer several practical suggestions on` / `apply for` / `draw your attention to`。",
+            "sourceRef": "小作文 P9 · 公务信函第一段 自我介绍 + 来信意图",
+            "sourceOriginal": "As a student in the Art Department / a member of the Student Union, I am writing to ..."
           }
         ],
         "closing": {
@@ -926,7 +988,9 @@
           ],
           "clicheAvoided": "比生硬的 `Your prompt reply will be highly appreciated.` 更礼貌克制，不会给教授/长辈催促感。",
           "exampleFill": {},
-          "tip": "给教授/机构写信切忌用 `reply as soon as possible` 这类催促语气！"
+          "tip": "给教授/机构写信切忌用 `reply as soon as possible` 这类催促语气！",
+          "sourceRef": "小作文 P25–26 · 公务信函第三段 致谢 + 期待回复",
+          "sourceOriginal": "I would like to express my gratitude for your kind consideration of my suggestion/application. I would be grateful if you could reply at your earliest convenience. / Your prompt reply will be highly appreciated."
         }
       },
       {
@@ -959,7 +1023,9 @@
               "host_org": "the Student Union",
               "topic": "the Annual Campus Innovation Project"
             },
-            "tip": "Notice 格式铁律：标题 Notice 居中、日期放右上角、落款放右下角，严禁写 Dear XXX！"
+            "tip": "Notice 格式铁律：标题 Notice 居中、日期放右上角、落款放右下角，严禁写 Dear XXX！",
+            "sourceRef": "小作文 P27 · Notice 通知第一段 概况 + 目的",
+            "sourceOriginal": "To enrich students' extracurricular life and improve communication among club members, our club will host a wonderful activity. This notice is intended to introduce some details of this contest."
           }
         ],
         "closing": {
@@ -976,7 +1042,9 @@
           "exampleFill": {
             "deadline": "next Friday"
           },
-          "tip": "永远不要在考研小作文里写 `123456@qq.com` 或 `scan the QR code`（国外阅卷场景中规范校内邮箱最安全）。"
+          "tip": "永远不要在考研小作文里写 `123456@qq.com` 或 `scan the QR code`（国外阅卷场景中规范校内邮箱最安全）。",
+          "sourceRef": "小作文 P29 · Notice 通知第三段 邀请 + 报名方式",
+          "sourceOriginal": "Put it into practice! ... We are looking forward to your enthusiastic participation. Please email us at 123456@qq.com to sign up."
         }
       },
       {
@@ -1009,7 +1077,9 @@
               "chair": "the committee chair",
               "agenda_goal": "finalize plans for the upcoming campus event"
             },
-            "tip": "纪要时态统一用**一般过去时**（opened / noted / agreed / resolved）！"
+            "tip": "纪要时态统一用**一般过去时**（opened / noted / agreed / resolved）！",
+            "sourceRef": "小作文 P30–31 · Minutes 纪要 第一、二句 导入 + 目的",
+            "sourceOriginal": "The meeting commenced with a warm welcome from the XX, followed by an introduction to the purpose of gathering. The meeting aimed to discuss the problem/phenomenon of 主题词 and find some suitable solutions."
           }
         ],
         "closing": {
@@ -1024,7 +1094,9 @@
           ],
           "clicheAvoided": "比生硬的 `The date and location of the next meeting will be announced...` 更安全（哪怕是一次性会议，`follow-up details will be circulated` 也完全成立！）。",
           "exampleFill": {},
-          "tip": "若题干明确是一次性会议，不要硬写 `next meeting`，改写 `follow-up details` 绝不踩雷。"
+          "tip": "若题干明确是一次性会议，不要硬写 `next meeting`，改写 `follow-up details` 绝不踩雷。",
+          "sourceRef": "小作文 P32 · Minutes 纪要 第五、六句 致谢收尾 + 后续通知",
+          "sourceOriginal": "The meeting concluded with a vote of thanks extended to all participants for their active involvement and commitment... The date and location of the next meeting will be announced via email to all participants."
         }
       }
     ],
@@ -1053,7 +1125,9 @@
               "time_date": "Sunday afternoon from 2:00 to 5:00 p.m.",
               "venue": "the Student Activity Center"
             },
-            "tip": ""
+            "tip": "",
+            "sourceRef": "小作文 P11 · 第 1–3 句 活动基本信息",
+            "sourceOriginal": "The meeting will be held in 地点 at 8:00 a.m. on Sunday, December 19th. / The English corner is scheduled to take place in the library on Friday from 7:00 to 8:00 p.m."
           }
         ]
       },
@@ -1082,7 +1156,9 @@
               "event": "event",
               "purpose": "spark fresh dialogue across disciplines"
             },
-            "tip": ""
+            "tip": "",
+            "sourceRef": "小作文 P11–12 · 第 5–8 句及升级版 活动主题与目的",
+            "sourceOriginal": "The purpose of the conference is to discuss 某事. / 升级版：Centered on the theme of ..., the event aims to do Sth."
           }
         ]
       },
@@ -1111,7 +1187,9 @@
               "audience": "students of all majors, both domestic and international",
               "guests": "faculty advisors and industry mentors"
             },
-            "tip": ""
+            "tip": "",
+            "sourceRef": "小作文 P12 · 第 10 & 12 句 参与范围与受邀嘉宾",
+            "sourceOriginal": "Students of all grades are eligible to enter the competition, including both domestic and international students. / This event is expected to bring together a host of distinguished guests, including leading experts and scholars in the field..."
           }
         ]
       },
@@ -1140,7 +1218,9 @@
               "highlight_1": "hands-on craft demonstrations",
               "highlight_2": "a curated gallery tour"
             },
-            "tip": ""
+            "tip": "",
+            "sourceRef": "小作文 P13 · 第 16 句 活动流程环节",
+            "sourceOriginal": "Following the opening ceremony, the event will feature a keynote speech, workshops, and a concluding discussion session for participant interaction."
           }
         ]
       },
@@ -1168,7 +1248,9 @@
               "benefit": "explore traditional techniques firsthand",
               "event": "exhibition"
             },
-            "tip": ""
+            "tip": "",
+            "sourceRef": "小作文 P13–14 · 第 17–18 句 奖品收获",
+            "sourceOriginal": "This will be a memorable and rewarding experience and the prizes and souvenirs will be very valuable. / To encourage more students to join, the top three winners will receive trophies and certificates, and all shortlisted participants will be awarded bonus points."
           }
         ]
       },
@@ -1197,7 +1279,9 @@
               "feature_2": "interactive audio guides",
               "domain": "local craft traditions"
             },
-            "tip": ""
+            "tip": "",
+            "sourceRef": "小作文 P14 · 第 26–27 句 推荐理由",
+            "sourceOriginal": "I would highly recommend 推荐对象 for its exceptional 特点1 and remarkable 特点2. / What makes 推荐对象 highly recommendable is the unique experience it offers, which includes 具体环节."
           }
         ]
       },
@@ -1227,7 +1311,9 @@
               "skill_1": "communication skills",
               "skill_2": "teamwork"
             },
-            "tip": ""
+            "tip": "",
+            "sourceRef": "小作文 P15–16 · 第 31 & 33 句 岗位职责与候选人要求",
+            "sourceOriginal": "The selected candidates will assist in conducting surveys, collecting and analyzing data on ____. Moreover, the candidates should be enthusiastic about ____ and have sound organization and communication skills."
           },
           {
             "id": "sm-b-self-1",
@@ -1244,7 +1330,9 @@
               "field": "campus event organization",
               "strength_1": "planning and bilingual communication"
             },
-            "tip": ""
+            "tip": "",
+            "sourceRef": "小作文 P15 · 第 28–30 句 个人能力展示",
+            "sourceOriginal": "Over the past few years, I have consistently excelled in my role, which is evidenced by the awards and recognition I have received. I thrive in collaborative settings and have often been the one to facilitate communication..."
           }
         ]
       },
@@ -1273,7 +1361,9 @@
               "mistake": "the delay in returning your book",
               "remedy": "send it back by express mail"
             },
-            "tip": ""
+            "tip": "",
+            "sourceRef": "小作文 P16–17 · 第 34, 36 & 39 句 感谢与道歉",
+            "sourceOriginal": "I am extremely grateful to you for your unselfish assistance... Without your generous help, I would not have made such great progress in ... / To make up for it, I am ready to immediately correct the mistake..."
           },
           {
             "id": "sm-b-uni-1",
@@ -1293,7 +1383,9 @@
               "question": "any display equipment needs to be reserved",
               "outcome": "keep the schedule running smoothly"
             },
-            "tip": ""
+            "tip": "",
+            "sourceRef": "小作文 P17–18 · 第 41–46 句 通用建议与询问",
+            "sourceOriginal": "We are badly in need of ____, which can help us ____. / Given the fact that ____, it would be wise for us to ____. / I wonder if you can ____ so that I can ____."
           }
         ]
       },
@@ -1319,7 +1411,9 @@
               "main_point": "the need to make the festival more interactive for freshmen",
               "supporting_detail": "hands-on booths drew the highest turnout last year"
             },
-            "tip": ""
+            "tip": "",
+            "sourceRef": "小作文 P31 · Minutes 纪要 第三句 核心发言",
+            "sourceOriginal": "The chairman/speaker expressed the opinion that ... / A detailed presentation was delivered by XX, highlighting the mission, vision, and achievements of ..."
           }
         ]
       },
@@ -1345,7 +1439,9 @@
               "issue": "venue layout and publicity",
               "agreed_direction": "pair student-run workshops with online registration"
             },
-            "tip": ""
+            "tip": "",
+            "sourceRef": "小作文 P31 · Minutes 纪要 第四句 互动讨论与多数赞同",
+            "sourceOriginal": "Participants engaged in an interactive discussion to address the challenges they faced during the activity. The majority of those attendees were in favour of the statement/plan/decision."
           }
         ]
       },
@@ -1373,7 +1469,9 @@
               "owner": "the outreach team",
               "deadline": "December 28"
             },
-            "tip": ""
+            "tip": "",
+            "sourceRef": "小作文 P31–32 · Minutes 纪要 第五句 最终决定",
+            "sourceOriginal": "The meeting agreed to hold the activity of ... / As a concrete measure, the meeting decided that ..."
           }
         ]
       }
