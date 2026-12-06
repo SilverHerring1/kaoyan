@@ -1,4 +1,12 @@
 import { escapeHtml, showToast, speakText } from './app.js';
+import {
+  getEffectiveModel,
+  getModelLabel,
+  gradeTranslation,
+  hasAiApiKey,
+  loadAiConfig,
+  renderGradeResultHtml,
+} from './ai-grader.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const CORE_ROLES = new Set(['subject', 'verb', 'object', 'complement']);
@@ -37,6 +45,8 @@ export function initQuizView(store, callbacks) {
     currentIndex: 0,
     resetConfirmPending: false,
     clearMistakesPending: false,
+    gradingQids: new Set(),
+    gradeErrors: {},
   };
 
   const moduleSelect = document.getElementById('quizModuleSelect');
@@ -136,10 +146,29 @@ export function initQuizView(store, callbacks) {
 
   function renderTranslationBox(q) {
     const draftVal = store.drafts[q.id] || '';
+    const grade = store.translationGrades?.[q.id] || null;
+    const isBusy = state.gradingQids.has(q.id);
+    const errMsg = state.gradeErrors[q.id] || '';
+    const modelLabel = getModelLabel(getEffectiveModel(loadAiConfig()));
+    const keyReady = hasAiApiKey();
+
     return `
       <section class="translation-box" aria-label="英一翻译对照练习">
-        <label for="transDraft-${escapeHtml(q.id)}">翻译自练（选填，先试译再点开核对，自动保存）</label>
+        <div class="quiz-trans-head">
+          <label for="transDraft-${escapeHtml(q.id)}">翻译自练（选填，先试译再让 4H 打分或展开核对，自动保存）</label>
+          <button type="button" class="btn btn-ghost btn-sm" data-quiz-action="open-ai-settings">
+            ⚙️ ${keyReady ? escapeHtml(modelLabel) : '配置免费 4H Key'}
+          </button>
+        </div>
         <textarea id="transDraft-${escapeHtml(q.id)}" data-draft-qid="${escapeHtml(q.id)}" placeholder="试试按上面的句子主干，把这句外刊原句翻译成顺畅的考研中文...">${escapeHtml(draftVal)}</textarea>
+        <div class="tr-actions-row quiz-trans-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-quiz-action="grade-translation" ${isBusy ? 'disabled' : ''}>
+            ${isBusy ? `⏳ ${escapeHtml(modelLabel)} 判分中…` : `⚡ ${escapeHtml(modelLabel)} 按采分点打分`}
+          </button>
+          ${grade ? '<button type="button" class="btn btn-ghost btn-sm" data-quiz-action="clear-trans-grade">清除评分</button>' : ''}
+        </div>
+        ${errMsg ? `<p class="tr-error-banner" role="alert">${escapeHtml(errMsg)}</p>` : ''}
+        ${grade ? renderGradeResultHtml(grade) : ''}
         <details class="translation-details">
           <summary>展开参考译文（结构直译 + 考场意译）</summary>
           <div class="translation-compare">
@@ -381,8 +410,55 @@ export function initQuizView(store, callbacks) {
     } else if (action === 'view-vocab') {
       const vocab = vocabById.get(q.vocabId);
       if (vocab) callbacks.jumpToVocab(vocab.word);
+    } else if (action === 'open-ai-settings') {
+      callbacks.openAiSettings?.();
+    } else if (action === 'clear-trans-grade') {
+      delete store.translationGrades[q.id];
+      delete state.gradeErrors[q.id];
+      store.notify('translation-grade-clear');
+      showToast('已清除本句评分');
+    } else if (action === 'grade-translation') {
+      handleGradeQuizTranslation(q);
     }
   });
+
+  async function handleGradeQuizTranslation(q) {
+    const draft = String(store.drafts[q.id] || '').trim();
+    if (!draft) {
+      state.gradeErrors[q.id] = '请先输入你的中文试译，再点击打分。';
+      render();
+      return;
+    }
+    if (!hasAiApiKey()) {
+      showToast('请先填入免费 Gemini API Key（仅存在本机）');
+      callbacks.openAiSettings?.();
+      return;
+    }
+    delete state.gradeErrors[q.id];
+    state.gradingQids.add(q.id);
+    render();
+    try {
+      const res = await gradeTranslation({
+        english: q.source.sentence,
+        userTranslation: draft,
+        reference: q.translation.polished,
+        rubric: q.translation.keyPoint
+          ? [{ chunk: '核心采分点', points: 2.0, key: q.translation.keyPoint }]
+          : [],
+        context: `外刊出处：${q.source.publication} · ${q.source.title}；主干：${q.syntax.backbone}`,
+      });
+      store.translationGrades[q.id] = res;
+      store.notify('translation-grade');
+      showToast(`外刊句判分完成：${res.score.toFixed(1)} / 2.0 分`);
+    } catch (err) {
+      if (err?.code === 'NO_KEY') callbacks.openAiSettings?.();
+      state.gradeErrors[q.id] = err?.message || '打分失败，请稍后重试。';
+      render();
+    } finally {
+      state.gradingQids.delete(q.id);
+      render();
+    }
+  }
 
   // 翻译试译草稿自动保存
   quizStage.addEventListener('input', (e) => {

@@ -137,6 +137,13 @@
               <span>外刊刷题 &amp; 长难句翻译</span>
               <span class="tab-count" id="tabQuizCount">0</span>
             </button>
+            <button type="button" role="tab" id="tab-translation" class="primary-tab" aria-selected="false" tabindex="-1" data-panel="panel-translation">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+              </svg>
+              <span>真题翻译 &amp; 4H 打分</span>
+              <span class="tab-count" id="tabTranslationCount">20</span>
+            </button>
             <button type="button" role="tab" id="tab-mistakes" class="primary-tab" aria-selected="false" tabindex="-1" data-panel="panel-mistakes">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
@@ -393,6 +400,9 @@
       </div>
     </div>
 
+    <!-- ==================== 视图 3.5：真题翻译 & 4H 采分点打分 ==================== -->
+    <div id="panel-translation" role="tabpanel" aria-labelledby="tab-translation" hidden></div>
+
     <!-- ==================== 视图 4：错题本 ==================== -->
     <div id="panel-mistakes" role="tabpanel" aria-labelledby="tab-mistakes" hidden>
       <div class="panel-body">
@@ -456,6 +466,77 @@
         <button type="submit" value="close" class="btn btn-subtle">完成</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- AI 翻译打分设置弹窗（原生 dialog，Key 仅存本机 localStorage） -->
+  <dialog id="aiSettingsDialog" class="modal-dialog ai-settings-dialog" aria-labelledby="aiSettingsTitle" closedby="any">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="aiSettingsTitle">4H 翻译打分 · 本机 API 设置</h2>
+        <form method="dialog">
+          <button type="submit" value="close" class="icon-btn" aria-label="关闭设置窗口">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div class="modal-body ai-dialog-body">
+        <div class="ai-guide-box">
+          <strong>30 秒免费领 Key（Google AI Studio）：</strong>
+          <ol>
+            <li>打开 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>，登录 Google 账号点「Create API key」；</li>
+            <li>粘贴到下方即可直接调用免费层 <strong>Gemini 4 Hydrogen（<code>gemini-4-hydrogen</code>）</strong>；</li>
+            <li>Key <strong>只存在你当前浏览器的 <code>localStorage</code></strong>，导出进度 JSON 时自动剔除，绝不会写入公开仓库。</li>
+          </ol>
+        </div>
+
+        <div class="ai-form-field">
+          <label for="aiApiKeyInput">Gemini API Key（仅存本机）</label>
+          <div class="ai-key-row">
+            <input id="aiApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="AIzaSy..." autofocus>
+            <button id="aiToggleKeyBtn" type="button" class="btn btn-subtle btn-sm">显示</button>
+          </div>
+        </div>
+
+        <div class="ai-form-grid">
+          <div class="ai-form-field">
+            <label for="aiModelSelect">判分模型（免费层直连）</label>
+            <select id="aiModelSelect"></select>
+          </div>
+          <div class="ai-form-field">
+            <label for="aiThinkingSelect">思考深度（4H 推荐低档秒出）</label>
+            <select id="aiThinkingSelect">
+              <option value="LOW">LOW · 快速省额度（推荐）</option>
+              <option value="MEDIUM">MEDIUM · 均衡细致</option>
+              <option value="HIGH">HIGH · 深度推理</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="aiCustomModelRow" class="ai-form-field" hidden>
+          <label for="aiCustomModelInput">自定义模型 ID</label>
+          <input id="aiCustomModelInput" type="text" spellcheck="false" placeholder="例如 gemini-4-hydrogen 或其他最新免费模型 ID">
+        </div>
+
+        <details class="ai-advanced-details">
+          <summary>高级选项：自定义接口反代地址（直连无需填写）</summary>
+          <div class="ai-form-field">
+            <label for="aiBaseUrlInput">自定义 API Base URL（可选）</label>
+            <input id="aiBaseUrlInput" type="url" spellcheck="false" placeholder="留空默认使用 https://generativelanguage.googleapis.com/v1beta">
+          </div>
+        </details>
+
+        <p id="aiTestStatus" class="ai-dialog-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="modal-footer ai-dialog-footer">
+        <button id="aiClearKeyBtn" type="button" class="btn btn-danger-ghost btn-sm">清除本机 Key</button>
+        <div class="ai-dialog-footer-right">
+          <button id="aiTestConnBtn" type="button" class="btn btn-subtle">测试连接</button>
+          <button id="aiSaveCfgBtn" type="button" class="btn btn-primary">保存设置</button>
+        </div>
+      </div>
+    </div>
   </dialog>
 
   <!-- 集中式 Toast 提示 -->

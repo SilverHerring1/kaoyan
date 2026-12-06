@@ -1,7 +1,9 @@
 import { initVocabView } from './vocab.js';
 import { initMemorizeView } from './memorize.js';
 import { initQuizView } from './quiz.js';
+import { initTranslationView } from './translation.js';
 import { initWritingView } from './writing.js';
+import { initAiSettingsDialog } from './ai-grader.js';
 import { initStemSubjectView } from './stem.js';
 import { initPoliticsView } from './politics.js';
 
@@ -43,6 +45,7 @@ export function createStore() {
   const store = {
     vocabData: null,
     questionData: null,
+    translationData: null,
     writingData: null,
     questionsByVocabId: new Map(),
     activeSubject: 'english',
@@ -53,6 +56,8 @@ export function createStore() {
     answers: {},
     mistakes: new Set(),
     drafts: {},
+    translationGrades: {},
+    freeTranslationHistory: [],
     syntaxMode: 'full',
     stemStarred: new Set(),
     stemMastered: new Set(),
@@ -93,6 +98,12 @@ export function createStore() {
         if (parsed.answers && typeof parsed.answers === 'object') this.answers = parsed.answers;
         if (Array.isArray(parsed.mistakes)) this.mistakes = new Set(parsed.mistakes);
         if (parsed.drafts && typeof parsed.drafts === 'object') this.drafts = parsed.drafts;
+        if (parsed.translationGrades && typeof parsed.translationGrades === 'object') {
+          this.translationGrades = parsed.translationGrades;
+        }
+        if (Array.isArray(parsed.freeTranslationHistory)) {
+          this.freeTranslationHistory = parsed.freeTranslationHistory.slice(0, 12);
+        }
         if (['full', 'backbone', 'plain'].includes(parsed.syntaxMode)) {
           this.syntaxMode = parsed.syntaxMode;
         }
@@ -126,6 +137,8 @@ export function createStore() {
           answers: this.answers,
           mistakes: [...this.mistakes],
           drafts: this.drafts,
+          translationGrades: this.translationGrades,
+          freeTranslationHistory: this.freeTranslationHistory,
           syntaxMode: this.syntaxMode,
           stemStarred: [...this.stemStarred],
           stemMastered: [...this.stemMastered],
@@ -153,6 +166,8 @@ export function createStore() {
         answers: this.answers,
         mistakes: [...this.mistakes],
         drafts: this.drafts,
+        translationGrades: this.translationGrades,
+        freeTranslationHistory: this.freeTranslationHistory,
         stemStarred: [...this.stemStarred],
         stemMastered: [...this.stemMastered],
         stemFlagged: [...this.stemFlagged],
@@ -174,6 +189,12 @@ export function createStore() {
       if (parsed.answers && typeof parsed.answers === 'object') this.answers = parsed.answers;
       if (Array.isArray(parsed.mistakes)) this.mistakes = new Set(parsed.mistakes);
       if (parsed.drafts && typeof parsed.drafts === 'object') this.drafts = parsed.drafts;
+      if (parsed.translationGrades && typeof parsed.translationGrades === 'object') {
+        this.translationGrades = parsed.translationGrades;
+      }
+      if (Array.isArray(parsed.freeTranslationHistory)) {
+        this.freeTranslationHistory = parsed.freeTranslationHistory.slice(0, 12);
+      }
       if (Array.isArray(parsed.stemStarred)) this.stemStarred = new Set(parsed.stemStarred);
       if (Array.isArray(parsed.stemMastered)) this.stemMastered = new Set(parsed.stemMastered);
       if (Array.isArray(parsed.stemFlagged)) this.stemFlagged = new Set(parsed.stemFlagged);
@@ -268,6 +289,7 @@ function initTabs(store, onTabChange) {
     'panel-vocab': '核心刷题词库 · 英语一 | 研习台 · Kaoyan Studio',
     'panel-memorize': '纯记忆速背区 · 英语一 | 研习台 · Kaoyan Studio',
     'panel-quiz': '外刊刷题与长难句翻译 · 英语一 | 研习台 · Kaoyan Studio',
+    'panel-translation': '真题翻译与 4H 采分点打分 · 英语一 | 研习台 · Kaoyan Studio',
     'panel-mistakes': '错题本 · 英语一 | 研习台 · Kaoyan Studio',
     'panel-writing': '写作模板工坊 · 英语一 | 研习台 · Kaoyan Studio',
   };
@@ -525,9 +547,10 @@ async function bootstrap() {
   initBackToTop();
 
   try {
-    const [vocabRes, qRes, writingRes] = await Promise.all([
+    const [vocabRes, qRes, transRes, writingRes] = await Promise.all([
       fetch('./data/vocab.json'),
       fetch('./data/questions.json'),
+      fetch('./data/translation.json'),
       fetch('./data/writing.json'),
     ]);
     if (!vocabRes.ok || !qRes.ok) {
@@ -535,6 +558,9 @@ async function bootstrap() {
     }
     store.vocabData = await vocabRes.json();
     store.questionData = await qRes.json();
+    if (transRes.ok) {
+      store.translationData = await transRes.json();
+    }
     if (writingRes.ok) {
       store.writingData = await writingRes.json();
     }
@@ -558,14 +584,21 @@ async function bootstrap() {
   }
 
   let quizApi = null;
+  let translationApi = null;
   let vocabApi = null;
   let memApi = null;
   let writingApi = null;
+
+  const aiSettingsDialog = initAiSettingsDialog(() => {
+    translationApi?.refreshAiStatus();
+    quizApi?.render();
+  });
 
   const tabs = initTabs(store, (panelId) => {
     if (panelId === 'panel-vocab' && vocabApi) vocabApi.render();
     if (panelId === 'panel-memorize' && memApi) memApi.render();
     if (panelId === 'panel-quiz' && quizApi) quizApi.render();
+    if (panelId === 'panel-translation' && translationApi) translationApi.render();
     if (panelId === 'panel-mistakes' && quizApi) quizApi.renderMistakes();
     if (panelId === 'panel-writing' && writingApi) writingApi.render();
   });
@@ -585,6 +618,12 @@ async function bootstrap() {
   memApi = initMemorizeView(store);
   writingApi = initWritingView(store);
 
+  translationApi = initTranslationView(store, {
+    openAiSettings() {
+      aiSettingsDialog.open();
+    },
+  });
+
   quizApi = initQuizView(store, {
     switchTab(panelId) {
       tabs.activate(panelId, false);
@@ -592,6 +631,9 @@ async function bootstrap() {
     jumpToVocab(word) {
       tabs.activate('panel-vocab', false);
       vocabApi.searchWord(word);
+    },
+    openAiSettings() {
+      aiSettingsDialog.open();
     },
   });
 
@@ -626,6 +668,10 @@ async function bootstrap() {
     document.getElementById('tabMemorizeCount').textContent = memVocabCount;
     document.getElementById('tabQuizCount').textContent = store.questionData.questions.length;
     document.getElementById('tabMistakeCount').textContent = store.mistakes.size;
+    const transCountEl = document.getElementById('tabTranslationCount');
+    if (transCountEl && store.translationData?.meta?.totalSentences) {
+      transCountEl.textContent = store.translationData.meta.totalSentences;
+    }
     const writingCountEl = document.getElementById('tabWritingCount');
     if (writingCountEl && store.writingData?.meta?.totalTrainableSentences) {
       writingCountEl.textContent = store.writingData.meta.totalTrainableSentences;
@@ -640,6 +686,7 @@ async function bootstrap() {
       if (store.activePanel === 'panel-vocab') vocabApi.render();
       if (store.activePanel === 'panel-memorize') memApi.render();
       if (store.activePanel === 'panel-quiz') quizApi.render();
+      if (store.activePanel === 'panel-translation') translationApi.render();
       if (store.activePanel === 'panel-mistakes') quizApi.renderMistakes();
       if (store.activePanel === 'panel-writing') writingApi.render();
     } else if (store.activeSubject === 'control') {
@@ -656,6 +703,7 @@ async function bootstrap() {
   vocabApi.render();
   memApi.render();
   quizApi.render();
+  translationApi.render();
   quizApi.renderMistakes();
   writingApi.render();
 

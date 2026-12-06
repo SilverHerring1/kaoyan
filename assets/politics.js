@@ -16,6 +16,22 @@ function shuffleIndices(n) {
   return arr;
 }
 
+function renderSegments(segments, inVerdictRow = false) {
+  if (!Array.isArray(segments) || !segments.length) return '';
+  return segments.map((seg) => {
+    const raw = escapeHtml(seg[0] || '');
+    const tag = seg[1] || '';
+    if (!tag) return raw;
+    if (tag === 'r') return `<mark class="pol-hl pol-hl-red">${raw}</mark>`;
+    if (tag === 'o') return `<span class="pol-hl-orange">${raw}</span>`;
+    if (tag === 'b') return inVerdictRow ? raw : `<span class="pol-hl-blue">${raw}</span>`;
+    if (tag === 't') return `<span class="pol-hl-teal">${raw}</span>`;
+    if (tag === 'p') return `<span class="pol-hl-purple">${raw}</span>`;
+    if (tag === 'g') return `<span class="pol-hl-green">${raw}</span>`;
+    return raw;
+  }).join('');
+}
+
 function formatMethodLine(line) {
   const s = escapeHtml(line);
   if (/^(❌|错因|错误)/.test(line) || line.includes('❌')) {
@@ -28,6 +44,48 @@ function formatMethodLine(line) {
     return `<p class="pol-line pol-line-note">${s}</p>`;
   }
   return `<p class="pol-line">${s}</p>`;
+}
+
+function formatMethodEntry(entry) {
+  const segHtml = Array.isArray(entry.segments) && entry.segments.length
+    ? renderSegments(entry.segments, Boolean(entry.verdict))
+    : escapeHtml(entry.text || '');
+  const refHtml = entry.examRef
+    ? `<span class="pol-entry-ref">${escapeHtml(entry.examRef)}</span>`
+    : '';
+
+  if (entry.verdict === 'wrong') {
+    return `
+      <div class="pol-entry pol-entry-wrong">
+        <span class="pol-verdict-pill pol-verdict-wrong"><span aria-hidden="true">❌</span> 错</span>
+        <span class="pol-entry-body">${segHtml}${refHtml}</span>
+      </div>
+    `;
+  }
+  if (entry.verdict === 'right') {
+    return `
+      <div class="pol-entry pol-entry-right">
+        <span class="pol-verdict-pill pol-verdict-right"><span aria-hidden="true">✅</span> 对</span>
+        <span class="pol-entry-body">${segHtml}${refHtml}</span>
+      </div>
+    `;
+  }
+  if (entry.kind === 'heading-bad') {
+    return `<p class="pol-line pol-line-head-bad">${segHtml}</p>`;
+  }
+  if (entry.kind === 'heading-good') {
+    return `<p class="pol-line pol-line-head-good">${segHtml}</p>`;
+  }
+  if (entry.kind === 'tip') {
+    return `<p class="pol-line pol-line-tip">${segHtml}${refHtml}</p>`;
+  }
+  if (entry.kind === 'note') {
+    return `<p class="pol-line pol-line-note">${segHtml}${refHtml}</p>`;
+  }
+  if (entry.kind === 'option') {
+    return `<p class="pol-line pol-line-option">${segHtml}${refHtml}</p>`;
+  }
+  return `<p class="pol-line pol-line-plain">${segHtml}${refHtml}</p>`;
 }
 
 export function initPoliticsView(store) {
@@ -319,7 +377,9 @@ export function initPoliticsView(store) {
               <h4 class="pol-card-title">${escapeHtml(it.title)}</h4>
               ${tagsHtml ? `<div class="pol-exam-tags">${tagsHtml}</div>` : ''}
               <div class="pol-card-body">
-                ${it.paragraphs.map(formatMethodLine).join('')}
+                ${Array.isArray(it.entries) && it.entries.length
+                  ? it.entries.map(formatMethodEntry).join('')
+                  : it.paragraphs.map(formatMethodLine).join('')}
               </div>
             </article>
           `;
@@ -338,6 +398,11 @@ export function initPoliticsView(store) {
             <button type="button" class="btn btn-sm ${state.methodHideMastered ? 'btn-primary' : 'btn-ghost'}" data-action="m-toggle" data-flag="methodHideMastered">隐藏已掌握</button>
           </div>
           <span class="pol-count-note">显示 <strong>${filtered.length}</strong> / ${allItems.length} 条</span>
+        </div>
+        <div class="pol-legend-bar" aria-label="对错标注图例">
+          <span class="pol-legend-item"><span class="pol-verdict-pill pol-verdict-wrong"><span aria-hidden="true">❌</span> 错</span> 墓碑词陷阱 / 错误选项</span>
+          <span class="pol-legend-item"><span class="pol-verdict-pill pol-verdict-right"><span aria-hidden="true">✅</span> 对</span> 正确表述 / 特例保留</span>
+          <span class="pol-legend-item"><mark class="pol-hl pol-hl-red">红字高亮</mark> 触发墓碑词 / 核心扣分点</span>
         </div>
       </section>
       <div class="pol-method-grid">${cardsHtml}</div>
@@ -562,20 +627,63 @@ export function initPoliticsView(store) {
           const factsHtml = it.facts.map((f, idx) => {
             const fKey = `${it.id}-${idx}`;
             const masked = state.kMask && !state.kRevealed.has(fKey);
+            const isVerdict = f.verdict === 'wrong' || f.verdict === 'right';
+            const ansHtml = Array.isArray(f.segments) && f.segments.length
+              ? renderSegments(f.segments, false)
+              : escapeHtml(f.answer);
+            const promptHtml = Array.isArray(f.promptSegments) && f.promptSegments.length
+              ? renderSegments(f.promptSegments, false)
+              : escapeHtml(f.prompt || '');
+
+            if (f.verdict === 'wrong') {
+              return `
+                <li class="pol-fact-row pol-fact-entry pol-entry-wrong">
+                  <span class="pol-verdict-pill pol-verdict-wrong"><span aria-hidden="true">❌</span> 错</span>
+                  <button type="button" class="pol-mask-val pol-mask-flex ${masked ? 'is-masked' : ''}" data-action="k-reveal" data-key="${fKey}">
+                    ${ansHtml}
+                  </button>
+                </li>
+              `;
+            }
+            if (f.verdict === 'right') {
+              return `
+                <li class="pol-fact-row pol-fact-entry pol-entry-right">
+                  <span class="pol-verdict-pill pol-verdict-right"><span aria-hidden="true">✅</span> 对</span>
+                  <button type="button" class="pol-mask-val pol-mask-flex ${masked ? 'is-masked' : ''}" data-action="k-reveal" data-key="${fKey}">
+                    ${ansHtml}
+                  </button>
+                </li>
+              `;
+            }
+            if (f.kind === 'mnemonic') {
+              return `
+                <li class="pol-fact-row pol-fact-entry pol-fact-mnemonic">
+                  <span class="pol-verdict-pill pol-verdict-mnemonic"><span aria-hidden="true">✅</span> 口诀</span>
+                  <button type="button" class="pol-mask-val pol-mask-flex ${masked ? 'is-masked' : ''}" data-action="k-reveal" data-key="${fKey}">
+                    ${ansHtml}
+                  </button>
+                </li>
+              `;
+            }
+
+            const rowCls = f.kind === 'warn'
+              ? 'pol-fact-row pol-fact-warn'
+              : (f.kind === 'section' ? 'pol-fact-row pol-fact-section' : 'pol-fact-row');
+
             if (f.prompt) {
               return `
-                <li class="pol-fact-row">
-                  <span class="pol-fact-prompt">${escapeHtml(f.prompt)}：</span>
+                <li class="${rowCls}">
+                  <span class="pol-fact-prompt">${promptHtml}：</span>
                   <button type="button" class="pol-mask-val ${masked ? 'is-masked' : ''}" data-action="k-reveal" data-key="${fKey}">
-                    ${escapeHtml(f.answer)}
+                    ${ansHtml}
                   </button>
                 </li>
               `;
             }
             return `
-              <li class="pol-fact-row">
+              <li class="${rowCls}">
                 <button type="button" class="pol-mask-val pol-mask-full ${masked ? 'is-masked' : ''}" data-action="k-reveal" data-key="${fKey}">
-                  ${escapeHtml(f.answer)}
+                  ${ansHtml}
                 </button>
               </li>
             `;
@@ -614,6 +722,12 @@ export function initPoliticsView(store) {
             <button type="button" class="btn btn-sm ${state.kHideMastered ? 'btn-primary' : 'btn-ghost'}" data-action="k-toggle" data-flag="kHideMastered">隐藏已背会</button>
           </div>
           <span class="pol-count-note">显示 <strong>${filteredK.length}</strong> / ${allK.length} 条</span>
+        </div>
+        <div class="pol-legend-bar" aria-label="知识点标注图例">
+          <span class="pol-legend-item"><span class="pol-verdict-pill pol-verdict-right"><span aria-hidden="true">✅</span> 对</span> 正确结论</span>
+          <span class="pol-legend-item"><span class="pol-verdict-pill pol-verdict-wrong"><span aria-hidden="true">❌</span> 错</span> 易错陷阱辨析</span>
+          <span class="pol-legend-item"><span class="pol-verdict-pill pol-verdict-mnemonic"><span aria-hidden="true">✅</span> 口诀</span> 速记口诀</span>
+          <span class="pol-legend-item"><mark class="pol-hl pol-hl-red">红字</mark> / <span class="pol-hl-blue">蓝字</span> 原书核心得分词</span>
         </div>
       </section>
       <div class="pol-k-grid">${kCardsHtml}</div>

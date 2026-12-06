@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VOCAB_PATH = ROOT / "data" / "vocab.json"
 QUESTIONS_PATH = ROOT / "data" / "questions.json"
+TRANSLATION_PATH = ROOT / "data" / "translation.json"
 WRITING_PATH = ROOT / "data" / "writing.json"
 
 VALID_SYNTAX_ROLES = {
@@ -261,6 +262,30 @@ def validate() -> int:
             errors.append(f"writing.meta.totalTrainableSentences={declared} != actual {len(seen_sids)}")
 
         print(f"[OK] Checked writing.json: {len(seen_sids)} trainable sentences, {len(models)} models, 0 banned clichés.")
+
+    # Translation Workshop dataset validation
+    if TRANSLATION_PATH.exists():
+        tdata = json.loads(TRANSLATION_PATH.read_text(encoding="utf-8"))
+        exams = tdata.get("exams", [])
+        seen_tids: set[str] = set()
+        if len(exams) < 4:
+            errors.append(f"translation.json: expected >=4 exams, got {len(exams)}")
+        for ex in exams:
+            yr = ex.get("year")
+            sents = ex.get("sentences", [])
+            if len(sents) != 5:
+                errors.append(f"translation.json[{yr}]: expected 5 sentences, got {len(sents)}")
+            for s in sents:
+                tid = str(s.get("id", "")).strip()
+                if not tid or tid in seen_tids:
+                    errors.append(f"translation.json[{yr}]: missing or duplicate id '{tid}'")
+                seen_tids.add(tid)
+                if not str(s.get("english", "")).strip() or not str(s.get("reference", "")).strip():
+                    errors.append(f"translation.json[{tid}]: missing english or reference")
+                rub = s.get("rubric", [])
+                if not rub or abs(sum(float(r.get("points", 0)) for r in rub) - 2.0) > 1e-6:
+                    errors.append(f"translation.json[{tid}]: rubric points must sum to 2.0")
+        print(f"[OK] Checked translation.json: {len(exams)} exams ({[e.get('year') for e in exams]}), {len(seen_tids)} sentences.")
 
     # Politics 4-dataset validation
     pol_dir = ROOT / "data" / "politics"

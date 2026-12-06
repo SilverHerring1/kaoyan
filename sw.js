@@ -1,15 +1,17 @@
 /* Kaoyan Studio Service Worker — Network-First (always fresh when online, offline fallback) */
 
-const CACHE_NAME = 'kaoyan-studio-v1';
+const CACHE_NAME = 'kaoyan-studio-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './assets/styles.css',
   './assets/app.js',
+  './assets/ai-grader.js',
   './assets/vocab.js',
   './assets/memorize.js',
   './assets/quiz.js',
+  './assets/translation.js',
   './assets/writing.js',
   './assets/stem.js',
   './assets/politics.js',
