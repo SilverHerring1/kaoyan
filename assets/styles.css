@@ -3679,6 +3679,97 @@ dialog.stem-ref-drawer[open]:where(:not([data-closing]))::backdrop {
   padding: 0.45rem 0.75rem;
 }
 
+.writing-vocab-drawer.is-signature {
+  background: #faf8ff;
+  border-color: #ddd6fe;
+}
+
+.writing-sig-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.65rem 0 0.35rem;
+}
+
+.writing-sig-intro {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.writing-sig-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+
+.writing-dim-box.is-signature {
+  border-color: #e9d5ff;
+}
+
+.writing-dim-title.is-signature {
+  color: #5b21b6;
+}
+
+.writing-sig-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.writing-sig-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.writing-sig-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.writing-sig-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.writing-sig-en {
+  font-size: 0.84rem;
+  color: var(--ink-primary);
+  word-break: break-word;
+}
+
+.writing-sig-mini-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.writing-sig-cn {
+  font-size: 0.79rem;
+  color: var(--ink-secondary);
+}
+
+.writing-sig-note {
+  font-size: 0.75rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+.writing-sig-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .writing-dim-vocab-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -5572,6 +5663,12 @@ dialog::backdrop {
   color: var(--accent);
 }
 
+.badge-violet {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  color: #5b21b6;
+}
+
 .tr-hero {
   padding: 1.15rem 1.25rem;
   display: flex;
@@ -6702,6 +6799,12 @@ dialog::backdrop {
   color: #78350f;
 }
 
+.wt-tier-banner.is-signature {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #4c1d95;
+}
+
 .wt-controls-row {
   display: flex;
   flex-wrap: wrap;
@@ -6809,6 +6912,12 @@ dialog::backdrop {
   border-color: #fdba74;
 }
 
+.wt-prio-badge.is-signature {
+  background: #ede9fe;
+  color: #5b21b6;
+  border-color: #c4b5fd;
+}
+
 .wt-prio-badge.is-medium {
   background: #dbeafe;
   color: #1e40af;
@@ -6877,6 +6986,17 @@ dialog::backdrop {
 
 .wt-card.is-depri {
   background: #fafafa;
+}
+
+.wt-card.is-signature {
+  border-left: 3px solid #7c3aed;
+  background: #fdfcff;
+}
+
+.wt-card.is-signature.is-mastered {
+  background: #f4fbf7;
+  border-color: var(--emerald-border);
+  border-left-color: #059669;
 }
 
 .wt-card-body {

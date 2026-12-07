@@ -270,9 +270,9 @@ def validate() -> int:
         wt_items = wtdata.get("items", [])
         wt_meta = wtdata.get("meta", {})
         seen_wtids: set[str] = set()
-        valid_tiers = {"core", "life", "deprioritized"}
-        valid_prios = {"high", "medium", "normal", "life", "low"}
-        tier_counts = {"core": 0, "life": 0, "deprioritized": 0}
+        valid_tiers = {"core", "life", "deprioritized", "signature"}
+        valid_prios = {"high", "medium", "normal", "life", "low", "signature"}
+        tier_counts = {"core": 0, "life": 0, "deprioritized": 0, "signature": 0}
         for idx, it in enumerate(wt_items):
             tid = str(it.get("id", "")).strip()
             if not tid or tid in seen_wtids:
@@ -288,9 +288,14 @@ def validate() -> int:
             for fkey in ("en", "cn", "category", "subtheme"):
                 if not str(it.get(fkey, "")).strip():
                     errors.append(f"writing-topics[{tid}]: empty {fkey}")
-            if tier == "deprioritized" and not str(it.get("note", "")).strip():
-                errors.append(f"writing-topics[{tid}]: deprioritized item missing note")
-        if tier_counts["core"] != 206 or tier_counts["life"] != 78 or tier_counts["deprioritized"] != 14:
+            if tier in {"deprioritized", "signature"} and not str(it.get("note", "")).strip():
+                errors.append(f"writing-topics[{tid}]: {tier} item missing note")
+        if (
+            tier_counts["core"] != 206
+            or tier_counts["life"] != 78
+            or tier_counts["deprioritized"] != 14
+            or tier_counts["signature"] != 35
+        ):
             errors.append(f"writing-topics: unexpected tier counts {tier_counts}")
         if wt_meta.get("totalItems") != len(wt_items):
             errors.append(f"writing-topics: meta.totalItems={wt_meta.get('totalItems')} != {len(wt_items)}")
@@ -298,7 +303,8 @@ def validate() -> int:
             errors.append(f"writing-topics: expected 17 examHistory years, got {len(wtdata.get('examHistory', []))}")
         print(
             f"[OK] Checked writing-topics.json: {len(wt_items)} items "
-            f"(core={tier_counts['core']}, life={tier_counts['life']}, deprioritized={tier_counts['deprioritized']}), "
+            f"(core={tier_counts['core']}, life={tier_counts['life']}, "
+            f"deprioritized={tier_counts['deprioritized']}, signature={tier_counts['signature']}), "
             f"{len(wtdata.get('examHistory', []))} exam-history years."
         )
 

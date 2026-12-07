@@ -261,7 +261,7 @@ export function initWritingView(store) {
     // Models filter
     modelFilter: 'all', // 'all' | 'big' | 'small'
     // 2027 Writing Topic Words state
-    topicTier: 'core', // 'core' | 'life' | 'deprioritized' | 'all'
+    topicTier: 'core', // 'core' | 'signature' | 'life' | 'deprioritized' | 'all'
     topicCategory: 'all', // 'all' | 'society' | 'education' | 'development' | 'daily' | 'quality'
     topicPriority: 'all', // 'all' | 'high' | 'hot'
     topicSearch: '',
@@ -270,6 +270,7 @@ export function initWritingView(store) {
     topicStarOnly: false,
     topicRevealed: new Set(),
     topicHistoryOpen: false,
+    bigSigDrawerOpen: false,
     // Transient typing drill answers (never trigger red before interaction)
     clozeValues: new Map(), // `${sid}::${idx}` -> user input
     clozeStatus: new Map(), // `${sid}::${idx}` -> 'correct' | 'wrong'
@@ -485,6 +486,12 @@ export function initWritingView(store) {
     const wordHint = wordStatus === 'ok' ? '字数黄金区间' : wordStatus === 'low' ? `建议再增约 ${minW - words} 词` : `略偏长，可精简至 ${maxW} 词内`;
 
     const activeDims = data.big.dimensions.filter((d) => state.bigDimIds.includes(d.id));
+    const sigItems = (getTopicData()?.items || []).filter((it) => it.tier === 'signature');
+    const sigGroups = new Map();
+    for (const it of sigItems) {
+      if (!sigGroups.has(it.subtheme)) sigGroups.set(it.subtheme, []);
+      sigGroups.get(it.subtheme).push(it);
+    }
 
     return `
       <div class="writing-grid">
@@ -573,6 +580,57 @@ export function initWritingView(store) {
                   .join('')}
               </div>
             </details>
+
+            ${sigItems.length ? `
+              <details id="writingBigSigDrawer" class="writing-vocab-drawer is-signature" ${state.bigSigDrawerOpen ? 'open' : ''}>
+                <summary class="disclosure-summary">
+                  <span class="disclosure-title">
+                    <span class="badge-chip badge-violet">防雷同大招</span>
+                    展开专属地道表达（尖塔 17 ＋ 足球 6 ＋ 实况/皇室 12 · 共 ${sigItems.length} 条附批注）
+                  </span>
+                  <span class="disclosure-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="writing-sig-drawer-body">
+                  <p class="writing-sig-intro">全部为不生僻、拼写稳的原生外刊级跨界词块与微例证：<strong>「全题型通用」</strong>图画与图表题皆可用；<strong>「足球真实案例 / 中场隐喻」</strong>仅用于个人品质、成长逆境或团队题，切忌硬塞宏观图表。</p>
+                  <div class="writing-sig-groups">
+                    ${[...sigGroups.entries()]
+                      .map(
+                        ([subtheme, list]) => `
+                        <div class="writing-dim-box is-signature">
+                          <div class="writing-dim-title is-signature">${escapeHtml(subtheme)}（${list.length} 条）</div>
+                          <ul class="writing-sig-list">
+                            ${list
+                              .map(
+                                (it) => `
+                                <li class="writing-sig-item">
+                                  <div class="writing-sig-head">
+                                    <strong class="writing-sig-en" lang="en">${escapeHtml(it.en)}</strong>
+                                    <div class="writing-sig-mini-acts">
+                                      <button type="button" class="wt-act-btn" data-action="speak-sentence" data-text="${escapeHtml(it.en)}" aria-label="朗读 ${escapeHtml(it.en)}"><span aria-hidden="true">🔊</span></button>
+                                      <span class="copy wt-copy-wrap">
+                                        <button type="button" class="wt-act-btn" data-action="wt-copy" data-text="${escapeHtml(it.en)}" aria-label="复制 ${escapeHtml(it.en)}"><span aria-hidden="true">📋</span></button>
+                                        <span class="copy-tip" role="status"></span>
+                                      </span>
+                                    </div>
+                                  </div>
+                                  <div class="writing-sig-cn">${escapeHtml(it.cn)}</div>
+                                  <div class="writing-sig-note">${escapeHtml(it.note)}</div>
+                                </li>`
+                              )
+                              .join('')}
+                          </ul>
+                        </div>`
+                      )
+                      .join('')}
+                  </div>
+                  <div class="writing-sig-foot">
+                    <button type="button" class="btn btn-xs btn-accent-soft" data-action="jump-signature-topics">
+                      去「27 主题词预测」遮罩默写 / 星标打卡 →
+                    </button>
+                  </div>
+                </div>
+              </details>
+            ` : ''}
 
             <div class="writing-sentence-list">
               ${p2.map((x) => renderSentenceCard(x.sentence, x.fills)).join('')}
@@ -883,6 +941,9 @@ export function initWritingView(store) {
   }
 
   function getPriorityBadgeHtml(priority) {
+    if (priority === 'signature') {
+      return '<span class="wt-prio-badge is-signature"><span aria-hidden="true">🎯</span> 专属防雷同大招</span>';
+    }
     if (priority === 'high') {
       return '<span class="wt-prio-badge is-high"><span aria-hidden="true">🔥</span> 27 首推优先</span>';
     }
@@ -959,7 +1020,7 @@ export function initWritingView(store) {
                  </div>`;
 
             return `
-              <article class="wt-card ${isMastered ? 'is-mastered' : ''} ${isStarred ? 'is-starred' : ''} ${item.tier === 'deprioritized' ? 'is-depri' : ''}" data-tid="${escapeHtml(item.id)}">
+              <article class="wt-card ${isMastered ? 'is-mastered' : ''} ${isStarred ? 'is-starred' : ''} ${item.tier === 'deprioritized' ? 'is-depri' : ''} ${item.tier === 'signature' ? 'is-signature' : ''}" data-tid="${escapeHtml(item.id)}">
                 <div class="wt-card-body">
                   ${enBlock}
                   ${cnBlock}
@@ -991,7 +1052,7 @@ export function initWritingView(store) {
           <section class="card wt-group-card">
             <div class="wt-group-head">
               <div class="wt-group-title-row">
-                <span class="badge-chip ${grp.tier === 'life' ? 'badge-sky' : grp.tier === 'deprioritized' ? 'badge-amber' : 'badge-indigo'}">${escapeHtml(grp.category)}</span>
+                <span class="badge-chip ${grp.tier === 'signature' ? 'badge-violet' : grp.tier === 'life' ? 'badge-sky' : grp.tier === 'deprioritized' ? 'badge-amber' : 'badge-indigo'}">${escapeHtml(grp.category)}</span>
                 <h4 class="wt-group-title">${escapeHtml(grp.subtheme)}</h4>
                 ${getPriorityBadgeHtml(grp.priority)}
               </div>
@@ -1023,7 +1084,9 @@ export function initWritingView(store) {
     const m = tData.meta || {};
     const allItems = tData.items;
     const coreItems = allItems.filter((x) => x.tier === 'core');
+    const sigItems = allItems.filter((x) => x.tier === 'signature');
     const coreMastered = coreItems.filter((x) => store.writingTopicMastered.has(x.id)).length;
+    const sigMastered = sigItems.filter((x) => store.writingTopicMastered.has(x.id)).length;
     const totalMastered = allItems.filter((x) => store.writingTopicMastered.has(x.id)).length;
     const totalStarred = allItems.filter((x) => store.writingTopicStarred.has(x.id)).length;
     const corePct = coreItems.length ? Math.round((coreMastered / coreItems.length) * 100) : 0;
@@ -1051,9 +1114,10 @@ export function initWritingView(store) {
             <div class="wt-strategy-eyebrow">
               <span class="badge-chip badge-indigo">27 考研精准预测 · AI 归来</span>
               <span class="badge-chip badge-emerald">必背核心已熟 ${coreMastered} / ${coreItems.length}（${corePct}%）</span>
+              ${sigItems.length ? `<span class="badge-chip badge-violet">防雷同大招已熟 ${sigMastered} / ${sigItems.length}</span>` : ''}
               <span class="badge-chip badge-sky">全表已熟 ${totalMastered} / ${allItems.length} · 星标 ${totalStarred}</span>
             </div>
-            <h3 class="wt-strategy-title">27 考研英语作文主题词预测（206 必背核心 ＋ 78 生活图表 ＋ 14 近年降频）</h3>
+            <h3 class="wt-strategy-title">27 考研英语作文主题词与专属防雷同大招（206 必背核心 ＋ ${sigItems.length} 防雷同大招 ＋ 78 生活图表 ＋ 14 降频）</h3>
           </div>
         </div>
         <div class="wt-strategy-grid">
@@ -1105,6 +1169,10 @@ export function initWritingView(store) {
               <span>必背核心词</span>
               <span class="count-badge">${m.coreCount || 206}</span>
             </button>
+            <button type="button" class="module-pill" data-wt-tier="signature" aria-pressed="${state.topicTier === 'signature'}">
+              <span>防雷同大招</span>
+              <span class="count-badge">${m.signatureCount || 35}</span>
+            </button>
             <button type="button" class="module-pill" data-wt-tier="life" aria-pressed="${state.topicTier === 'life'}">
               <span>生活化图表补充</span>
               <span class="count-badge">${m.lifeCount || 78}</span>
@@ -1115,7 +1183,7 @@ export function initWritingView(store) {
             </button>
             <button type="button" class="module-pill" data-wt-tier="all" aria-pressed="${state.topicTier === 'all'}">
               <span>全部词表</span>
-              <span class="count-badge">${m.totalItems || 298}</span>
+              <span class="count-badge">${m.totalItems || 333}</span>
             </button>
           </div>
         </div>
@@ -1141,6 +1209,12 @@ export function initWritingView(store) {
           </div>
         ` : ''}
 
+        ${state.topicTier === 'signature' ? `
+          <p class="wt-tier-banner is-signature">
+            <strong>浙江防雷同大招用法：</strong>${escapeHtml(m.signatureUsageTip || '')}
+          </p>
+        ` : ''}
+
         ${state.topicTier === 'life' ? `
           <p class="wt-tier-banner">
             <strong>考场保分用法：</strong>${escapeHtml(m.lifeUsageTip || '')}
@@ -1161,7 +1235,7 @@ export function initWritingView(store) {
               type="search"
               class="wt-search-input"
               value="${escapeHtml(state.topicSearch)}"
-              placeholder="搜英文、中文或场景（如 electric / 续航 / AI / 直播）…"
+              placeholder="搜英文、中文、出处或场景（如 pinpoint / catalyst / 曼联 / 皇室 / 续航）…"
               autocomplete="off"
             />
             <span class="wt-count-pill">显示 <strong id="wt27ResultCount">${filteredCount}</strong> 词</span>
@@ -1247,7 +1321,7 @@ export function initWritingView(store) {
     const masteredCount = store.writingMastered.size;
     const pct = totalTrainable ? Math.min(100, Math.round((masteredCount / totalTrainable) * 100)) : 0;
     const tData = getTopicData();
-    const topicTotal = tData?.meta?.totalItems || 298;
+    const topicTotal = tData?.meta?.totalItems || 333;
     const topicMastered = store.writingTopicMastered?.size || 0;
 
     panel.innerHTML = `
@@ -1469,6 +1543,15 @@ export function initWritingView(store) {
     if (!actBtn) return;
     const action = actBtn.dataset.action;
 
+    if (action === 'jump-signature-topics') {
+      state.subMode = 'topics';
+      state.topicTier = 'signature';
+      state.topicCategory = 'all';
+      state.topicPriority = 'all';
+      render();
+      document.getElementById('writingTopicsResults')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     if (action === 'wt-toggle-hide-mastered') {
       state.topicHideMastered = !state.topicHideMastered;
       render();
@@ -1653,6 +1736,8 @@ export function initWritingView(store) {
     (e) => {
       if (e.target && e.target.id === 'wt27HistoryDetails') {
         state.topicHistoryOpen = Boolean(e.target.open);
+      } else if (e.target && e.target.id === 'writingBigSigDrawer') {
+        state.bigSigDrawerOpen = Boolean(e.target.open);
       }
     },
     true
