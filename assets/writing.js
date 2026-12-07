@@ -55,16 +55,21 @@ function reportCopy(button, ok) {
 
 async function performCopy(button, target) {
   const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
-  if (!text) return;
+  await copyPlainText(button, text);
+}
+
+async function copyPlainText(button, text) {
+  const clean = String(text || '').trim();
+  if (!clean) return;
   try {
     if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-    } else if (!legacyCopy(text)) {
+      await navigator.clipboard.writeText(clean);
+    } else if (!legacyCopy(clean)) {
       throw new Error('Copy failed');
     }
     reportCopy(button, true);
   } catch {
-    if (legacyCopy(text)) {
+    if (legacyCopy(clean)) {
       reportCopy(button, true);
     } else {
       reportCopy(button, false);
@@ -239,7 +244,7 @@ export function initWritingView(store) {
   if (!panel) return { render() {} };
 
   const state = {
-    subMode: 'big', // 'big' | 'small' | 'models'
+    subMode: 'big', // 'big' | 'small' | 'models' | 'topics'
     drillLevel: 'L0', // 'L0' | 'L1' | 'L2'
     useExample: true,
     useAlt: false,
@@ -255,6 +260,16 @@ export function initWritingView(store) {
     smallClusterIds: ['event_info', 'event_flow', 'event_gain'],
     // Models filter
     modelFilter: 'all', // 'all' | 'big' | 'small'
+    // 2027 Writing Topic Words state
+    topicTier: 'core', // 'core' | 'life' | 'deprioritized' | 'all'
+    topicCategory: 'all', // 'all' | 'society' | 'education' | 'development' | 'daily' | 'quality'
+    topicPriority: 'all', // 'all' | 'high' | 'hot'
+    topicSearch: '',
+    topicMaskMode: 'off', // 'off' | 'en' | 'cn'
+    topicHideMastered: false,
+    topicStarOnly: false,
+    topicRevealed: new Set(),
+    topicHistoryOpen: false,
     // Transient typing drill answers (never trigger red before interaction)
     clozeValues: new Map(), // `${sid}::${idx}` -> user input
     clozeStatus: new Map(), // `${sid}::${idx}` -> 'correct' | 'wrong'
@@ -264,6 +279,10 @@ export function initWritingView(store) {
 
   function getWritingData() {
     return store.writingData;
+  }
+
+  function getTopicData() {
+    return store.writingTopicData;
   }
 
   function getDynamicBigFills(data) {
@@ -838,6 +857,338 @@ export function initWritingView(store) {
     `;
   }
 
+  // ============================================================================
+  // 2027 Writing Topic Words Workspace (206 core + 78 life + 14 deprioritized)
+  // ============================================================================
+  function getFilteredTopicItems(tData) {
+    const items = tData?.items || [];
+    const q = state.topicSearch.trim().toLowerCase();
+    return items.filter((item) => {
+      if (state.topicTier !== 'all' && item.tier !== state.topicTier) return false;
+      if (state.topicTier === 'core' && state.topicCategory !== 'all' && item.categoryId !== state.topicCategory) {
+        return false;
+      }
+      if (state.topicTier === 'core') {
+        if (state.topicPriority === 'high' && item.priority !== 'high') return false;
+        if (state.topicPriority === 'hot' && item.priority !== 'high' && item.priority !== 'medium') return false;
+      }
+      if (state.topicHideMastered && store.writingTopicMastered.has(item.id)) return false;
+      if (state.topicStarOnly && !store.writingTopicStarred.has(item.id)) return false;
+      if (q) {
+        const hay = `${item.en} ${item.cn} ${item.subtheme} ${item.category} ${item.note || ''} ${item.hypernym || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function getPriorityBadgeHtml(priority) {
+    if (priority === 'high') {
+      return '<span class="wt-prio-badge is-high"><span aria-hidden="true">🔥</span> 27 首推优先</span>';
+    }
+    if (priority === 'medium') {
+      return '<span class="wt-prio-badge is-medium"><span aria-hidden="true">⭐</span> 27 次推重点</span>';
+    }
+    if (priority === 'life') {
+      return '<span class="wt-prio-badge is-life"><span aria-hidden="true">🧩</span> 图表混眼熟</span>';
+    }
+    if (priority === 'low') {
+      return '<span class="wt-prio-badge is-low"><span aria-hidden="true">⬇️</span> 24–26 降频参考</span>';
+    }
+    return '<span class="wt-prio-badge is-normal">必背核心</span>';
+  }
+
+  function renderTopicsResultsHtml(tData) {
+    const filtered = getFilteredTopicItems(tData);
+    if (!filtered.length) {
+      return `
+        <section class="card empty-state wt-empty">
+          <p class="empty-title">当前筛选条件下暂无主题词</p>
+          <p class="empty-desc">
+            ${state.topicHideMastered
+              ? '该分类下的词条已全部标为「已掌握」！可关闭「隐藏已熟基础词」复盘，或切换其他主题分类。'
+              : '可尝试清空搜索词，或切回「全部五大类 / 全部核心」。'}
+          </p>
+        </section>
+      `;
+    }
+
+    const groups = new Map();
+    for (const item of filtered) {
+      const key = `${item.tier}::${item.category}::${item.subtheme}`;
+      if (!groups.has(key)) {
+        groups.set(key, {
+          tier: item.tier,
+          category: item.category,
+          subtheme: item.subtheme,
+          priority: item.priority,
+          hypernym: item.hypernym || '',
+          items: [],
+        });
+      }
+      groups.get(key).items.push(item);
+    }
+
+    return [...groups.values()]
+      .map((grp) => {
+        const masteredInGroup = grp.items.filter((it) => store.writingTopicMastered.has(it.id)).length;
+        const cardsHtml = grp.items
+          .map((item) => {
+            const isMastered = store.writingTopicMastered.has(item.id);
+            const isStarred = store.writingTopicStarred.has(item.id);
+            const isRevealed = state.topicRevealed.has(item.id);
+            const maskEn = state.topicMaskMode === 'en' && !isRevealed;
+            const maskCn = state.topicMaskMode === 'cn' && !isRevealed;
+
+            const enBlock = maskEn
+              ? `<button type="button" class="wt-mask-btn" data-action="wt-reveal" data-tid="${escapeHtml(item.id)}" aria-label="显示「${escapeHtml(item.cn)}」对应的英文表达">
+                   <span aria-hidden="true">👁️</span> 点击核对英文（默写自测）
+                 </button>`
+              : `<div class="wt-en-row">
+                   <span class="wt-en" lang="en">${escapeHtml(item.en)}</span>
+                   ${state.topicMaskMode === 'en' ? `<button type="button" class="wt-remask-btn" data-action="wt-reveal" data-tid="${escapeHtml(item.id)}" aria-label="重新遮住 ${escapeHtml(item.en)}">收起</button>` : ''}
+                 </div>`;
+
+            const cnBlock = maskCn
+              ? `<button type="button" class="wt-mask-btn is-cn" data-action="wt-reveal" data-tid="${escapeHtml(item.id)}" aria-label="显示 ${escapeHtml(item.en)} 的中文释义">
+                   <span aria-hidden="true">👁️</span> 点击查看中文释义
+                 </button>`
+              : `<div class="wt-cn-row">
+                   <span class="wt-cn">${escapeHtml(item.cn)}</span>
+                   ${state.topicMaskMode === 'cn' ? `<button type="button" class="wt-remask-btn" data-action="wt-reveal" data-tid="${escapeHtml(item.id)}" aria-label="重新遮住中文释义">收起</button>` : ''}
+                 </div>`;
+
+            return `
+              <article class="wt-card ${isMastered ? 'is-mastered' : ''} ${isStarred ? 'is-starred' : ''} ${item.tier === 'deprioritized' ? 'is-depri' : ''}" data-tid="${escapeHtml(item.id)}">
+                <div class="wt-card-body">
+                  ${enBlock}
+                  ${cnBlock}
+                  ${item.note ? `<p class="wt-card-note">${escapeHtml(item.note)}</p>` : ''}
+                </div>
+                <div class="wt-card-actions">
+                  <button type="button" class="wt-act-btn" data-action="speak-sentence" data-text="${escapeHtml(item.en)}" aria-label="朗读 ${escapeHtml(item.en)}">
+                    <span aria-hidden="true">🔊</span>
+                  </button>
+                  <span class="copy wt-copy-wrap">
+                    <button type="button" class="wt-act-btn" data-action="wt-copy" data-text="${escapeHtml(item.en)}" aria-label="复制 ${escapeHtml(item.en)}">
+                      <span aria-hidden="true">📋</span>
+                    </button>
+                    <span class="copy-tip" role="status"></span>
+                  </span>
+                  <button type="button" class="wt-act-btn ${isStarred ? 'is-star-on' : ''}" data-action="wt-star" data-tid="${escapeHtml(item.id)}" aria-pressed="${isStarred}" aria-label="${isStarred ? '取消星标' : '标为重点'} ${escapeHtml(item.en)}">
+                    <span aria-hidden="true">${isStarred ? '★' : '☆'}</span>
+                  </button>
+                  <button type="button" class="wt-master-btn ${isMastered ? 'is-on' : ''}" data-action="wt-master" data-tid="${escapeHtml(item.id)}" aria-pressed="${isMastered}" aria-label="${isMastered ? '取消已掌握' : '标记已掌握'} ${escapeHtml(item.en)}">
+                    ${isMastered ? '✓ 已熟' : '标熟'}
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        return `
+          <section class="card wt-group-card">
+            <div class="wt-group-head">
+              <div class="wt-group-title-row">
+                <span class="badge-chip ${grp.tier === 'life' ? 'badge-sky' : grp.tier === 'deprioritized' ? 'badge-amber' : 'badge-indigo'}">${escapeHtml(grp.category)}</span>
+                <h4 class="wt-group-title">${escapeHtml(grp.subtheme)}</h4>
+                ${getPriorityBadgeHtml(grp.priority)}
+              </div>
+              <span class="wt-group-count">已熟 ${masteredInGroup} / ${grp.items.length}</span>
+            </div>
+            ${grp.hypernym ? `<p class="wt-hypernym-bar"><strong>考场上位词兜底：</strong><span lang="en">${escapeHtml(grp.hypernym)}</span></p>` : ''}
+            <div class="wt-grid">${cardsHtml}</div>
+          </section>
+        `;
+      })
+      .join('');
+  }
+
+  function updateTopicsResultsOnly(tData) {
+    const resultsEl = document.getElementById('writingTopicsResults');
+    const countEl = document.getElementById('wt27ResultCount');
+    if (resultsEl) {
+      resultsEl.innerHTML = renderTopicsResultsHtml(tData);
+    }
+    if (countEl) {
+      countEl.textContent = String(getFilteredTopicItems(tData).length);
+    }
+  }
+
+  function renderTopicsWorkspace(tData) {
+    if (!tData || !Array.isArray(tData.items)) {
+      return '<section class="card empty-state"><p class="empty-title">27 主题词预测数据暂未加载</p></section>';
+    }
+    const m = tData.meta || {};
+    const allItems = tData.items;
+    const coreItems = allItems.filter((x) => x.tier === 'core');
+    const coreMastered = coreItems.filter((x) => store.writingTopicMastered.has(x.id)).length;
+    const totalMastered = allItems.filter((x) => store.writingTopicMastered.has(x.id)).length;
+    const totalStarred = allItems.filter((x) => store.writingTopicStarred.has(x.id)).length;
+    const corePct = coreItems.length ? Math.round((coreMastered / coreItems.length) * 100) : 0;
+    const filteredCount = getFilteredTopicItems(tData).length;
+
+    const historyRows = (tData.examHistory || [])
+      .map(
+        (h) => `
+          <tr>
+            <th scope="row">${escapeHtml(h.year)}</th>
+            <td><span class="wt-hist-cat">${escapeHtml(h.en1Cat)}</span></td>
+            <td>${escapeHtml(h.en1Topic)}</td>
+            <td><span class="wt-hist-cat">${escapeHtml(h.en2Cat)}</span></td>
+            <td>${escapeHtml(h.en2Topic)}</td>
+          </tr>
+        `
+      )
+      .join('');
+
+    return `
+      <!-- 2027 Priority Strategy Overview -->
+      <section class="card wt-strategy-card">
+        <div class="wt-strategy-top">
+          <div>
+            <div class="wt-strategy-eyebrow">
+              <span class="badge-chip badge-indigo">27 考研精准预测 · AI 归来</span>
+              <span class="badge-chip badge-emerald">必背核心已熟 ${coreMastered} / ${coreItems.length}（${corePct}%）</span>
+              <span class="badge-chip badge-sky">全表已熟 ${totalMastered} / ${allItems.length} · 星标 ${totalStarred}</span>
+            </div>
+            <h3 class="wt-strategy-title">27 考研英语作文主题词预测（206 必背核心 ＋ 78 生活图表 ＋ 14 近年降频）</h3>
+          </div>
+        </div>
+        <div class="wt-strategy-grid">
+          <div class="wt-strat-box is-high">
+            <div class="wt-strat-label"><span aria-hidden="true">🔥</span> 27 首推优先（${m.highPriorityCount || 36} 词）</div>
+            <p>${escapeHtml(m.priorityGuidance?.top || '')}</p>
+          </div>
+          <div class="wt-strat-box is-med">
+            <div class="wt-strat-label"><span aria-hidden="true">⭐</span> 27 次推重点（${m.mediumPriorityCount || 41} 词）</div>
+            <p>${escapeHtml(m.priorityGuidance?.secondary || '')}</p>
+          </div>
+          <div class="wt-strat-box is-low">
+            <div class="wt-strat-label"><span aria-hidden="true">⬇️</span> 24–26 已考降频（${m.deprioritizedCount || 14} 词）</div>
+            <p>${escapeHtml(m.priorityGuidance?.deprioritized || '')}</p>
+          </div>
+        </div>
+
+        <details id="wt27HistoryDetails" class="wt-history-details" ${state.topicHistoryOpen ? 'open' : ''}>
+          <summary class="disclosure-summary">
+            <span class="disclosure-title">
+              <span class="badge-chip badge-sky">命题概率</span>
+              展开 2010–2026 英一 / 英二大作文真题五大类分布统计（17 年）
+            </span>
+            <span class="disclosure-chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="wt-history-table-wrap">
+            <table class="wt-history-table">
+              <caption>2010–2026 年考研英语（一）与英语（二）大作文主题分类与主题词统计</caption>
+              <thead>
+                <tr>
+                  <th scope="col">年份</th>
+                  <th scope="col">英语一分类</th>
+                  <th scope="col">英语一主题词</th>
+                  <th scope="col">英语二分类</th>
+                  <th scope="col">英语二主题词</th>
+                </tr>
+              </thead>
+              <tbody>${historyRows}</tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <!-- Tier, Category, Priority & Self-Test Toolbar -->
+      <section class="card wt-toolbar-card">
+        <div class="wt-filter-row">
+          <div class="module-filter-bar" role="group" aria-label="主题词层级切换">
+            <button type="button" class="module-pill" data-wt-tier="core" aria-pressed="${state.topicTier === 'core'}">
+              <span>必背核心词</span>
+              <span class="count-badge">${m.coreCount || 206}</span>
+            </button>
+            <button type="button" class="module-pill" data-wt-tier="life" aria-pressed="${state.topicTier === 'life'}">
+              <span>生活化图表补充</span>
+              <span class="count-badge">${m.lifeCount || 78}</span>
+            </button>
+            <button type="button" class="module-pill" data-wt-tier="deprioritized" aria-pressed="${state.topicTier === 'deprioritized'}">
+              <span>近年降频提示</span>
+              <span class="count-badge">${m.deprioritizedCount || 14}</span>
+            </button>
+            <button type="button" class="module-pill" data-wt-tier="all" aria-pressed="${state.topicTier === 'all'}">
+              <span>全部词表</span>
+              <span class="count-badge">${m.totalItems || 298}</span>
+            </button>
+          </div>
+        </div>
+
+        ${state.topicTier === 'core' ? `
+          <div class="wt-subfilter-row">
+            <div class="wt-pill-cluster" role="group" aria-label="五大主题分类筛选">
+              <button type="button" class="subgroup-pill" data-wt-cat="all" aria-pressed="${state.topicCategory === 'all'}">全部五大类</button>
+              ${(tData.categories || [])
+                .map(
+                  (c) => `
+                  <button type="button" class="subgroup-pill" data-wt-cat="${escapeHtml(c.id)}" aria-pressed="${state.topicCategory === c.id}">
+                    ${escapeHtml(c.label)} (${c.count})
+                  </button>`
+                )
+                .join('')}
+            </div>
+            <div class="wt-pill-cluster" role="group" aria-label="27 优先级筛选">
+              <button type="button" class="btn btn-xs ${state.topicPriority === 'all' ? 'btn-solid' : 'btn-ghost'}" data-wt-prio="all" aria-pressed="${state.topicPriority === 'all'}">全部核心</button>
+              <button type="button" class="btn btn-xs ${state.topicPriority === 'high' ? 'btn-solid' : 'btn-ghost'}" data-wt-prio="high" aria-pressed="${state.topicPriority === 'high'}">🔥 仅 27 首推 (${m.highPriorityCount || 36})</button>
+              <button type="button" class="btn btn-xs ${state.topicPriority === 'hot' ? 'btn-solid' : 'btn-ghost'}" data-wt-prio="hot" aria-pressed="${state.topicPriority === 'hot'}">🔥+⭐ 27 热点 (${(m.highPriorityCount || 36) + (m.mediumPriorityCount || 41)})</button>
+            </div>
+          </div>
+        ` : ''}
+
+        ${state.topicTier === 'life' ? `
+          <p class="wt-tier-banner">
+            <strong>考场保分用法：</strong>${escapeHtml(m.lifeUsageTip || '')}
+          </p>
+        ` : ''}
+
+        ${state.topicTier === 'deprioritized' ? `
+          <p class="wt-tier-banner is-amber">
+            <strong>降频说明：</strong>以下 14 词建议混个眼熟、理解含义，但冲刺阶段背诵优先级低于核心表；若考题直接命中对应场景仍可正常调用。
+          </p>
+        ` : ''}
+
+        <div class="wt-controls-row">
+          <div class="wt-search-box">
+            <label for="wt27SearchInput" class="visually-hidden">搜索 27 作文主题词（中英文或细分场景）</label>
+            <input
+              id="wt27SearchInput"
+              type="search"
+              class="wt-search-input"
+              value="${escapeHtml(state.topicSearch)}"
+              placeholder="搜英文、中文或场景（如 electric / 续航 / AI / 直播）…"
+              autocomplete="off"
+            />
+            <span class="wt-count-pill">显示 <strong id="wt27ResultCount">${filteredCount}</strong> 词</span>
+          </div>
+
+          <div class="wt-mode-controls">
+            <div class="writing-seg-group" role="group" aria-label="自测遮罩模式">
+              <button type="button" class="btn btn-xs ${state.topicMaskMode === 'off' ? 'btn-solid' : 'btn-ghost'}" data-wt-mask="off" aria-pressed="${state.topicMaskMode === 'off'}">全显</button>
+              <button type="button" class="btn btn-xs ${state.topicMaskMode === 'en' ? 'btn-solid' : 'btn-ghost'}" data-wt-mask="en" aria-pressed="${state.topicMaskMode === 'en'}">看中默英</button>
+              <button type="button" class="btn btn-xs ${state.topicMaskMode === 'cn' ? 'btn-solid' : 'btn-ghost'}" data-wt-mask="cn" aria-pressed="${state.topicMaskMode === 'cn'}">看英默中</button>
+            </div>
+            <button type="button" class="btn btn-xs ${state.topicHideMastered ? 'btn-accent-soft' : 'btn-ghost'}" data-action="wt-toggle-hide-mastered" aria-pressed="${state.topicHideMastered}">
+              ${state.topicHideMastered ? '✓ 已隐藏熟词' : '隐藏已熟基础词'}
+            </button>
+            <button type="button" class="btn btn-xs ${state.topicStarOnly ? 'btn-accent-soft' : 'btn-ghost'}" data-action="wt-toggle-star-only" aria-pressed="${state.topicStarOnly}">
+              ${state.topicStarOnly ? '★ 仅看星标' : '☆ 仅看星标'}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div id="writingTopicsResults" class="wt-groups-stack">
+        ${renderTopicsResultsHtml(tData)}
+      </div>
+    `;
+  }
+
   function validateClozeInput(inputEl, announce = false) {
     const sid = inputEl.dataset.clozeSid;
     const idx = inputEl.dataset.clozeIdx;
@@ -895,6 +1246,9 @@ export function initWritingView(store) {
     const totalTrainable = data.meta?.totalTrainableSentences || 49;
     const masteredCount = store.writingMastered.size;
     const pct = totalTrainable ? Math.min(100, Math.round((masteredCount / totalTrainable) * 100)) : 0;
+    const tData = getTopicData();
+    const topicTotal = tData?.meta?.totalItems || 298;
+    const topicMastered = store.writingTopicMastered?.size || 0;
 
     panel.innerHTML = `
       <div class="panel-body">
@@ -904,10 +1258,11 @@ export function initWritingView(store) {
             <div>
               <div class="writing-hero-badges">
                 <span class="badge-chip badge-indigo">${escapeHtml(data.meta.style)}</span>
-                <span class="badge-chip badge-emerald">已背会 ${masteredCount} / ${totalTrainable} 句（${pct}%）</span>
+                <span class="badge-chip badge-emerald">骨架已背 ${masteredCount} / ${totalTrainable} 句（${pct}%）</span>
+                ${tData ? `<span class="badge-chip badge-sky">27 主题词已熟 ${topicMastered} / ${topicTotal}</span>` : ''}
               </div>
               <h2 class="writing-hero-title">考研英语一 · 防雷同脱模写作工坊</h2>
-              <p class="writing-hero-desc">保留高性价比最大公约数骨架（不增背诵量），彻底铲除万人撞车套话，改用拼写友好的 <em>Guardian / Economist</em> 自然外刊句式，支持实时积木拼装、字数监控与三档打字默写。</p>
+              <p class="writing-hero-desc">保留高性价比最大公约数骨架（不增背诵量），彻底铲除万人撞车套话，改用拼写友好的 <em>Guardian / Economist</em> 自然外刊句式，支持实时积木拼装、字数监控、三档打字默写与 27 主题词精准预测速刷。</p>
             </div>
             <div class="writing-progress-box">
               <div class="writing-progress-label">骨架句掌握度 <strong>${pct}%</strong></div>
@@ -931,9 +1286,13 @@ export function initWritingView(store) {
                 <span>近年真题套写对照</span>
                 <span class="count-badge">${data.models.length} 篇</span>
               </button>
+              <button type="button" class="module-pill" data-sub-mode="topics" aria-pressed="${state.subMode === 'topics'}">
+                <span>27 主题词预测</span>
+                <span class="count-badge">${topicTotal} 词</span>
+              </button>
             </div>
 
-            ${state.subMode !== 'models' ? `
+            ${(state.subMode === 'big' || state.subMode === 'small') ? `
               <div class="writing-drill-bar">
                 <div class="writing-seg-group" role="group" aria-label="三档背诵默写强度">
                   <button type="button" class="btn btn-xs ${state.drillLevel === 'L0' ? 'btn-solid' : 'btn-ghost'}" data-drill-level="L0" aria-pressed="${state.drillLevel === 'L0'}">L0 原文熟读</button>
@@ -960,7 +1319,9 @@ export function initWritingView(store) {
           ? renderBigWorkspace(data)
           : state.subMode === 'small'
             ? renderSmallWorkspace(data)
-            : renderModelsWorkspace(data)}
+            : state.subMode === 'models'
+              ? renderModelsWorkspace(data)
+              : renderTopicsWorkspace(tData)}
       </div>
     `;
   }
@@ -1073,9 +1434,74 @@ export function initWritingView(store) {
       return;
     }
 
+    const wtTierBtn = e.target.closest('[data-wt-tier]');
+    if (wtTierBtn) {
+      state.topicTier = wtTierBtn.dataset.wtTier;
+      state.topicCategory = 'all';
+      state.topicPriority = 'all';
+      render();
+      return;
+    }
+
+    const wtCatBtn = e.target.closest('[data-wt-cat]');
+    if (wtCatBtn) {
+      state.topicCategory = wtCatBtn.dataset.wtCat;
+      render();
+      return;
+    }
+
+    const wtPrioBtn = e.target.closest('[data-wt-prio]');
+    if (wtPrioBtn) {
+      state.topicPriority = wtPrioBtn.dataset.wtPrio;
+      render();
+      return;
+    }
+
+    const wtMaskBtn = e.target.closest('[data-wt-mask]');
+    if (wtMaskBtn) {
+      state.topicMaskMode = wtMaskBtn.dataset.wtMask;
+      state.topicRevealed.clear();
+      render();
+      return;
+    }
+
     const actBtn = e.target.closest('[data-action]');
     if (!actBtn) return;
     const action = actBtn.dataset.action;
+
+    if (action === 'wt-toggle-hide-mastered') {
+      state.topicHideMastered = !state.topicHideMastered;
+      render();
+      return;
+    }
+    if (action === 'wt-toggle-star-only') {
+      state.topicStarOnly = !state.topicStarOnly;
+      render();
+      return;
+    }
+    if (action === 'wt-reveal') {
+      const tid = actBtn.dataset.tid;
+      if (tid) {
+        if (state.topicRevealed.has(tid)) state.topicRevealed.delete(tid);
+        else state.topicRevealed.add(tid);
+        updateTopicsResultsOnly(getTopicData());
+      }
+      return;
+    }
+    if (action === 'wt-copy') {
+      copyPlainText(actBtn, actBtn.dataset.text || '');
+      return;
+    }
+    if (action === 'wt-master') {
+      const tid = actBtn.dataset.tid;
+      if (tid) store.toggleWritingTopicMastered(tid);
+      return;
+    }
+    if (action === 'wt-star') {
+      const tid = actBtn.dataset.tid;
+      if (tid) store.toggleWritingTopicStarred(tid);
+      return;
+    }
 
     if (action === 'toggle-example') {
       state.useExample = !state.useExample;
@@ -1203,6 +1629,11 @@ export function initWritingView(store) {
   );
 
   panel.addEventListener('input', (e) => {
+    if (e.target.id === 'wt27SearchInput') {
+      state.topicSearch = e.target.value;
+      updateTopicsResultsOnly(getTopicData());
+      return;
+    }
     if (e.target.matches('.cloze-input')) {
       const key = `${e.target.dataset.clozeSid}::${e.target.dataset.clozeIdx}`;
       state.clozeValues.set(key, e.target.value);
@@ -1216,6 +1647,16 @@ export function initWritingView(store) {
       state.dictationValues.set(e.target.dataset.dictSid, e.target.value);
     }
   });
+
+  panel.addEventListener(
+    'toggle',
+    (e) => {
+      if (e.target && e.target.id === 'wt27HistoryDetails') {
+        state.topicHistoryOpen = Boolean(e.target.open);
+      }
+    },
+    true
+  );
 
   panel.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.matches('.cloze-input')) {

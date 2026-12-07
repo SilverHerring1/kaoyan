@@ -23,6 +23,7 @@ VOCAB_PATH = ROOT / "data" / "vocab.json"
 QUESTIONS_PATH = ROOT / "data" / "questions.json"
 TRANSLATION_PATH = ROOT / "data" / "translation.json"
 WRITING_PATH = ROOT / "data" / "writing.json"
+WRITING_TOPICS_PATH = ROOT / "data" / "writing-topics.json"
 
 VALID_SYNTAX_ROLES = {
     "subject",
@@ -262,6 +263,44 @@ def validate() -> int:
             errors.append(f"writing.meta.totalTrainableSentences={declared} != actual {len(seen_sids)}")
 
         print(f"[OK] Checked writing.json: {len(seen_sids)} trainable sentences, {len(models)} models, 0 banned clichés.")
+
+    # 2027 Writing Topic Words dataset validation
+    if WRITING_TOPICS_PATH.exists():
+        wtdata = json.loads(WRITING_TOPICS_PATH.read_text(encoding="utf-8"))
+        wt_items = wtdata.get("items", [])
+        wt_meta = wtdata.get("meta", {})
+        seen_wtids: set[str] = set()
+        valid_tiers = {"core", "life", "deprioritized"}
+        valid_prios = {"high", "medium", "normal", "life", "low"}
+        tier_counts = {"core": 0, "life": 0, "deprioritized": 0}
+        for idx, it in enumerate(wt_items):
+            tid = str(it.get("id", "")).strip()
+            if not tid or tid in seen_wtids:
+                errors.append(f"writing-topics[{idx}]: missing or duplicate id '{tid}'")
+            seen_wtids.add(tid)
+            tier = it.get("tier")
+            if tier not in valid_tiers:
+                errors.append(f"writing-topics[{tid}]: invalid tier '{tier}'")
+            else:
+                tier_counts[tier] += 1
+            if it.get("priority") not in valid_prios:
+                errors.append(f"writing-topics[{tid}]: invalid priority '{it.get('priority')}'")
+            for fkey in ("en", "cn", "category", "subtheme"):
+                if not str(it.get(fkey, "")).strip():
+                    errors.append(f"writing-topics[{tid}]: empty {fkey}")
+            if tier == "deprioritized" and not str(it.get("note", "")).strip():
+                errors.append(f"writing-topics[{tid}]: deprioritized item missing note")
+        if tier_counts["core"] != 206 or tier_counts["life"] != 78 or tier_counts["deprioritized"] != 14:
+            errors.append(f"writing-topics: unexpected tier counts {tier_counts}")
+        if wt_meta.get("totalItems") != len(wt_items):
+            errors.append(f"writing-topics: meta.totalItems={wt_meta.get('totalItems')} != {len(wt_items)}")
+        if len(wtdata.get("examHistory", [])) != 17:
+            errors.append(f"writing-topics: expected 17 examHistory years, got {len(wtdata.get('examHistory', []))}")
+        print(
+            f"[OK] Checked writing-topics.json: {len(wt_items)} items "
+            f"(core={tier_counts['core']}, life={tier_counts['life']}, deprioritized={tier_counts['deprioritized']}), "
+            f"{len(wtdata.get('examHistory', []))} exam-history years."
+        )
 
     # Translation Workshop dataset validation
     if TRANSLATION_PATH.exists():

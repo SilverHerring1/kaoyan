@@ -47,12 +47,15 @@ export function createStore() {
     questionData: null,
     translationData: null,
     writingData: null,
+    writingTopicData: null,
     questionsByVocabId: new Map(),
     activeSubject: 'english',
     activePanel: 'panel-vocab',
     starred: new Set(),
     mastered: new Set(),
     writingMastered: new Set(),
+    writingTopicMastered: new Set(),
+    writingTopicStarred: new Set(),
     answers: {},
     mistakes: new Set(),
     drafts: {},
@@ -75,6 +78,18 @@ export function createStore() {
       this.notify('writing-mastered');
     },
 
+    toggleWritingTopicMastered(tid) {
+      if (this.writingTopicMastered.has(tid)) this.writingTopicMastered.delete(tid);
+      else this.writingTopicMastered.add(tid);
+      this.notify('writing-topic-mastered');
+    },
+
+    toggleWritingTopicStarred(tid) {
+      if (this.writingTopicStarred.has(tid)) this.writingTopicStarred.delete(tid);
+      else this.writingTopicStarred.add(tid);
+      this.notify('writing-topic-starred');
+    },
+
     subscribe(fn) {
       this.listeners.add(fn);
       return () => this.listeners.delete(fn);
@@ -95,6 +110,8 @@ export function createStore() {
         if (Array.isArray(parsed.starred)) this.starred = new Set(parsed.starred);
         if (Array.isArray(parsed.mastered)) this.mastered = new Set(parsed.mastered);
         if (Array.isArray(parsed.writingMastered)) this.writingMastered = new Set(parsed.writingMastered);
+        if (Array.isArray(parsed.writingTopicMastered)) this.writingTopicMastered = new Set(parsed.writingTopicMastered);
+        if (Array.isArray(parsed.writingTopicStarred)) this.writingTopicStarred = new Set(parsed.writingTopicStarred);
         if (parsed.answers && typeof parsed.answers === 'object') this.answers = parsed.answers;
         if (Array.isArray(parsed.mistakes)) this.mistakes = new Set(parsed.mistakes);
         if (parsed.drafts && typeof parsed.drafts === 'object') this.drafts = parsed.drafts;
@@ -134,6 +151,8 @@ export function createStore() {
           starred: [...this.starred],
           mastered: [...this.mastered],
           writingMastered: [...this.writingMastered],
+          writingTopicMastered: [...this.writingTopicMastered],
+          writingTopicStarred: [...this.writingTopicStarred],
           answers: this.answers,
           mistakes: [...this.mistakes],
           drafts: this.drafts,
@@ -163,6 +182,8 @@ export function createStore() {
         starred: [...this.starred],
         mastered: [...this.mastered],
         writingMastered: [...this.writingMastered],
+        writingTopicMastered: [...this.writingTopicMastered],
+        writingTopicStarred: [...this.writingTopicStarred],
         answers: this.answers,
         mistakes: [...this.mistakes],
         drafts: this.drafts,
@@ -186,6 +207,8 @@ export function createStore() {
       if (Array.isArray(parsed.starred)) this.starred = new Set(parsed.starred);
       if (Array.isArray(parsed.mastered)) this.mastered = new Set(parsed.mastered);
       if (Array.isArray(parsed.writingMastered)) this.writingMastered = new Set(parsed.writingMastered);
+      if (Array.isArray(parsed.writingTopicMastered)) this.writingTopicMastered = new Set(parsed.writingTopicMastered);
+      if (Array.isArray(parsed.writingTopicStarred)) this.writingTopicStarred = new Set(parsed.writingTopicStarred);
       if (parsed.answers && typeof parsed.answers === 'object') this.answers = parsed.answers;
       if (Array.isArray(parsed.mistakes)) this.mistakes = new Set(parsed.mistakes);
       if (parsed.drafts && typeof parsed.drafts === 'object') this.drafts = parsed.drafts;
@@ -547,11 +570,12 @@ async function bootstrap() {
   initBackToTop();
 
   try {
-    const [vocabRes, qRes, transRes, writingRes] = await Promise.all([
+    const [vocabRes, qRes, transRes, writingRes, writingTopicsRes] = await Promise.all([
       fetch('./data/vocab.json'),
       fetch('./data/questions.json'),
       fetch('./data/translation.json'),
       fetch('./data/writing.json'),
+      fetch('./data/writing-topics.json'),
     ]);
     if (!vocabRes.ok || !qRes.ok) {
       throw new Error(`HTTP ${vocabRes.status} / ${qRes.status}`);
@@ -563,6 +587,9 @@ async function bootstrap() {
     }
     if (writingRes.ok) {
       store.writingData = await writingRes.json();
+    }
+    if (writingTopicsRes.ok) {
+      store.writingTopicData = await writingTopicsRes.json();
     }
   } catch (err) {
     const main = document.getElementById('main-content');
