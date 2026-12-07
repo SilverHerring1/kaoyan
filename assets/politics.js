@@ -4,6 +4,7 @@ const SUB_TABS = [
   { id: 'methods', label: '墓碑词 & 3 秒排雷', countKey: 'methods' },
   { id: 'quiz', label: '遴选 133 题实战', countKey: 'quiz' },
   { id: 'knowledge', label: '一页纸 100 考点 & 配对', countKey: 'knowledge' },
+  { id: 'timeline', label: '史纲与时政时间轴', countKey: 'timeline' },
   { id: 'ca', label: '肖重点时政 25 专题', countKey: 'ca' },
 ];
 
@@ -99,7 +100,7 @@ export function initPoliticsView(store) {
     loading: false,
     error: null,
     activeTab: 'methods',
-    data: { methods: null, quiz: null, knowledge: null, ca: null },
+    data: { methods: null, quiz: null, knowledge: null, timeline: null, ca: null },
 
     // Tab 1: Methods & 3-second Quick Judge
     qjOrder: [],
@@ -132,7 +133,27 @@ export function initPoliticsView(store) {
     kStarOnly: false,
     kHideMastered: false,
 
-    // Tab 4: Current Affairs
+    // Tab 4: History & Current Affairs Timeline (1840-2026)
+    tlEra: 'all',
+    tlThread: 'all',
+    tlSearch: '',
+    tlMask: false,
+    tlRevealed: new Set(),
+    tlBoundaryOnly: false,
+    tlStarOnly: false,
+    tlHideMastered: false,
+    tlDrillOpen: false,
+    tlDrillMode: 'order', // 'order' | 'hat'
+    tlOrderIdx: 0,
+    tlOrderShuffled: [],
+    tlOrderPicked: [],
+    tlHatIdx: 0,
+    tlHatRightOrder: [],
+    tlHatSelLeft: null,
+    tlHatMatched: new Set(),
+    tlHatWrongFlash: null,
+
+    // Tab 5: Current Affairs
     caScope: 'all', // all | domestic | intl
     caSearch: '',
     caMask: false,
@@ -148,24 +169,28 @@ export function initPoliticsView(store) {
     state.loading = true;
     renderLoading();
     try {
-      const [mRes, qRes, kRes, caRes] = await Promise.all([
+      const [mRes, qRes, kRes, tlRes, caRes] = await Promise.all([
         fetch('./data/politics/methods.json'),
         fetch('./data/politics/quiz.json'),
         fetch('./data/politics/knowledge.json'),
+        fetch('./data/politics/timeline.json'),
         fetch('./data/politics/current_affairs.json'),
       ]);
       if (!mRes.ok || !qRes.ok || !kRes.ok || !caRes.ok) {
         throw new Error(`HTTP ${mRes.status}/${qRes.status}/${kRes.status}/${caRes.status}`);
       }
-      const [methods, quiz, knowledge, ca] = await Promise.all([
+      const [methods, quiz, knowledge, timeline, ca] = await Promise.all([
         mRes.json(),
         qRes.json(),
         kRes.json(),
+        tlRes.ok ? tlRes.json() : Promise.resolve(null),
         caRes.json(),
       ]);
-      state.data = { methods, quiz, knowledge, ca };
+      state.data = { methods, quiz, knowledge, timeline, ca };
       state.qjOrder = Array.from({ length: (methods.quickJudge || []).length }, (_, i) => i);
       resetPairDeck(0);
+      resetTlOrderDrill(0);
+      resetTlHatDrill(0);
       state.loaded = true;
       state.error = null;
     } catch (err) {
@@ -187,6 +212,30 @@ export function initPoliticsView(store) {
     state.pairWrongFlash = null;
   }
 
+  function resetTlOrderDrill(idx) {
+    const drills = state.data.timeline?.orderDrills || [];
+    if (!drills.length) return;
+    state.tlOrderIdx = Math.max(0, Math.min(idx, drills.length - 1));
+    const items = drills[state.tlOrderIdx].items || [];
+    let order = shuffleIndices(items.length);
+    if (order.every((v, i) => v === i) && order.length > 1) {
+      [order[0], order[1]] = [order[1], order[0]];
+    }
+    state.tlOrderShuffled = order;
+    state.tlOrderPicked = [];
+  }
+
+  function resetTlHatDrill(idx) {
+    const drills = state.data.timeline?.hatDrills || [];
+    if (!drills.length) return;
+    state.tlHatIdx = Math.max(0, Math.min(idx, drills.length - 1));
+    const pairs = drills[state.tlHatIdx].pairs || [];
+    state.tlHatRightOrder = shuffleIndices(pairs.length);
+    state.tlHatSelLeft = null;
+    state.tlHatMatched = new Set();
+    state.tlHatWrongFlash = null;
+  }
+
   function renderLoading() {
     root.innerHTML = `
       <section class="card pol-loading">
@@ -201,6 +250,7 @@ export function initPoliticsView(store) {
       methods: state.data.methods?.items?.length || 73,
       quiz: state.data.quiz?.questions?.length || 133,
       knowledge: state.data.knowledge?.items?.length || 100,
+      timeline: state.data.timeline?.events?.length || 65,
       ca: state.data.ca?.meta?.totalItems || 269,
     };
   }
@@ -272,6 +322,9 @@ export function initPoliticsView(store) {
       </div>
       <div id="pol-panel-knowledge" role="tabpanel" aria-labelledby="pol-tab-knowledge" ${state.activeTab === 'knowledge' ? '' : 'hidden="until-found"'}>
         <div class="pol-panel-inner" id="polInnerKnowledge"></div>
+      </div>
+      <div id="pol-panel-timeline" role="tabpanel" aria-labelledby="pol-tab-timeline" ${state.activeTab === 'timeline' ? '' : 'hidden="until-found"'}>
+        <div class="pol-panel-inner" id="polInnerTimeline"></div>
       </div>
       <div id="pol-panel-ca" role="tabpanel" aria-labelledby="pol-tab-ca" ${state.activeTab === 'ca' ? '' : 'hidden="until-found"'}>
         <div class="pol-panel-inner" id="polInnerCa"></div>
@@ -832,6 +885,329 @@ export function initPoliticsView(store) {
     `;
   }
 
+  function renderTimelinePanel() {
+    const el = root.querySelector('#polInnerTimeline');
+    const tl = state.data.timeline;
+    if (!el) return;
+    if (!tl || !Array.isArray(tl.events)) {
+      el.innerHTML = '<section class="card pol-empty">史纲与时政时间轴数据暂未加载。</section>';
+      return;
+    }
+
+    const eras = tl.eras || [];
+    const threads = tl.threads || [];
+    const threadLabelMap = new Map(threads.map((t) => [t.id, t.label]));
+    const allEvents = tl.events || [];
+    const kw = state.tlSearch.trim().toLowerCase();
+
+    const filtered = allEvents.filter((ev) => {
+      if (state.tlEra !== 'all' && ev.eraId !== state.tlEra) return false;
+      if (state.tlThread !== 'all' && !(ev.tags || []).includes(state.tlThread)) return false;
+      if (state.tlBoundaryOnly && !ev.isBoundary) return false;
+      if (state.tlStarOnly && !store.politicsStarred.has(ev.id)) return false;
+      if (state.tlHideMastered && store.politicsMastered.has(ev.id)) return false;
+      if (kw) {
+        const hay = `${ev.dateLabel} ${ev.location || ''} ${ev.title} ${ev.hat} ${ev.summary} ${ev.confuseWith || ''} ${ev.boundaryLabel || ''}`.toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+
+    // 1. Horizontal Era Ribbon (matches user's horizontal dashed-period sketch)
+    const ribbonSegmentsHtml = eras
+      .map((era) => {
+        const active = state.tlEra === era.id;
+        const cnt = allEvents.filter((x) => x.eraId === era.id).length;
+        return `
+          <button
+            type="button"
+            class="pol-tl-seg ${active ? 'is-active' : ''}"
+            data-tone="${escapeHtml(era.tone)}"
+            data-action="tl-era"
+            data-val="${escapeHtml(era.id)}"
+            aria-pressed="${active ? 'true' : 'false'}"
+          >
+            <span class="pol-tl-seg-name">${escapeHtml(era.name.replace(/战争时期$|革命时期$|建设新时期$|革命与建设时期$|至 2026 时政$/, '').replace(/^中国特色社会主义/, ''))}</span>
+            <span class="pol-tl-seg-span">${escapeHtml(era.span)}</span>
+            <span class="pol-tl-seg-cnt">${cnt} 节点</span>
+          </button>
+        `;
+      })
+      .join('');
+
+    // 2. Anti-confusion Drill Box (Order + Hat Match) inside searchable <details>
+    const orderDrills = tl.orderDrills || [];
+    const hatDrills = tl.hatDrills || [];
+    let drillBodyHtml = '';
+
+    if (state.tlDrillMode === 'order' && orderDrills.length) {
+      const cur = orderDrills[state.tlOrderIdx] || orderDrills[0];
+      const items = cur.items || [];
+      const orderTabs = orderDrills
+        .map(
+          (d, i) => `
+          <button type="button" class="pill-btn ${i === state.tlOrderIdx ? 'active' : ''}" data-action="tl-order-deck" data-idx="${i}">
+            排雷组 ${i + 1}
+          </button>`
+        )
+        .join('');
+
+      const isDone = state.tlOrderPicked.length === items.length;
+      const isAllRight = isDone && state.tlOrderPicked.every((origIdx, pos) => origIdx === pos);
+
+      const poolHtml = state.tlOrderShuffled
+        .map((origIdx) => {
+          const item = items[origIdx];
+          const chosenPos = state.tlOrderPicked.indexOf(origIdx);
+          const isPicked = chosenPos >= 0;
+          return `
+            <button
+              type="button"
+              class="pol-tl-ord-btn ${isPicked ? 'is-picked' : ''}"
+              data-action="tl-order-pick"
+              data-orig="${origIdx}"
+              ${isDone ? 'disabled' : ''}
+            >
+              <span class="pol-tl-ord-seq">${isPicked ? chosenPos + 1 : '○'}</span>
+              <span class="pol-tl-ord-txt">${escapeHtml(item.label)}</span>
+              ${isDone ? `<span class="pol-tl-ord-date">${escapeHtml(item.date)}</span>` : ''}
+            </button>
+          `;
+        })
+        .join('');
+
+      const verdictHtml = isDone
+        ? `
+          <div class="pol-tl-ord-verdict ${isAllRight ? 'is-ok' : 'is-err'}">
+            <strong>${isAllRight ? '✅ 先后顺序全对！这条脉络已经焊死。' : '❌ 顺序有交叉！正确时间链如下：'}</strong>
+            <ol class="pol-tl-ord-ans">
+              ${items.map((it) => `<li><code>${escapeHtml(it.date)}</code> · ${escapeHtml(it.label)}</li>`).join('')}
+            </ol>
+            <p class="pol-tl-ord-exp">${escapeHtml(cur.explain)}</p>
+          </div>
+        `
+        : `<p class="pol-tl-ord-progress">已依次选定 <strong>${state.tlOrderPicked.length} / ${items.length}</strong> 个事件（点击已选可撤销，排满 4 项自动核对）</p>`;
+
+      drillBodyHtml = `
+        <div class="pol-tl-drill-decks">${orderTabs}</div>
+        <div class="pol-tl-drill-prompt">
+          <strong>${escapeHtml(cur.title)}</strong>
+          <span>${escapeHtml(cur.hint)}</span>
+        </div>
+        <div class="pol-tl-ord-grid">${poolHtml}</div>
+        ${verdictHtml}
+        <div class="pol-tl-drill-footer">
+          <button type="button" class="btn btn-subtle btn-sm" data-action="tl-order-reset">重洗本组</button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="tl-order-next">下一组排序 →</button>
+        </div>
+      `;
+    } else if (hatDrills.length) {
+      const cur = hatDrills[state.tlHatIdx] || hatDrills[0];
+      const pairs = cur.pairs || [];
+      const hatTabs = hatDrills
+        .map(
+          (d, i) => `
+          <button type="button" class="pill-btn ${i === state.tlHatIdx ? 'active' : ''}" data-action="tl-hat-deck" data-idx="${i}">
+            配帽组 ${i + 1}
+          </button>`
+        )
+        .join('');
+      const allMatched = state.tlHatMatched.size === pairs.length;
+
+      const leftHtml = pairs
+        .map((p, idx) => {
+          const matched = state.tlHatMatched.has(idx);
+          const sel = state.tlHatSelLeft === idx;
+          return `
+            <button type="button" class="pol-pair-btn ${matched ? 'is-matched' : ''} ${sel ? 'is-selected' : ''}"
+              data-action="tl-hat-left" data-idx="${idx}" ${matched ? 'disabled' : ''}>
+              ${matched ? '✓ ' : ''}${escapeHtml(p.left)}
+            </button>
+          `;
+        })
+        .join('');
+
+      const rightHtml = state.tlHatRightOrder
+        .map((origIdx) => {
+          const p = pairs[origIdx];
+          if (!p) return '';
+          const matched = state.tlHatMatched.has(origIdx);
+          const wrong = state.tlHatWrongFlash === origIdx;
+          return `
+            <button type="button" class="pol-pair-btn ${matched ? 'is-matched' : ''} ${wrong ? 'is-wrong' : ''}"
+              data-action="tl-hat-right" data-orig="${origIdx}" ${matched ? 'disabled' : ''}>
+              ${matched ? '✓ ' : ''}${escapeHtml(p.right)}
+            </button>
+          `;
+        })
+        .join('');
+
+      drillBodyHtml = `
+        <div class="pol-tl-drill-decks">${hatTabs}</div>
+        <div class="pol-tl-drill-prompt">
+          <strong>${escapeHtml(cur.title)}</strong>
+          <span>先点左侧事件/会议，再点右侧对应的官方帽子（已配对 ${state.tlHatMatched.size} / ${pairs.length}）</span>
+        </div>
+        <div class="pol-pair-board">
+          <div class="pol-pair-col">${leftHtml}</div>
+          <div class="pol-pair-col">${rightHtml}</div>
+        </div>
+        ${allMatched ? '<p class="pol-pair-done">✅ 本组 4 顶官方帽子全部配对正确！</p>' : ''}
+        <div class="pol-tl-drill-footer">
+          <button type="button" class="btn btn-subtle btn-sm" data-action="tl-hat-reset">重洗本组</button>
+        </div>
+      `;
+    }
+
+    // 3. Thread Filter Pills
+    const threadPillsHtml = threads
+      .map((th) => {
+        const cnt = th.id === 'all' ? allEvents.length : allEvents.filter((x) => (x.tags || []).includes(th.id)).length;
+        return `
+          <button type="button" class="pill-btn ${state.tlThread === th.id ? 'active' : ''}" data-action="tl-thread" data-val="${escapeHtml(th.id)}">
+            ${escapeHtml(th.label)} (${cnt})
+          </button>
+        `;
+      })
+      .join('');
+
+    // 4. Era-Banded Vertical Timeline
+    const erasToShow = eras
+      .map((era) => ({
+        era,
+        items: filtered.filter((ev) => ev.eraId === era.id),
+      }))
+      .filter((g) => g.items.length > 0);
+
+    const bandsHtml = erasToShow.length
+      ? erasToShow
+          .map(({ era, items }, bandIdx) => {
+            const pivotCnt = items.filter((x) => x.isBoundary).length;
+            const nodesHtml = items
+              .map((ev) => {
+                const starred = store.politicsStarred.has(ev.id);
+                const mastered = store.politicsMastered.has(ev.id);
+                const revealed = !state.tlMask || state.tlRevealed.has(ev.id);
+                const tagChips = (ev.tags || [])
+                  .filter((t) => t !== 'boundary')
+                  .slice(0, 3)
+                  .map((t) => `<span class="pol-tl-tag pol-tl-tag-${escapeHtml(t)}">${escapeHtml(threadLabelMap.get(t) || t)}</span>`)
+                  .join('');
+
+                const hatBlock = revealed
+                  ? `<div class="pol-tl-hat">
+                       <span class="pol-tl-hat-label">核心意义</span>
+                       <span class="pol-tl-hat-text">${escapeHtml(ev.hat)}</span>
+                       ${state.tlMask ? `<button type="button" class="pol-tl-remask" data-action="tl-reveal" data-id="${escapeHtml(ev.id)}">收起</button>` : ''}
+                     </div>`
+                  : `<button type="button" class="pol-tl-mask-btn" data-action="tl-reveal" data-id="${escapeHtml(ev.id)}" aria-label="显示「${escapeHtml(ev.title)}」的核心意义与帽子">
+                       <span aria-hidden="true">👁️</span> 点击核对核心意义与官方帽子
+                     </button>`;
+
+                return `
+                  <article class="pol-tl-node ${ev.isBoundary ? 'is-boundary' : ''} ${mastered ? 'is-mastered' : ''} ${starred ? 'is-starred' : ''}" data-id="${escapeHtml(ev.id)}">
+                    <span class="pol-tl-dot" aria-hidden="true"></span>
+                    <div class="pol-tl-card">
+                      <div class="pol-tl-card-head">
+                        <div class="pol-tl-meta-left">
+                          <time class="pol-tl-date">${escapeHtml(ev.dateLabel)}</time>
+                          ${ev.location ? `<span class="pol-tl-loc">${escapeHtml(ev.location)}</span>` : ''}
+                          ${ev.isBoundary ? `<span class="pol-tl-pivot-pill">分界枢纽 · ${escapeHtml(ev.boundaryLabel)}</span>` : ''}
+                          ${tagChips}
+                        </div>
+                        <div class="pol-card-actions">
+                          <button type="button" class="pol-icon-toggle ${starred ? 'active-star' : ''}" data-action="pol-star" data-id="${escapeHtml(ev.id)}" aria-pressed="${starred}" aria-label="星标 ${escapeHtml(ev.title)}">${starred ? '★' : '☆'}</button>
+                          <button type="button" class="pol-icon-toggle ${mastered ? 'active-ok' : ''}" data-action="pol-master" data-id="${escapeHtml(ev.id)}" aria-pressed="${mastered}" aria-label="标记已熟 ${escapeHtml(ev.title)}">✓</button>
+                        </div>
+                      </div>
+                      <h4 class="pol-tl-title">${escapeHtml(ev.title)}</h4>
+                      ${hatBlock}
+                      <p class="pol-tl-summary">${escapeHtml(ev.summary)}</p>
+                      ${ev.confuseWith ? `<p class="pol-tl-confuse"><strong>防搞反辨析：</strong>${escapeHtml(ev.confuseWith)}</p>` : ''}
+                    </div>
+                  </article>
+                `;
+              })
+              .join('');
+
+            return `
+              <section class="pol-tl-era-band ${bandIdx > 0 ? 'has-divider' : ''}" data-era-id="${escapeHtml(era.id)}" data-tone="${escapeHtml(era.tone)}">
+                <header class="pol-tl-era-head">
+                  <div class="pol-tl-era-title-row">
+                    <span class="pol-tl-era-num">阶段 0${era.index}</span>
+                    <h3 class="pol-tl-era-name">${escapeHtml(era.name)}</h3>
+                    <span class="pol-tl-era-meta">${items.length} 节点${pivotCnt ? ` · ${pivotCnt} 分界枢纽` : ''}</span>
+                  </div>
+                  <div class="pol-tl-era-span-row">
+                    <span class="pol-tl-era-span">${escapeHtml(era.span)}</span>
+                    <span class="pol-tl-era-sub">${escapeHtml(era.subtitle)}</span>
+                  </div>
+                </header>
+                <div class="pol-tl-track">
+                  ${nodesHtml}
+                </div>
+              </section>
+            `;
+          })
+          .join('')
+      : '<section class="card pol-empty">当前筛选条件下无匹配历史节点，可切回「全部时期 / 全部脉络」。</section>';
+
+    el.innerHTML = `
+      <!-- Top Horizontal 8-Era Ribbon -->
+      <section class="card pol-tl-ribbon-card" aria-label="历史分期快速总览">
+        <div class="pol-tl-ribbon-head">
+          <div class="pol-tl-ribbon-head-left">
+            <span class="badge-chip badge-indigo">1840 — 2026 全贯通</span>
+            <strong class="pol-tl-ribbon-title">八大历史分期总览（点击任一分期单独聚焦，再点恢复全部）</strong>
+          </div>
+          ${state.tlEra !== 'all' ? '<button type="button" class="btn btn-subtle btn-sm" data-action="tl-era" data-val="all">恢复全部 8 个时期</button>' : '<span class="pol-tl-legend-note"><i class="pol-tl-legend-dot"></i> 柔和暖金边 = 分界枢纽 / 关键转折会议</span>'}
+        </div>
+        <div class="pol-tl-ribbon" role="group" aria-label="按历史时期筛选">
+          ${ribbonSegmentsHtml}
+        </div>
+      </section>
+
+      <!-- Collapsible Anti-Confusion Order & Hat Drill -->
+      <details id="polTlDrillDetails" class="card pol-tl-drill-card" ${state.tlDrillOpen ? 'open' : ''}>
+        <summary class="pol-tl-drill-summary">
+          <span class="pol-tl-drill-summary-left">
+            <span class="badge-chip badge-amber">⚡ 防搞反快测</span>
+            <span>前后顺序排雷（${orderDrills.length} 组）＋ 意义帽子配对（${hatDrills.length} 组）——专治“单点会、串联就混”</span>
+          </span>
+          <span class="pol-ca-count">点此展开/收起</span>
+        </summary>
+        <div class="pol-tl-drill-body">
+          <div class="pol-tl-drill-switch" role="group" aria-label="切换防搞反训练模式">
+            <button type="button" class="btn btn-sm ${state.tlDrillMode === 'order' ? 'btn-primary' : 'btn-ghost'}" data-action="tl-drill-mode" data-val="order">⏱️ 先后排序排雷 (${orderDrills.length} 组)</button>
+            <button type="button" class="btn btn-sm ${state.tlDrillMode === 'hat' ? 'btn-primary' : 'btn-ghost'}" data-action="tl-drill-mode" data-val="hat">🏷️ 意义帽子配对 (${hatDrills.length} 组)</button>
+          </div>
+          ${drillBodyHtml}
+        </div>
+      </details>
+
+      <!-- Transverse Thread Filters & Search -->
+      <section class="card pol-toolbar pol-tl-toolbar">
+        <div class="pol-pill-row" role="group" aria-label="按专题脉络筛选">${threadPillsHtml}</div>
+        <div class="pol-filter-row">
+          <label for="polTlSearchInput" class="visually-hidden">搜索史纲与时政时间轴</label>
+          <input id="polTlSearchInput" type="search" class="pol-search-input" data-action="tl-search" value="${escapeHtml(state.tlSearch)}" placeholder="搜年份、会议、著作、土地政策或 2026 时政（如 1935 / 土地 / 遵义 / 五中全会 / APEC）…">
+          <div class="pol-toggle-group">
+            <button type="button" class="btn btn-sm ${state.tlMask ? 'btn-primary' : 'btn-ghost'}" data-action="tl-mask">意义抽背：${state.tlMask ? '开' : '关'}</button>
+            <button type="button" class="btn btn-sm ${state.tlBoundaryOnly ? 'btn-primary' : 'btn-ghost'}" data-action="tl-toggle" data-flag="tlBoundaryOnly">仅分界枢纽</button>
+            <button type="button" class="btn btn-sm ${state.tlStarOnly ? 'btn-primary' : 'btn-ghost'}" data-action="tl-toggle" data-flag="tlStarOnly">☆ 重点</button>
+            <button type="button" class="btn btn-sm ${state.tlHideMastered ? 'btn-primary' : 'btn-ghost'}" data-action="tl-toggle" data-flag="tlHideMastered">隐藏已熟</button>
+          </div>
+          <span class="pol-count-note">显示 <strong>${filtered.length}</strong> / ${allEvents.length} 节点</span>
+        </div>
+      </section>
+
+      <!-- Main Continuous Era-Banded Timeline -->
+      <div class="pol-tl-bands-wrap">
+        ${bandsHtml}
+      </div>
+    `;
+  }
+
   function render() {
     if (store.activeSubject !== 'politics') return;
     if (state.loading) {
@@ -853,9 +1229,10 @@ export function initPoliticsView(store) {
     renderMethodsPanel();
     renderQuizPanel();
     renderKnowledgePanel();
+    renderTimelinePanel();
     renderCaPanel();
 
-    if (focusedAction && ['m-search', 'q-search', 'k-search', 'ca-search'].includes(focusedAction)) {
+    if (focusedAction && ['m-search', 'q-search', 'k-search', 'tl-search', 'ca-search'].includes(focusedAction)) {
       const inp = root.querySelector(`[data-action="${focusedAction}"]`);
       if (inp) {
         inp.focus();
@@ -884,6 +1261,7 @@ export function initPoliticsView(store) {
       methods: '墓碑词与 3 秒排雷',
       quiz: '遴选 133 题实战',
       knowledge: '一页纸 100 考点与配对',
+      timeline: '史纲与时政时间轴（1840–2026）',
       ca: '肖重点时政 25 专题',
     };
     if (store.activeSubject === 'politics') {
@@ -901,10 +1279,15 @@ export function initPoliticsView(store) {
     }
   });
 
-  // Track individual details toggle state for CA topics
+  // Track individual details toggle state for CA topics & Timeline drill
   root.addEventListener('toggle', (e) => {
     const det = e.target;
-    if (!(det instanceof HTMLDetailsElement) || !det.classList.contains('pol-ca-topic')) return;
+    if (!(det instanceof HTMLDetailsElement)) return;
+    if (det.id === 'polTlDrillDetails') {
+      state.tlDrillOpen = det.open;
+      return;
+    }
+    if (!det.classList.contains('pol-ca-topic')) return;
     const tid = det.dataset.topicId;
     if (!tid) return;
     if (det.open) state.caOpenTopics.add(tid);
@@ -1146,7 +1529,108 @@ export function initPoliticsView(store) {
       return;
     }
 
-    // Tab 4: Current Affairs
+    // Tab 4: Timeline (1840-2026)
+    if (action === 'tl-era') {
+      const val = btn.dataset.val;
+      state.tlEra = state.tlEra === val && val !== 'all' ? 'all' : val;
+      renderTimelinePanel();
+      return;
+    }
+    if (action === 'tl-thread') {
+      state.tlThread = btn.dataset.val;
+      renderTimelinePanel();
+      return;
+    }
+    if (action === 'tl-mask') {
+      state.tlMask = !state.tlMask;
+      state.tlRevealed = new Set();
+      renderTimelinePanel();
+      return;
+    }
+    if (action === 'tl-reveal') {
+      const id = btn.dataset.id;
+      if (id) {
+        if (state.tlRevealed.has(id)) state.tlRevealed.delete(id);
+        else state.tlRevealed.add(id);
+        renderTimelinePanel();
+      }
+      return;
+    }
+    if (action === 'tl-toggle') {
+      const flag = btn.dataset.flag;
+      state[flag] = !state[flag];
+      renderTimelinePanel();
+      return;
+    }
+    if (action === 'tl-drill-mode') {
+      state.tlDrillMode = btn.dataset.val;
+      state.tlDrillOpen = true;
+      renderTimelinePanel();
+      return;
+    }
+    if (action === 'tl-order-deck') {
+      resetTlOrderDrill(Number(btn.dataset.idx) || 0);
+      renderTimelinePanel();
+      return;
+    }
+    if (action === 'tl-order-reset') {
+      resetTlOrderDrill(state.tlOrderIdx);
+      renderTimelinePanel();
+      return;
+    }
+    if (action === 'tl-order-next') {
+      const total = (state.data.timeline?.orderDrills || []).length || 1;
+      resetTlOrderDrill((state.tlOrderIdx + 1) % total);
+      renderTimelinePanel();
+      return;
+    }
+    if (action === 'tl-order-pick') {
+      const orig = Number(btn.dataset.orig);
+      const cur = state.data.timeline?.orderDrills?.[state.tlOrderIdx];
+      if (!cur || state.tlOrderPicked.length >= (cur.items || []).length) return;
+      const pos = state.tlOrderPicked.indexOf(orig);
+      if (pos >= 0) {
+        state.tlOrderPicked.splice(pos, 1);
+      } else {
+        state.tlOrderPicked.push(orig);
+      }
+      renderTimelinePanel();
+      return;
+    }
+    if (action === 'tl-hat-deck') {
+      resetTlHatDrill(Number(btn.dataset.idx) || 0);
+      renderTimelinePanel();
+      return;
+    }
+    if (action === 'tl-hat-reset') {
+      resetTlHatDrill(state.tlHatIdx);
+      renderTimelinePanel();
+      return;
+    }
+    if (action === 'tl-hat-left') {
+      state.tlHatSelLeft = Number(btn.dataset.idx);
+      state.tlHatWrongFlash = null;
+      renderTimelinePanel();
+      return;
+    }
+    if (action === 'tl-hat-right') {
+      if (state.tlHatSelLeft === null) {
+        showToast('请先点左侧事件/会议，再点右侧对应帽子');
+        return;
+      }
+      const orig = Number(btn.dataset.orig);
+      if (orig === state.tlHatSelLeft) {
+        state.tlHatMatched.add(orig);
+        state.tlHatSelLeft = null;
+        state.tlHatWrongFlash = null;
+      } else {
+        state.tlHatWrongFlash = orig;
+      }
+      renderTimelinePanel();
+      return;
+    }
+
+    // Tab 5: Current Affairs
     if (action === 'ca-scope') {
       state.caScope = btn.dataset.val;
       renderCaPanel();
@@ -1195,6 +1679,15 @@ export function initPoliticsView(store) {
     } else if (action === 'k-search') {
       state.kSearch = inp.value;
       renderKnowledgePanel();
+    } else if (action === 'tl-search') {
+      state.tlSearch = inp.value;
+      renderTimelinePanel();
+      const restored = root.querySelector('[data-action="tl-search"]');
+      if (restored) {
+        restored.focus();
+        const len = restored.value.length;
+        restored.setSelectionRange(len, len);
+      }
     } else if (action === 'ca-search') {
       state.caSearch = inp.value;
       renderCaPanel();
@@ -1235,6 +1728,7 @@ export function initPoliticsView(store) {
         methods: '导出范围：考研政治 · 73 条解题方法与墓碑词',
         quiz: '导出范围：考研政治 · 133 题遴选单多选实战',
         knowledge: '导出范围：考研政治 · 一页纸 100 核心考点',
+        timeline: '导出范围：考研政治 · 1840–2026 史纲与时政时间轴',
         ca: '导出范围：考研政治 · 肖重点时政 25 专题',
       };
       return map[state.activeTab] || '导出科目：考研政治';

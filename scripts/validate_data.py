@@ -378,10 +378,39 @@ def validate() -> int:
         if len(ca_topics) != 25 or ca_items_cnt < 250:
             errors.append(f"politics/current_affairs.json: unexpected topics={len(ca_topics)}, items={ca_items_cnt}")
 
+        tl_path = pol_dir / "timeline.json"
+        tl_summary = ""
+        if tl_path.exists():
+            ptl = json.loads(tl_path.read_text(encoding="utf-8"))
+            tl_eras = ptl.get("eras", [])
+            tl_events = ptl.get("events", [])
+            tl_ord = ptl.get("orderDrills", [])
+            tl_hat = ptl.get("hatDrills", [])
+            if len(tl_eras) != 8 or len(tl_events) < 60:
+                errors.append(f"politics/timeline.json: unexpected eras={len(tl_eras)}, events={len(tl_events)}")
+            prev_sk = -1
+            seen_tl = set()
+            for ev in tl_events:
+                eid = ev.get("id", "")
+                if not eid or eid in seen_tl:
+                    errors.append(f"politics/timeline.json: duplicate/empty id '{eid}'")
+                seen_tl.add(eid)
+                sk = int(ev.get("sortKey", 0))
+                norm_sk = sk * 100 if sk < 1_000_000 else sk
+                if norm_sk < prev_sk:
+                    errors.append(f"politics/timeline.json[{eid}]: chronological order regressed ({norm_sk} < {prev_sk})")
+                prev_sk = norm_sk
+                for fkey in ("dateLabel", "title", "hat", "summary"):
+                    if not str(ev.get(fkey, "")).strip():
+                        errors.append(f"politics/timeline.json[{eid}]: empty {fkey}")
+            if len(tl_ord) < 4 or len(tl_hat) < 4:
+                errors.append(f"politics/timeline.json: insufficient drills order={len(tl_ord)} hat={len(tl_hat)}")
+            tl_summary = f", {len(tl_eras)} eras/{len(tl_events)} timeline events"
+
         print(
             f"[OK] Checked politics/: {len(m_items)} methods + {len(qj_items)} quickJudge, "
             f"{len(p_qs)} quiz, {len(k_items)} knowledge + {len(pk.get('pairDrills', []))} pairs, "
-            f"{len(ca_topics)} CA topics ({ca_items_cnt} items)."
+            f"{len(ca_topics)} CA topics ({ca_items_cnt} items){tl_summary}."
         )
 
     if errors:
