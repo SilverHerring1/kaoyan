@@ -95,24 +95,92 @@ function extractTextFromGeminiResponse(data) {
   // Skip thought parts if returned alongside final answer
   const answerParts = parts.filter((p) => !p.thought && typeof p.text === 'string');
   const pool = answerParts.length ? answerParts : parts.filter((p) => typeof p.text === 'string');
-  return pool.map((p) => p.text).join('\n').trim();
+  // Join directly without inserting '\n' so JSON strings split across parts stay valid
+  return pool.map((p) => p.text).join('').trim();
+}
+
+function escapeControlChar(code) {
+  if (code === 0x0a) return '\\n';
+  if (code === 0x0d) return '\\r';
+  if (code === 0x09) return '\\t';
+  if (code === 0x08) return '\\b';
+  if (code === 0x0c) return '\\f';
+  return `\\u${code.toString(16).padStart(4, '0')}`;
+}
+
+function escapeControlCharsInJsonStrings(input) {
+  let out = '';
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < input.length; i += 1) {
+    const ch = input[i];
+    const code = input.charCodeAt(i);
+    if (inString) {
+      if (escaped) {
+        if (code < 0x20) {
+          out += `\\${escapeControlChar(code)}`;
+        } else {
+          out += ch;
+        }
+        escaped = false;
+      } else if (ch === '"') {
+        inString = false;
+        out += ch;
+      } else if (ch === '\\') {
+        escaped = true;
+        out += ch;
+      } else if (code < 0x20) {
+        out += escapeControlChar(code);
+      } else {
+        out += ch;
+      }
+    } else if (ch === '"') {
+      inString = true;
+      out += ch;
+    } else if (code < 0x20 && ch !== '\n' && ch !== '\r' && ch !== '\t') {
+      out += ' ';
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+function tryParseJsonCandidate(candidate) {
+  if (!candidate) return null;
+  try {
+    return JSON.parse(candidate);
+  } catch {
+    try {
+      return JSON.parse(escapeControlCharsInJsonStrings(candidate));
+    } catch {
+      return null;
+    }
+  }
 }
 
 function parseJsonSafely(text) {
   const trimmed = String(text || '').trim();
   if (!trimmed) throw new Error('模型返回内容为空，请重试');
-  try {
-    return JSON.parse(trimmed);
-  } catch {
-    const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
-    if (fenced) return JSON.parse(fenced[1].trim());
-    const start = trimmed.indexOf('{');
-    const end = trimmed.lastIndexOf('}');
-    if (start >= 0 && end > start) {
-      return JSON.parse(trimmed.slice(start, end + 1));
-    }
-    throw new Error('模型未返回合法 JSON 格式，请重试一次');
+
+  const candidates = [trimmed];
+  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenced?.[1]) {
+    candidates.push(fenced[1].trim());
   }
+  const start = trimmed.indexOf('{');
+  const end = trimmed.lastIndexOf('}');
+  if (start >= 0 && end > start) {
+    candidates.push(trimmed.slice(start, end + 1));
+  }
+
+  for (const cand of candidates) {
+    const parsed = tryParseJsonCandidate(cand);
+    if (parsed !== null && typeof parsed === 'object') {
+      return parsed;
+    }
+  }
+  throw new Error('模型未返回合法 JSON 格式，请重试一次');
 }
 
 function formatHttpError(status, bodyText) {
@@ -322,7 +390,7 @@ export async function testAiConnection(overrideCfg = null) {
 
   const generationConfig = {
     temperature: 0,
-    maxOutputTokens: 48,
+    maxOutputTokens: 256,
     responseMimeType: 'application/json',
   };
   if (useThinking) {
