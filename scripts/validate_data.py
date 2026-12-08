@@ -233,6 +233,17 @@ def validate() -> int:
         if ending.get("outlook"):
             check_sentence(ending["outlook"], "big.ending.outlook")
 
+        pr = big.get("personalRoute", {})
+        if pr:
+            if pr.get("transition"):
+                check_sentence(pr["transition"], "big.personalRoute.transition")
+            for f in pr.get("frames", []):
+                check_sentence(f, "big.personalRoute.frames")
+            pr_end = pr.get("ending", {})
+            for ek in ("summary", "action", "outlook"):
+                if pr_end.get(ek):
+                    check_sentence(pr_end[ek], f"big.personalRoute.ending.{ek}")
+
         small = wdata.get("small", {})
         for g in small.get("genres", []):
             for s in g.get("opening", []):

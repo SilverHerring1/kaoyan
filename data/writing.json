@@ -1,17 +1,17 @@
 {
   "meta": {
-    "version": "1.1.0",
-    "style": "方案 A · 稳健自然外刊风（防雷同脱模润色）",
+    "version": "1.2.0",
+    "style": "方案 A · 实战顺手外刊风（防雷同 ＋ 专属跨界词融合）",
     "sources": [
       "1.27考研英语大作文模板（英一英二通用）.pdf（88 页，AI 归来）——保留最大公约数逻辑骨架",
       "2.27考研英语小作文模板（英一英二通用）.pdf（34 页，AI 归来）——保留主被动书信/Notice/Minutes 决策树与 50 句功能体系"
     ],
     "principles": [
-      "保留高性价比通用结构（只换首段、二三段通用），不额外增加背诵负担",
-      "彻底铲除万人撞车套话（如 As is vividly depicted / With the rapid development / Definitely no one can deny / spare no pains / Only in this way can we embrace a brighter future）",
-      "改用拼写友好、复用站内词库的 The Guardian / Economist 社论句式，每句均提供主推版 + 轻量替换版 + AI 归来原句与防雷同对照"
+      "大作文提供「社会图表·趋势因果线」与「图画哲理·个人思辨线」双路线一键切换，彻底解决图画题套不进宏观骨架的痛点",
+      "松绑死板多槽位长句，改用「零语法坑发令枪 ＋ 自由顺接」结构，自然融入尖塔/足球/实况/皇室高分跨界词",
+      "小作文补齐建议/道歉/投诉/咨询独立功能块与 Memo 备忘录格式，全部 65 句均支持 L0/L1/L2 默写自测"
     ],
-    "totalTrainableSentences": 49,
+    "totalTrainableSentences": 65,
     "totalModels": 9
   },
   "big": {
@@ -245,63 +245,71 @@
         "id": "picture",
         "label": "图画漫画（防反押题）",
         "badge": "单图 / 对话 / 双图对比",
-        "examHint": "如 2023 英一（龙舟文化）、2022 英一（校园讲座对话）、2020 英一（习惯对比）",
+        "examHint": "如 2021（学唱戏对话）、2019（途中登山）、2023（龙舟）、押题 16–18 双图对比",
         "sampleTopic": "preserving traditional culture among young people",
         "sentences": [
           {
             "id": "big-o-pic-1",
             "label": "首句 · 画面主体与动作",
-            "primary": "The cartoon captures a revealing scene: in {setting}, {subject} {action}, with {detail}.",
-            "alt": "In a simple yet telling sketch, {subject} is seen {action} in {setting}, {detail}.",
-            "cn": "这幅漫画定格了一个耐人寻味的场景：在某环境中，主体正在做某动作，并带有某表情/细节。",
+            "primary": "The cartoon captures a revealing scene: {subject} {action}, with {detail}.",
+            "alt": "The cartoon titled \"{title}\" captures a revealing scene: {subject} {action}, with {detail}.",
+            "cn": "这幅漫画定格了一个耐人寻味的场景：主体正在做某动作，并伴随某细节。（备选版直接内嵌短标题！）",
             "blanks": [
               "captures a revealing scene",
               "with"
             ],
             "clicheAvoided": "彻底铲除每年数万考生雷同的 `As is vividly/symbolically depicted in the cartoon above, ...` 和机械的 `lovely as well as cute`；保留原讲义「环境+主体+动作+细节」四步拆分法，但语感自然得多。",
             "exampleFill": {
-              "setting": "a bustling riverside village",
-              "subject": "local residents and eager young spectators",
-              "action": "gather to watch a spirited dragon-boat race",
-              "detail": "excitement written across their faces"
+              "title": "On the Way",
+              "subject": "two hikers",
+              "action": "are climbing a mountain",
+              "detail": "one sitting down in fatigue while the other offers him water"
             },
-            "tip": "若为双图对比，将冒号后改为 `on the left, ...; on the right, by contrast, ...`；若为对话图，用间接转述 `one remarks that ..., whereas the other counters that ...`。",
+            "tip": "【防错焊死】with 后接人做动作必须用 -ing（如 complaining / handing），绝不写动词原形！遇到《途中》这类两字短标题，直接切备选版 titled \"On the Way\" 镶进第一句，省字又高级。",
             "sourceRef": "大作文 P69–72 · 图画描述引入 + 一幅图非对话公式",
             "sourceOriginal": "As is symbolically depicted in the picture above, 环境 + 基本动作(do) + 主体, 形容词1 as well as 形容词2, 主要动作(doing), with 细节 (e.g. a sweet smile on his face)."
           },
           {
             "id": "big-o-pic-2",
-            "label": "次句 · 标题/对话转述（可选）",
-            "primary": "The caption beneath the drawing adds weight to the scene, noting that {caption_paraphrase}.",
-            "alt": "Their brief exchange sharpens the contrast: one dismisses {view_a}, whereas the other insists that {view_b}.",
-            "cn": "画下文字/人物对话进一步点明画面深意，指出某种现象或两种态度反差。",
+            "label": "次句 · 对话转述 / 双图对比（按需选用）",
+            "primary": "In their brief exchange, {person_a} worries that {view_a}, while {person_b} encourages {person_b_obj} that {view_b}.",
+            "alt": "In the left drawing, {left_scene}; by contrast, the right one shows {right_scene}.",
+            "cn": "在简短对话中，一方担忧某事，而另一方鼓励他坚持某信念。（备选版直接用于双图画对比！）",
             "blanks": [
-              "adds weight to",
-              "noting that"
+              "brief exchange",
+              "while",
+              "encourages"
             ],
-            "clicheAvoided": "替换生硬的 `A profound statement is placed below the picture:`；优先用转述而非照抄口语对话。",
+            "clicheAvoided": "淘汰难套的 `The caption beneath the drawing adds weight to the scene, noting that...`；直接给出「单图对话」与「双图对比」两大高频现成接口。",
             "exampleFill": {
-              "caption_paraphrase": "such traditional festivals are regaining vitality in the modern village"
+              "person_a": "the weary climber",
+              "view_a": "he is too tired to continue",
+              "person_b": "his companion",
+              "person_b_obj": "him",
+              "view_b": "a short rest will help them keep going",
+              "left_scene": "an elderly craftsman teaches paper-cutting in a quiet workshop",
+              "right_scene": "young people livestream the craft to an enthusiastic online audience"
             },
-            "tip": "如果画面已有足够细节且无文字，可跳过本句直接接尾句点题。",
+            "tip": "【防错焊死】while 后必须接完整谓语（encourages / is encouraging），绝不能只写 encouraging！如果第一句已把画面交代清楚且无对话，可直接跳过本句接尾句点题。",
             "sourceRef": "大作文 P74 · 图画下方标题/字幕转述",
             "sourceOriginal": "Below the drawing, there is a caption which reads: ... / The caption beneath the drawing reads: ..."
           },
           {
             "id": "big-o-pic-3",
             "label": "尾句 · 揭示寓意",
-            "primary": "Beneath its lighthearted surface, the illustration underscores why {theme_statement}.",
-            "alt": "Simple as the sketch appears, it points directly to a vital truth: {theme_statement}.",
-            "cn": "在轻松的画面背后，这幅漫画凸显了为何某品质/现象至关重要。",
+            "primary": "Beneath its lighthearted surface, the illustration underscores that {theme_statement}.",
+            "alt": "Beneath its lighthearted surface, the illustration raises a thought-provoking question: {theme_question}",
+            "cn": "在轻松的画面背后，这幅漫画凸显了某核心寓意。（备选版直接抛出辩证设问！）",
             "blanks": [
               "Beneath its lighthearted surface",
-              "underscores why"
+              "underscores that"
             ],
             "clicheAvoided": "替换烂大街的 `The primary intention of the drawing is to remind the whole society that ... is so indispensable that ...`（冗长且模板感极重）。",
             "exampleFill": {
-              "theme_statement": "keeping cultural traditions alive depends on active participation across generations"
+              "theme_statement": "giving up halfway never works, whereas proper adjustment is the key to success",
+              "theme_question": "do others' opinions really matter when we pursue what we love?"
             },
-            "tip": "图画类万能核心公式：品质/精神 + `matters far more than ...` / `remains indispensable to ...`。",
+            "tip": "【防错焊死】underscores 接完整陈述句务必带 that！想走辩证双面写法（如 2021《学唱戏》），直接切备选版抛问题。",
             "sourceRef": "大作文 P78–79 · 图画主题阐述（升级后 + 方案 1）",
             "sourceOriginal": "The primary intention of the drawing is to remind the whole society that 主题词 is so indispensable that the subject deserves the highest level of attention and consideration."
           }
@@ -356,77 +364,76 @@
     "reasonTransition": {
       "id": "big-r-trans",
       "label": "第二段 · 承上启下过渡句",
-      "primary": "Several interconnected factors help explain this trend.",
-      "alt": "Behind this shift lie a handful of practical, economic, and social drivers.",
-      "cn": "多个相互关联的因素共同解释了这一趋势。",
+      "primary": "Several key factors help pinpoint the root causes of this trend.",
+      "alt": "Behind this shift lie a few practical and social drivers.",
+      "cn": "几个关键因素有助于精准定位这一趋势的根本原因。",
       "blanks": [
-        "interconnected factors",
-        "help explain"
+        "pinpoint the root causes"
       ],
-      "clicheAvoided": "彻底替换烂大街的 `There are several/a host of reasons accounting for this phenomenon from my perspective.`，短小干练、完全外刊化。",
+      "clicheAvoided": "融入 eFootball 高分跨界动词 `pinpoint`（精准锁定），比传统 `There are several reasons...` 干练有力且零模板味。",
       "exampleFill": {},
-      "tip": "第二段开头只需 8–12 词起承转合，把字数留给后面三条有血有肉的论证！",
+      "tip": "适用于图表、社会热点、消费/科技趋势类；若是个人品质/人生哲理漫画题，直接点上方切换「图画哲理·个人思辨线」！",
       "sourceRef": "大作文 P31 · 第四句 第二段过渡句（升级前 / 待选 3–4）",
       "sourceOriginal": "There are many reasons to explain my idea. → A variety of reasons can be cited to account for this phenomenon. / Several factors contribute to this phenomenon."
     },
     "reasonFrames": [
       {
         "id": "big-r-clause",
-        "label": "论证引擎 1 · 核心驱动（从句/动词升级）",
-        "primary": "First, {driver_clause} plays a pivotal role in {dim_benefit}.",
-        "alt": "First and foremost, {driver_clause} directly translates into {dim_benefit}.",
-        "cn": "首先，某核心驱动因素在促进某维度福祉/发展方面起着关键作用。",
+        "label": "论证引擎 1 · 核心推手（尖塔 Catalyst）",
+        "primary": "First, {driver_clause} acts as a catalyst for {dim_benefit}.",
+        "alt": "First, {driver_clause} plays a pivotal role in {dim_benefit}.",
+        "cn": "首先，某核心驱动因素成为促进某维度发展的强劲催化剂。",
         "blanks": [
-          "plays a pivotal role in"
+          "acts as a catalyst for"
         ],
-        "clicheAvoided": "对应原讲义方案三，去掉了冗长撞车的 `Definitely no one can deny the fact that ...` 前缀，直接主谓落笔，动词用站内高频词 `pivotal` / `translates into`。",
+        "clicheAvoided": "融入尖塔猎人卡 `Catalyst` 对应的外刊满分短语 `acts as a catalyst for`，短小百搭且比 `plays a crucial role` 更脱模。",
         "exampleFill": {
           "driver_clause": "rising living standards and targeted public investment",
           "dim_benefit": "wider access to reliable public services and everyday convenience"
         },
-        "tip": "把「六大维度语料」直接注入 `{dim_benefit}` 即可秒出高分句！",
+        "tip": "名词单数/不可数用 `acts`，复数主语（如 `rising incomes and policy support`）改成 `act`。",
         "sourceRef": "大作文 P39–40 · 方案三 同位语/宾语从句 + 常用短语",
         "sourceOriginal": "Definitely no one can deny the fact that 主题词 plays a crucial/vital/pivotal role in 某方面. / There is no doubt that ..."
       },
       {
         "id": "big-r-inversion",
-        "label": "论证引擎 2 · 递进双益（Not only 倒装）",
-        "primary": "Equally important, not only does {topic_action} bolster {dim_benefit_1}, but it also eases {dim_benefit_2}.",
-        "alt": "Moreover, {topic_action} does more than bolster {dim_benefit_1}; it also fosters {dim_benefit_2}.",
-        "cn": "同样重要的是，某举措不仅强化了维度一的好处，也缓解/促进了维度二的问题。",
+        "label": "论证引擎 2 · 零卡槽递进（Not only 顺手倒装）",
+        "primary": "Moreover, not only does it help us {action_1}, but it also {action_2}.",
+        "alt": "Equally important, it does more than {action_1}; it also creates synergy between {synergy_a} and {synergy_b}.",
+        "cn": "此外，它不仅帮助我们做成某事，还能带来另一重收益。（备选版融入尖塔 Synergy 协同效应！）",
         "blanks": [
-          "Equally important",
-          "not only does",
-          "bolster"
+          "not only does it help us",
+          "but it also"
         ],
-        "clicheAvoided": "对应原讲义方案四，保留阅卷老师一眼识别的倒装加分点，但把空洞的 `increase / enable them to` 换为外刊动词 `bolster / eases / fosters`。",
+        "clicheAvoided": "彻底松绑旧版强行配对 `bolster ... eases ...` 的卡槽痛点！主语固定用 `it`、`does` 永不写错，后接任意动词短语皆极顺手。",
         "exampleFill": {
-          "topic_action": "wider adoption of smart care tools",
-          "dim_benefit_1": "seniors' daily safety and independence",
-          "dim_benefit_2": "the practical strain placed on working families"
+          "action_1": "improve everyday efficiency and safety",
+          "action_2": "eases the practical strain on busy families",
+          "synergy_a": "technological innovation",
+          "synergy_b": "everyday human needs"
         },
-        "tip": "注意主语单复数：单数/动名词用 `does`，复数名词（如 `outdoor activities`）用 `do`！",
+        "tip": "考场最好用的倒装句：固定写死 `not only does it help us + 动词原形`，再也不怕主谓单复数出错！",
         "sourceRef": "大作文 P48 · 方案四 Not only...but also 倒装",
         "sourceOriginal": "Not only does 主题词 increase 某方面, but it also enables them to 某方面."
       },
       {
         "id": "big-r-contrast",
-        "label": "论证引擎 3 · 对比凸显（Compared with + 分词结果）",
-        "primary": "Compared with {baseline}, {topic_short} offers {comparative_edge}, thereby fostering {dim_benefit}.",
-        "alt": "Unlike {baseline}, {topic_short} delivers {comparative_edge}, making it far easier to achieve {dim_benefit}.",
-        "cn": "与传统/旧方式相比，该主题提供了更突出的优势，从而促进了某维度目标。",
+        "label": "论证引擎 3 · 对比破局（足球 Game-changer）",
+        "primary": "By contrast, compared with {baseline}, {topic_short} serves as a real game-changer, offering {comparative_edge}.",
+        "alt": "Unlike {baseline}, {topic_short} delivers {comparative_edge} and helps us play the long game.",
+        "cn": "相比之下，与传统方式相比，该主题堪称改变局面的关键力量，带来了突出优势。",
         "blanks": [
-          "Compared with",
-          "thereby fostering"
+          "By contrast",
+          "game-changer"
         ],
-        "clicheAvoided": "对应原讲义方案六，结构极稳；即使题目未给出对比对象，也可主动构造 `traditional approaches / passive routines / short-term fixes` 制造对比！",
+        "clicheAvoided": "融入你最顺手的 `By contrast` 与足球/外刊高频词 `game-changer`（备选版融入 `play the long game` 着眼长远），自然鲜活。",
         "exampleFill": {
           "baseline": "conventional reliance on family care alone",
           "topic_short": "intelligent assistance",
           "comparative_edge": "round-the-clock monitoring and timely alerts",
           "dim_benefit": "a more sustainable balance between work and caregiving"
         },
-        "tip": "用 `, thereby doing` 代替累赘的 `, which is making it easier to ...`，简洁优雅。",
+        "tip": "新能源、AI 工具、养老科技、消费升级等所有“新旧对比”题闭眼套用！",
         "sourceRef": "大作文 P51–52 · 方案六 对比论证（公式 1）",
         "sourceOriginal": "Compared with B, A can 小方面, so as to / thereby 大方面."
       },
@@ -452,23 +459,23 @@
       },
       {
         "id": "big-r-conditional",
-        "label": "论证引擎 5 · 反面假设（务实版虚拟语气）",
-        "primary": "Finally, were {actor} to overlook {topic_short}, {consequence_target} would struggle to {missing_benefit}.",
-        "alt": "Without sustained progress in {topic_short}, {consequence_target} would face mounting strain in trying to {missing_benefit}.",
-        "cn": "最后，倘若相关方忽视了某主题，对应群体/社会将难以实现某关键目标。",
+        "label": "论证引擎 5 · 轻量反面（实况 Tackle ＋ 皇室 Counteract）",
+        "primary": "Without {topic_short}, however, it would be hard to tackle {problem} and counteract {risk}.",
+        "alt": "If we overlook {topic_short}, we may expose underlying vulnerabilities in {domain}.",
+        "cn": "然而，若缺少某关键举措，就很难攻克某棘手问题并抵消潜在风险。（备选版融入尖塔 Vulnerable！）",
         "blanks": [
-          "were",
-          "to overlook",
-          "would struggle to"
+          "Without",
+          "tackle",
+          "counteract"
         ],
-        "clicheAvoided": "对应原讲义方案五，保留虚拟语气语法亮点（倒装 `were ... to ...` 或含蓄虚拟 `Without ...`），同时删掉极其夸张中式的 `confronted with an unpromising and fruitless future`！",
+        "clicheAvoided": "淘汰旧版 4 槽位难填的 `were ... to overlook ...`；`Without ..., it would be hard to ...` 依然自带虚拟语气加分，但只需填 3 个极简短词，并融入实况 `tackle` 与皇室 `counteract`。",
         "exampleFill": {
-          "actor": "society",
-          "topic_short": "affordable and safe eldercare",
-          "consequence_target": "an aging population",
-          "missing_benefit": "maintain both dignity and long-term well-being"
+          "topic_short": "clear standards and sustained innovation",
+          "problem": "thorny safety issues",
+          "risk": "negative social impacts",
+          "domain": "public trust and long-term growth"
         },
-        "tip": "家电/消费类中性题不必硬扣帽子，换用 `Without ...` 务实收尾更显克制。",
+        "tip": "考场 2 秒就能填顺的虚拟语气保分句，`tackle` + `counteract` 拼写零风险。",
         "sourceRef": "大作文 P50 · 方案五 虚拟语气恐吓法",
         "sourceOriginal": "If everyone failed to do Sth., our society would be confronted with an unpromising and fruitless future. / If we ignored the importance of Sth., we would never become a better version of ourselves."
       }
@@ -710,19 +717,19 @@
       "summary": {
         "id": "big-e-sum",
         "label": "第三段首句 · 总结重申",
-        "primary": "Overall, these trends make clear that {topic_short} is not a passing fad, but a lasting priority.",
-        "alt": "In short, {topic_short} warrants sustained attention rather than short-term enthusiasm.",
-        "cn": "总体而言，这些趋势清楚表明某主题并非一时风潮，而是一项长期要务。",
+        "primary": "Overall, these trends show that {topic_short} requires long-term foresight rather than short-term fixes.",
+        "alt": "In short, we must strike a delicate balance between {balance_a} and {balance_b}.",
+        "cn": "总体而言，这些趋势表明某议题需要长远远见，而非权宜之计。（备选版直接套“微妙平衡”！）",
         "blanks": [
-          "make clear that",
-          "not a passing fad",
-          "lasting priority"
+          "requires long-term foresight"
         ],
-        "clicheAvoided": "替换烂大街的 `All in all, it is not difficult to draw the conclusion that enough attention must be paid to ...`；沿用原讲义 `not an option, but a necessity` 的金句逻辑，改写为外刊味十足的 `not a passing fad, but a lasting priority`。",
+        "clicheAvoided": "去掉生硬的 `not a passing fad, but a lasting priority`，改用尖塔观者 `requires long-term foresight`（需要长远眼光），更贴近真实英文社论。",
         "exampleFill": {
-          "topic_short": "safe and accessible eldercare technology"
+          "topic_short": "safe and accessible eldercare technology",
+          "balance_a": "rapid innovation",
+          "balance_b": "practical safeguards"
         },
-        "tip": "若题目偏负面问题（如网瘾、焦虑），可换用 alt 版 `warrants sustained attention and practical safeguards`。",
+        "tip": "双面/争议题（如 AI、新能源、老龄化）用主推版或备选版都极稳。",
         "sourceRef": "大作文 P58–59 · 第八句 总结全文（方案一 公式 1 & 公式 3）",
         "sourceOriginal": "It is not difficult to draw the conclusion that enough attention must be paid to 主题词 by ourselves and our community. / The discussion leads us to the realization that 主题词 is not an option, but a necessity."
       },
@@ -733,19 +740,18 @@
           "sentence": {
             "id": "big-e-m-policy",
             "label": "措施 A · 政府与政策监管",
-            "primary": "To sustain this momentum, policymakers should put clear standards and targeted incentives in place to {policy_goal}.",
-            "alt": "On the policy front, authorities should combine clear regulation with sustained funding to {policy_goal}.",
-            "cn": "为保持这一势头，政策制定者应建立明确标准并推出精准激励，以实现某目标。",
+            "primary": "First, policymakers should put clear standards in place to {policy_goal} and level the playing field.",
+            "alt": "On the policy front, authorities should orchestrate joint efforts to {policy_goal}.",
+            "cn": "首先，政策制定者应建立明确标准以实现某目标，并营造公平竞争环境。",
             "blanks": [
-              "sustain this momentum",
-              "clear standards",
-              "targeted incentives"
+              "put clear standards in place",
+              "level the playing field"
             ],
-            "clicheAvoided": "替换撞车率最高的 `For one thing, it is imperative for the authorities to make strict laws to ...`；`put ... in place` 是外刊治理类报道最地道的动作表达。",
+            "clicheAvoided": "融入足球/体育外刊顶流习语 `level the playing field`（备选版融入实况指挥官 `orchestrate joint efforts`），零模板味且极好写。",
             "exampleFill": {
               "policy_goal": "guarantee safety standards and widen public access"
             },
-            "tip": "适用于几乎所有宏观社会、科技、环保、基础设施类考题。",
+            "tip": "政策、民生、新能源、教育公平、市场竞争类考题直接套用。",
             "sourceRef": "大作文 P62 · 第九、十句 措施角度：政府作为",
             "sourceOriginal": "It is imperative for the authorities to make strict laws / formulate policies / allocate more funds to ..."
           }
@@ -820,23 +826,150 @@
       "outlook": {
         "id": "big-e-out",
         "label": "全篇尾句 · 务实展望",
-        "primary": "With coordinated effort across these fronts, {topic_short} can translate into lasting benefits for both individuals and society.",
+        "primary": "With joint efforts across society, we can turn these trends into lasting progress and forge a healthier future.",
         "alt": "If such steps take hold, a healthier balance between {balance_a} and {balance_b} will be firmly within reach.",
-        "cn": "随着各方面协同发力，该议题必将转化为惠及个人与社会的长远红利。",
+        "cn": "在全社会共同努力下，我们能够将这些趋势转化为持久进步，锻造更健康的未来。",
         "blanks": [
-          "coordinated effort",
-          "translate into",
-          "lasting benefits"
+          "joint efforts",
+          "forge a healthier future"
         ],
-        "clicheAvoided": "彻底淘汰全网撞车王 `Only in this way can we embrace a brighter and more promising future.`！复用站内高频词组 `translate into`（转化为），稳健克制、外刊感拉满。",
+        "clicheAvoided": "精简冗长前缀，融入塔 2 储君核心动词 `forge`（锻造/开创），既有力又零撞车风险。",
         "exampleFill": {
           "topic_short": "these advances",
           "balance_a": "technological convenience",
           "balance_b": "human warmth"
         },
-        "tip": "倒装如需保留，前文第二段已有 `not only does` / `were ... to`，结尾用干净的陈述句收束反而更显高级。",
+        "tip": "简洁陈述收尾，无需画蛇添足加 `But`。",
         "sourceRef": "大作文 P65 · 第十一句 畅想未来（待选 2 & 待选 3）",
         "sourceOriginal": "Only through the joint efforts of all people can we effectively solve the problem / advance social progress. / In this way, hopefully, we may embrace a brighter and more promising future."
+      }
+    },
+    "personalRoute": {
+      "transition": {
+        "id": "big-p-trans",
+        "label": "第二段开场 · 思辨发令枪",
+        "primary": "How we respond to {situation} largely determines whether we can reach our goals.",
+        "alt": "Why does {quality} matter so much on our lifelong journey?",
+        "cn": "我们如何应对某处境，在很大程度上决定了我们能否抵达目标。（备选：为何某品质在人生旅途中如此重要？）",
+        "blanks": [
+          "How we respond to",
+          "largely determines"
+        ],
+        "clicheAvoided": "专门解决图画哲理题套不进 `Several factors explain this trend` 的痛点！12 词主语从句开场，直接自然引出正反对比。",
+        "exampleFill": {
+          "situation": "fatigue and daunting hurdles",
+          "quality": "staying true to our inner passion"
+        },
+        "tip": "【防错焊死】`How we respond to ...` 作主语从句，谓语永远用三单 `determines`！",
+        "sourceRef": "实战定制 · 图画哲理线（适配 2019 途中 / 2021 学唱戏 / 押题 01–05 & 16–18）",
+        "sourceOriginal": "There are several reasons accounting for this phenomenon. (图画题强套极违和)"
+      },
+      "frames": [
+        {
+          "id": "big-p-neg",
+          "label": "个人引擎 1 · 反面 1 句垫脚石（3:7 配比）",
+          "primary": "If we give up halfway or blindly follow others, our previous efforts will be in vain.",
+          "alt": "When people yield to minor setbacks or external noise, they easily lose sight of what truly matters.",
+          "cn": "如果我们半途而废或盲从他人，此前的努力就会付诸东流。",
+          "blanks": [
+            "give up halfway",
+            "in vain"
+          ],
+          "clicheAvoided": "精短反面 1 句点到为止，为下一句 `By contrast` 蓄足张力，彻底告别拖泥带水的长篇大论。",
+          "exampleFill": {},
+          "tip": "【防错焊死】`efforts` / `setbacks` 直接写复数省掉冠词；`halfway` 前绝不加 `in the`。",
+          "sourceRef": "实战定制 · 反面短句防错版",
+          "sourceOriginal": "If we fail to do so, we will face a very bad result."
+        },
+        {
+          "id": "big-p-pos",
+          "label": "个人引擎 2 · By contrast 正面核心（尖塔励志大招）",
+          "primary": "By contrast, {positive_action} helps us shrug off minor setbacks and find a second wind.",
+          "alt": "By contrast, {positive_action} builds a mental fortress against anxiety and helps us outlast temporary setbacks.",
+          "cn": "相反，某积极做法帮助我们淡然化解小挫折并重振精神。（备选：筑起抵御焦虑的心灵堡垒、熬过暂时挫折！）",
+          "blanks": [
+            "By contrast",
+            "shrug off minor setbacks",
+            "find a second wind"
+          ],
+          "clicheAvoided": "自然融入尖塔战士 `Shrug It Off` ＋ `Second Wind`（备选融入观者 `Mental Fortress` ＋ `outlast`），既是你最熟的词又 100% 甩开模板党。",
+          "exampleFill": {
+            "positive_action": "proper adjustment with an optimistic mindset"
+          },
+          "tip": "如果题目讲“坚持热爱/文化自信”（如《学唱戏》《传统艺术》），把 `{positive_action}` 换成 `staying true to genuine passion` 照样丝滑！",
+          "sourceRef": "实战定制 · 尖塔跨界励志核心句",
+          "sourceOriginal": "On the other hand, we should be optimistic and never give up."
+        },
+        {
+          "id": "big-p-ex",
+          "label": "个人引擎 3 · 1 句足球真实微例证（个人/逆境题王炸）",
+          "primary": "Take sports, for example: in the 1999 Champions League final, Manchester United refused to yield in the final two minutes and scored twice to turn defeat into victory.",
+          "alt": "Take Cristiano Ronaldo, for example: strict self-discipline and scientific recovery have kept him competitive for two decades.",
+          "cn": "以体育为例：1999 年欧冠决赛中，曼联在最后两分钟拒绝屈服，连进两球反败为胜。（备选：C 罗极简自律微例证！）",
+          "blanks": [
+            "refused to yield",
+            "turn defeat into victory"
+          ],
+          "clicheAvoided": "彻底取代烂大街的爱迪生/室友 Kevin！压在 25 词左右、不写冷门球星名，非球迷阅卷老师一眼读懂且印象极深。",
+          "exampleFill": {},
+          "tip": "【适用红线】仅限个人品质/不放弃/自律/团队/体育健康题勾选！写 AI/消费/老龄化等宏观题时取消勾选本条；拼写记牢 `Cristiano` 没有 `h`。",
+          "sourceRef": "实战定制 · 足球 1 句微例证",
+          "sourceOriginal": "For instance, Edison failed thousands of times before inventing the light bulb."
+        }
+      ],
+      "ending": {
+        "summary": {
+          "id": "big-p-e-sum",
+          "label": "三段首句 · 平衡收束 / 精神支柱（实况 Anchor）",
+          "primary": "Overall, it is crucial to strike a delicate balance between {side_a} and {side_b}.",
+          "alt": "Overall, {quality} serves as a spiritual anchor that keeps us steady in a noisy world.",
+          "cn": "总体而言，在甲与乙之间拿捏好微妙的平衡至关重要。（备选：某品质是我们喧嚣世界中的精神支柱！）",
+          "blanks": [
+            "strike a delicate balance between"
+          ],
+          "clicheAvoided": "替换生硬的 `subtle balance` 与空泛总结；备选版融入 eFootball 靠山后腰 `spiritual anchor`，写文化/热爱/阅读惊艳无比。",
+          "exampleFill": {
+            "side_a": "persistence",
+            "side_b": "proper adjustment",
+            "quality": "genuine passion"
+          },
+          "tip": "【防错焊死】首次出现用 `a delicate balance`（不用 `the`），`delicate` = 需小心拿捏的微妙平衡。",
+          "sourceRef": "实战定制 · 个人思辨收束句",
+          "sourceOriginal": "All in all, it is very important to keep a balance between A and B."
+        },
+        "action": {
+          "id": "big-p-e-act",
+          "label": "三段中句 · 青年行动落脚（防错复数版）",
+          "primary": "When facing daunting challenges in our study and daily life, we should maintain an optimistic mindset and encourage one another.",
+          "alt": "As young people, we should confront tough hurdles with true grit and strive to become well-rounded individuals.",
+          "cn": "面对学业与生活中的艰巨挑战，我们应当保持乐观心态并彼此鼓劲。（备选融入尖塔 `true grit` ＋ 实况 `well-rounded`！）",
+          "blanks": [
+            "daunting challenges",
+            "an optimistic mindset"
+          ],
+          "clicheAvoided": "把你最顺手的青年收尾句直接焊成零语法坑成品：`challenges / hurdles / individuals` 全复数、`an optimistic` 元音冠词一步到位。",
+          "exampleFill": {},
+          "tip": "【防错焊死】`daunting` 替代自造词 `downlifting`；`facing` 直接接宾语不加 `up with`。",
+          "sourceRef": "实战定制 · 个人成长行动句",
+          "sourceOriginal": "We should work hard and face difficulties bravely."
+        },
+        "outlook": {
+          "id": "big-p-e-out",
+          "label": "三段尾句 · 干净倒装展望（塔 2 储君 Forge）",
+          "primary": "Only in this way can we forge ahead through tough hurdles and reach our own goals.",
+          "alt": "Only by doing so can we outlast temporary setbacks and turn our ambitions into reality.",
+          "cn": "唯有如此，我们才能跨过艰难险阻砥砺前行，抵达属于自己的目标。",
+          "blanks": [
+            "Only in this way can we",
+            "forge ahead",
+            "tough hurdles"
+          ],
+          "clicheAvoided": "保留你写得很稳的 `Only in this way can we` 倒装加分点，但彻底删掉撞车尾句，融入塔 2 储君 `forge ahead` 与 `tough hurdles`。",
+          "exampleFill": {},
+          "tip": "【防错焊死】句首绝不多加 `But`！`hurdles` 用复数零冠词负担。",
+          "sourceRef": "实战定制 · 个人思辨尾句",
+          "sourceOriginal": "Only in this way can we embrace a brighter and more promising future."
+        }
       }
     }
   },
@@ -869,6 +1002,12 @@
         "rule": "Notice 居中标题 + 右上角日期 + 右下角署名；Minutes 写全 Date / Time / Location / Objective / Attendees + Recorded by",
         "signoff": "Student Union / Recorded by: Li Ming",
         "example": "2023 英一（Notice 招募）、2020 英一（Notice 赛事）、新大纲 Minutes"
+      },
+      {
+        "case": "5. 备忘录（Memo · 极简四行表头）",
+        "rule": "顶格四行 TO / FROM / DATE / SUBJECT（无 Dear 称呼）",
+        "signoff": "底部无需再写 Yours sincerely 和署名！（FROM 行已写明 Li Ming）",
+        "example": "防偷袭新大纲文体：正文直接复用意向/建议/通知功能块即可"
       }
     ],
     "genres": [
@@ -997,7 +1136,7 @@
         "id": "notice",
         "label": "Notice（通知 / 招募告示）",
         "badge": "2023 / 2020 英一",
-        "examHint": "校园竞赛通知、教授调研助理招募、志愿活动告示（第二段直接复用书信功能句！）",
+        "examHint": "如 2023（招募助理）、2016（介绍大学图书馆）、押题 25（志愿者招募）｜红线：落款只写署名，绝不写 Recorded by！",
         "header": "Notice\nDecember 20, 2026",
         "footer": "The Student Union",
         "defaultClusters": [
@@ -1009,21 +1148,19 @@
           {
             "id": "sm-o-not-1",
             "label": "首段 · 发布通知与目的",
-            "primary": "To {notice_aim}, {host_org} will launch {topic}, and all interested students are welcome to apply.",
-            "alt": "{host_org} is pleased to announce {topic}, aimed at {notice_aim_gerund}. Key details are outlined below.",
-            "cn": "为实现某目的，某组织将启动某活动/项目，欢迎所有感兴趣的同学报名。",
+            "primary": "This notice is to provide {audience} with key information about {topic}.",
+            "alt": "This notice is to inform {audience} of key details regarding {topic}.",
+            "cn": "本通知旨在向某群体提供关于某事项的重要信息。",
             "blanks": [
-              "launch",
-              "all interested students are welcome"
+              "provide",
+              "with key information about"
             ],
             "clicheAvoided": "替换冗长套话 `It is a pleasure to inform everyone that ... This notice serves the purpose of ... The relevant matters are hereby notified as follows.`；一句交代目的、主体与号召。",
             "exampleFill": {
-              "notice_aim": "enrich campus cultural life and support student research",
-              "notice_aim_gerund": "enriching campus life and broadening students' horizons",
-              "host_org": "the Student Union",
-              "topic": "the Annual Campus Innovation Project"
+              "audience": "newly-enrolled international students",
+              "topic": "our university library and its daily services"
             },
-            "tip": "Notice 格式铁律：标题 Notice 居中、日期放右上角、落款放右下角，严禁写 Dear XXX！",
+            "tip": "【防错焊死】直接用 `provide sb. with sth.` 零失误；若用 `inform` 必须带 `of`（`inform you of ...`），且告示落款只写 `Li Ming` 或组织名，绝不写 `Recorded by:`！",
             "sourceRef": "小作文 P27 · Notice 通知第一段 概况 + 目的",
             "sourceOriginal": "To enrich students' extracurricular life and improve communication among club members, our club will host a wonderful activity. This notice is intended to introduce some details of this contest."
           }
@@ -1098,6 +1235,58 @@
           "sourceRef": "小作文 P32 · Minutes 纪要 第五、六句 致谢收尾 + 后续通知",
           "sourceOriginal": "The meeting concluded with a vote of thanks extended to all participants for their active involvement and commitment... The date and location of the next meeting will be announced via email to all participants."
         }
+      },
+      {
+        "id": "memo",
+        "label": "Memo（备忘录 · 1分钟防偷袭）",
+        "badge": "四行表头无落款",
+        "examHint": "低频防偷袭：记住顶格四行 TO/FROM/DATE/SUBJECT，底部不写落款，正文直接套建议/通知句！",
+        "header": "MEMORANDUM\nTO: {to_group}\nFROM: Li Ming\nDATE: December 20, 2026\nSUBJECT: {subject}",
+        "footer": "",
+        "defaultClusters": [
+          "advice_pair",
+          "event_info"
+        ],
+        "opening": [
+          {
+            "id": "sm-o-mem-1",
+            "label": "备忘录首句 · 直切主题",
+            "primary": "This memo outlines key arrangements and practical suggestions regarding {topic}.",
+            "alt": "I am writing to share a brief update and two practical steps concerning {topic}.",
+            "cn": "本备忘录概述了关于某事项的关键安排与务实建议。",
+            "blanks": [
+              "outlines key arrangements",
+              "practical suggestions"
+            ],
+            "clicheAvoided": "备忘录属内部公文，忌寒暄废话，首句直接交代主题最地道。",
+            "exampleFill": {
+              "to_group": "All Student Union Members",
+              "subject": "Improving Campus Reading-Room Services",
+              "topic": "our upcoming reading-room service upgrade"
+            },
+            "tip": "【格式红线】Memo 底部不需要写 `Yours sincerely` 或再次签名！",
+            "sourceRef": "实战定制 · 备忘录首句",
+            "sourceOriginal": "This memo is written to tell you about ..."
+          }
+        ],
+        "closing": {
+          "id": "sm-c-mem",
+          "label": "备忘录尾句 · 反馈与执行",
+          "primary": "Please share any questions or feedback by {deadline} so we can finalize the plan.",
+          "alt": "Your prompt cooperation will help ensure everything runs smoothly.",
+          "cn": "请在某截止时间前反馈任何问题或意见，以便敲定方案。",
+          "blanks": [
+            "any questions or feedback",
+            "finalize the plan"
+          ],
+          "clicheAvoided": "干练收口，且顺手固定复数 `any questions` 防止漏 `s`。",
+          "exampleFill": {
+            "deadline": "this Friday"
+          },
+          "tip": "记住 `questions` 用复数，`feedback` 是铁不可数名词不加 `s`！",
+          "sourceRef": "实战定制 · 备忘录尾句",
+          "sourceOriginal": "Please contact me if you have any problem."
+        }
       }
     ],
     "bodyClusters": [
@@ -1107,7 +1296,8 @@
         "forGenres": [
           "letter_passive",
           "letter_active",
-          "notice"
+          "notice",
+          "memo"
         ],
         "sentences": [
           {
@@ -1137,7 +1327,8 @@
         "forGenres": [
           "letter_passive",
           "letter_active",
-          "notice"
+          "notice",
+          "memo"
         ],
         "sentences": [
           {
@@ -1199,7 +1390,8 @@
         "forGenres": [
           "letter_passive",
           "letter_active",
-          "notice"
+          "notice",
+          "memo"
         ],
         "sentences": [
           {
@@ -1472,6 +1664,178 @@
             "tip": "",
             "sourceRef": "小作文 P31–32 · Minutes 纪要 第五句 最终决定",
             "sourceOriginal": "The meeting agreed to hold the activity of ... / As a concrete measure, the meeting decided that ..."
+          }
+        ]
+      },
+      {
+        "id": "advice_pair",
+        "label": "9. 双条实用建议（建议信主力）",
+        "forGenres": [
+          "letter_passive",
+          "letter_active",
+          "memo"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-adv-1",
+            "label": "建议一 · 能力与定位（融入 Versatile / Well-rounded）",
+            "primary": "First, it is advisable to {advice_1}, which helps you stand out as a versatile and well-rounded candidate.",
+            "alt": "First, I suggest that you {advice_1}, as this builds a solid foundation for {goal}.",
+            "cn": "首先，建议你做好某事，这能帮你作为多面且全面发展的人才脱颖而出。",
+            "blanks": [
+              "it is advisable to",
+              "versatile and well-rounded"
+            ],
+            "clicheAvoided": "直接提供清晰并列的 `First, ... Second, ...` 接口，解决建议信两条建议硬用 `So` 衔接断裂的问题，并融入皇室 `versatile` 与实况 `well-rounded`。",
+            "exampleFill": {
+              "advice_1": "highlight your cross-cultural skills and adaptability",
+              "goal": "adapting to a fast-paced workplace"
+            },
+            "tip": "【防错焊死】`it is advisable to` 后直接接动词原形，零语法陷阱！",
+            "sourceRef": "实战定制 · 建议信主力句 1（适配 2021 求职建议 / 押题 20）",
+            "sourceOriginal": "First, you should ... because it is very good for you."
+          },
+          {
+            "id": "sm-b-adv-2",
+            "label": "建议二 · 语言 / 行动与递进（零错 Not only）",
+            "primary": "Second, try to {advice_2}; not only is it beneficial in daily life, but it also helps you build a strong network.",
+            "alt": "Moreover, you may {advice_2}, which will make it much easier to connect with local peers.",
+            "cn": "其次，尽量做好某事；这不仅对日常生活大有裨益，也能帮你建立稳固的人脉网。",
+            "blanks": [
+              "beneficial",
+              "build a strong network"
+            ],
+            "clicheAvoided": "直接焊死 `beneficial`（c 不是 t！）和地道短语 `build a strong network`，取代中式直译 `weave a net`。",
+            "exampleFill": {
+              "advice_2": "improve both your spoken and written Chinese"
+            },
+            "tip": "【防错焊死】“口语和书面语”是 `spoken and written`（绝不是 `literal`）；`beneficial` 盯住字母 `c`！",
+            "sourceRef": "实战定制 · 建议信主力句 2",
+            "sourceOriginal": "Second, it is very useful to learn Chinese and make friends."
+          }
+        ]
+      },
+      {
+        "id": "apology_remedy",
+        "label": "10. 诚恳道歉与补救（道歉信主力）",
+        "forGenres": [
+          "letter_passive",
+          "letter_active"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-apo-1",
+            "label": "诚恳致歉 + 简明缘由",
+            "primary": "I sincerely apologize for {issue}, which was caused by {reason}.",
+            "alt": "Please accept my sincere apologies for {issue} due to {reason}.",
+            "cn": "我为某失误/变动致以诚挚歉意，这是由于某客观原因所致。",
+            "blanks": [
+              "sincerely apologize for",
+              "caused by"
+            ],
+            "clicheAvoided": "告别幼稚的 `I am very sorry that...`，干净正式且零拼写难度。",
+            "exampleFill": {
+              "issue": "the sudden change to our airport pickup plan",
+              "reason": "an unexpected department meeting scheduled at the same time"
+            },
+            "tip": "道歉信铁结构：诚恳致歉（1句）＋ 具体补救方案（1句），绝不找太多借口推责！",
+            "sourceRef": "实战定制 · 道歉信主力句 1（适配押题 22 接机变更）",
+            "sourceOriginal": "I am very sorry that I cannot pick you up because I have a meeting."
+          },
+          {
+            "id": "sm-b-apo-2",
+            "label": "落地补救 + 替代安排",
+            "primary": "To make up for the inconvenience, I have arranged {alternative} and would be glad to {remedy}.",
+            "alt": "To ensure everything goes smoothly, I can {remedy} or arrange {alternative} at your convenience.",
+            "cn": "为弥补由此带来的不便，我已安排某替代方案，并乐意为你提供进一步协助。",
+            "blanks": [
+              "make up for the inconvenience",
+              "arranged"
+            ],
+            "clicheAvoided": "具体、靠谱、有温度，比空喊 `I will make it up to you` 得分高两档。",
+            "exampleFill": {
+              "alternative": "for my reliable classmate to meet you at the arrival gate",
+              "remedy": "treat you to a welcome dinner that evening"
+            },
+            "tip": "注意 `inconvenience` 不可数，不加 `s`。",
+            "sourceRef": "实战定制 · 道歉信主力句 2",
+            "sourceOriginal": "To make up for it, I will ask my friend to help you."
+          }
+        ]
+      },
+      {
+        "id": "complaint_request",
+        "label": "11. 礼貌投诉与诉求（投诉信主力）",
+        "forGenres": [
+          "letter_active"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-cmp-1",
+            "label": "克制点明两大问题（零情绪化）",
+            "primary": "I am writing to draw your attention to two issues with {item}: first, {problem_1}; second, {problem_2}.",
+            "alt": "Unfortunately, {item} fell short of expectations in two respects: {problem_1}, and {problem_2}.",
+            "cn": "写信旨在提请您注意某商品/服务的两处问题：其一为……；其二为……。",
+            "blanks": [
+              "draw your attention to",
+              "two issues with"
+            ],
+            "clicheAvoided": "英文投诉信讲究克制礼貌（不骂人、只摆事实），`draw your attention to` / `fell short of expectations` 极其专业。",
+            "exampleFill": {
+              "item": "the headphones I ordered last week",
+              "problem_1": "the left earcup stopped working within two days",
+              "problem_2": "the charging cable was missing from the package"
+            },
+            "tip": "摆完 2 个具体问题立刻接下一句诉求，全文 100 词刚好收住。",
+            "sourceRef": "实战定制 · 投诉信主力句 1（补齐押题精选盲区）",
+            "sourceOriginal": "I am very angry about the bad quality of your product."
+          },
+          {
+            "id": "sm-b-cmp-2",
+            "label": "明确诉求（融入实况 Tackle）",
+            "primary": "I would appreciate it if you could tackle this issue promptly and {request_action}.",
+            "alt": "Could you please look into this matter as soon as possible and {request_action}?",
+            "cn": "如您能及时妥善处理此问题并采取某补救措施，我将不胜感激。",
+            "blanks": [
+              "appreciate it if you could",
+              "tackle this issue promptly"
+            ],
+            "clicheAvoided": "融入高分动词 `tackle` 与经典虚拟礼貌句 `I would appreciate it if you could...`（注意中间的 `it` 不可省！）。",
+            "exampleFill": {
+              "request_action": "arrange a replacement or a full refund"
+            },
+            "tip": "【防错焊死】`appreciate` 后必加形式宾语 `it`（`I would appreciate it if...`）！",
+            "sourceRef": "实战定制 · 投诉信主力句 2",
+            "sourceOriginal": "Please give me my money back quickly."
+          }
+        ]
+      },
+      {
+        "id": "inquiry_ask",
+        "label": "12. 礼貌主动咨询（咨询信主力）",
+        "forGenres": [
+          "letter_passive",
+          "letter_active"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-inq-1",
+            "label": "两点礼貌发问（零语序错误）",
+            "primary": "Could you please let me know {question_1}, as well as {question_2}?",
+            "alt": "I would be grateful if you could share more details regarding {question_1} and {question_2}.",
+            "cn": "能否请您告知我某事项一以及事项二的具体情况？",
+            "blanks": [
+              "Could you please let me know",
+              "as well as"
+            ],
+            "clicheAvoided": "一句优雅打包两个问题，彻底避免连写两个 `I want to know...` 的生硬感。",
+            "exampleFill": {
+              "question_1": "the registration deadline and required documents",
+              "question_2": "whether any scholarships are available for international applicants"
+            },
+            "tip": "【防错焊死】`let me know` 后接名词短语或 `whether + 陈述语序`（如 `whether scholarships are available`，绝不倒装成 `are scholarships`！）。",
+            "sourceRef": "实战定制 · 咨询信主力句（补齐押题精选盲区）",
+            "sourceOriginal": "I want to know the time and the fee of the course."
           }
         ]
       }

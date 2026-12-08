@@ -251,7 +251,9 @@ export function initWritingView(store) {
     showClicheDiff: false,
     // Big Essay selections
     bigOpeningId: 'chart_dual',
+    bigRoute: 'trend', // 'trend' | 'personal'
     bigFrameIds: ['big-r-clause', 'big-r-inversion', 'big-r-contrast'],
+    bigPersonalFrameIds: ['big-p-neg', 'big-p-pos', 'big-p-ex'],
     bigControversy: false,
     bigDimIds: ['society', 'tech'],
     bigMeasureIds: ['policy', 'industry'],
@@ -305,8 +307,6 @@ export function initWritingView(store) {
   function getActiveBigSentences(data) {
     const opening = data.big.openings.find((o) => o.id === state.bigOpeningId) || data.big.openings[0];
     const dynFills = getDynamicBigFills(data);
-    const frames = data.big.reasonFrames.filter((f) => state.bigFrameIds.includes(f.id));
-    const measures = data.big.ending.measures.filter((m) => state.bigMeasureIds.includes(m.id)).map((m) => m.sentence);
 
     const p1 = opening.sentences.map((s) => ({
       sentence: s,
@@ -314,8 +314,30 @@ export function initWritingView(store) {
       group: '第一段 · 切题与数据/画面/材料描述',
     }));
 
+    if (state.bigRoute === 'personal' && data.big.personalRoute) {
+      const pr = data.big.personalRoute;
+      const pFrames = pr.frames.filter((f) => state.bigPersonalFrameIds.includes(f.id));
+      const p2List = [
+        { sentence: pr.transition, fills: pr.transition.exampleFill || {}, group: '第二段 · 图画哲理与个人思辨' },
+        ...pFrames.map((f) => ({
+          sentence: f,
+          fills: f.exampleFill || {},
+          group: '第二段 · 图画哲理与个人思辨',
+        })),
+      ];
+      const p3 = [
+        { sentence: pr.ending.summary, fills: pr.ending.summary.exampleFill || {}, group: '第三段 · 平衡收束与个人展望' },
+        { sentence: pr.ending.action, fills: pr.ending.action.exampleFill || {}, group: '第三段 · 平衡收束与个人展望' },
+        { sentence: pr.ending.outlook, fills: pr.ending.outlook.exampleFill || {}, group: '第三段 · 平衡收束与个人展望' },
+      ];
+      return { opening, p1, p2: p2List, p3 };
+    }
+
+    const frames = data.big.reasonFrames.filter((f) => state.bigFrameIds.includes(f.id));
+    const measures = data.big.ending.measures.filter((m) => state.bigMeasureIds.includes(m.id)).map((m) => m.sentence);
+
     const p2List = [
-      { sentence: data.big.reasonTransition, fills: {}, group: '第二段 · 原因分析（通用万能骨架）' },
+      { sentence: data.big.reasonTransition, fills: {}, group: '第二段 · 原因分析（社会图表趋势线）' },
     ];
     if (state.bigControversy) {
       p2List.push({
@@ -328,7 +350,7 @@ export function initWritingView(store) {
       p2List.push({
         sentence: f,
         fills: { ...f.exampleFill, ...dynFills },
-        group: '第二段 · 原因分析（通用万能骨架）',
+        group: '第二段 · 原因分析（社会图表趋势线）',
       });
     });
 
@@ -521,65 +543,91 @@ export function initWritingView(store) {
             </div>
           </section>
 
-          <!-- Step 2: Reasoning Engines + 6 Universal Dimensions -->
+          <!-- Step 2: Dual Route (Social Chart Trend vs Personal Philosophy) -->
           <section class="card writing-step-card">
             <div class="writing-step-head">
               <span class="writing-step-num">2</span>
               <div>
-                <h3 class="writing-step-title">组合第二段原因引擎（任选 2–3 条）+ 注入六大维度语料</h3>
-                <p class="writing-step-sub">保留原讲义「七选三防雷同 + 六大方面万能语料」精髓，一键切换即可实时注入右栏预览。</p>
+                <h3 class="writing-step-title">切换二三段路线并组合第二段论证（已融合尖塔 / 足球跨界词）</h3>
+                <p class="writing-step-sub">图表/社会热点选「趋势因果线」，图画漫画/人生心态选「个人思辨线」——点击第一步题型时会自动联动，也可随时手动互切。</p>
               </div>
             </div>
 
-            <div class="writing-sublabel">选择论证引擎（建议勾选 3 条，当前已选 ${state.bigFrameIds.length} 条）：</div>
-            <div class="module-filter-bar" role="group" aria-label="第二段论证引擎选择">
-              ${data.big.reasonFrames
-                .map(
-                  (f) => `
-                  <button type="button" class="module-pill" data-big-frame="${escapeHtml(f.id)}" aria-pressed="${state.bigFrameIds.includes(f.id)}">
-                    <span>${escapeHtml(f.label.replace(/^论证引擎 \d+ · /, ''))}</span>
-                  </button>`
-                )
-                .join('')}
-              <button type="button" class="module-pill" data-action="toggle-controversy" aria-pressed="${state.bigControversy}">
-                <span>+ 争议双面权衡</span>
+            <div class="writing-sublabel">选择二三段逻辑路线：</div>
+            <div class="module-filter-bar" role="group" aria-label="大作文二三段路线切换">
+              <button type="button" class="module-pill" data-big-route="trend" aria-pressed="${state.bigRoute === 'trend'}">
+                <span>📊 社会图表 · 趋势因果线</span>
+                <span class="count-badge">图表 / AI / 民生</span>
+              </button>
+              <button type="button" class="module-pill" data-big-route="personal" aria-pressed="${state.bigRoute === 'personal'}">
+                <span>🎨 图画哲理 · 个人思辨线</span>
+                <span class="count-badge">漫画 / 心态 / 成长</span>
               </button>
             </div>
 
-            <div class="writing-sublabel">注入六大万能维度（选 1–2 个，实时替换句中驱动力与收益槽位）：</div>
-            <div class="module-filter-bar" role="group" aria-label="六大万能维度语料选择">
-              ${data.big.dimensions
-                .map(
-                  (d) => `
-                  <button type="button" class="module-pill" data-big-dim="${escapeHtml(d.id)}" aria-pressed="${state.bigDimIds.includes(d.id)}">
-                    <span>${escapeHtml(d.label)}</span>
-                  </button>`
-                )
-                .join('')}
-            </div>
-
-            <details class="writing-vocab-drawer">
-              <summary class="disclosure-summary">
-                <span class="disclosure-title">
-                  <span class="badge-chip badge-emerald">语料库</span>
-                  展开当前已选维度高频防拼错词组（${activeDims.map((d) => d.short).join(' + ')}）
-                </span>
-                <span class="disclosure-chevron" aria-hidden="true"></span>
-              </summary>
-              <div class="writing-dim-vocab-grid">
-                ${activeDims
+            ${state.bigRoute === 'personal' && data.big.personalRoute ? `
+              <div class="writing-sublabel">勾选个人思辨论证块（当前已选 ${state.bigPersonalFrameIds.length} 条 · 写宏观题时请取消足球微例证）：</div>
+              <div class="module-filter-bar" role="group" aria-label="个人思辨论证引擎选择">
+                ${data.big.personalRoute.frames
                   .map(
-                    (d) => `
-                    <div class="writing-dim-box">
-                      <div class="writing-dim-title">${escapeHtml(d.label)}</div>
-                      <ul class="writing-dim-chips">
-                        ${d.vocab.map((v) => `<li><strong lang="en">${escapeHtml(v.en)}</strong><span>${escapeHtml(v.cn)}</span></li>`).join('')}
-                      </ul>
-                    </div>`
+                    (f) => `
+                    <button type="button" class="module-pill" data-big-pframe="${escapeHtml(f.id)}" aria-pressed="${state.bigPersonalFrameIds.includes(f.id)}">
+                      <span>${escapeHtml(f.label.replace(/^个人引擎 \d+ · /, ''))}</span>
+                    </button>`
                   )
                   .join('')}
               </div>
-            </details>
+            ` : `
+              <div class="writing-sublabel">选择论证引擎（建议勾选 2–3 条，当前已选 ${state.bigFrameIds.length} 条）：</div>
+              <div class="module-filter-bar" role="group" aria-label="第二段论证引擎选择">
+                ${data.big.reasonFrames
+                  .map(
+                    (f) => `
+                    <button type="button" class="module-pill" data-big-frame="${escapeHtml(f.id)}" aria-pressed="${state.bigFrameIds.includes(f.id)}">
+                      <span>${escapeHtml(f.label.replace(/^论证引擎 \d+ · /, ''))}</span>
+                    </button>`
+                  )
+                  .join('')}
+                <button type="button" class="module-pill" data-action="toggle-controversy" aria-pressed="${state.bigControversy}">
+                  <span>+ 争议双面权衡</span>
+                </button>
+              </div>
+
+              <div class="writing-sublabel">注入六大万能维度（选 1–2 个，实时替换句中驱动力与收益槽位）：</div>
+              <div class="module-filter-bar" role="group" aria-label="六大万能维度语料选择">
+                ${data.big.dimensions
+                  .map(
+                    (d) => `
+                    <button type="button" class="module-pill" data-big-dim="${escapeHtml(d.id)}" aria-pressed="${state.bigDimIds.includes(d.id)}">
+                      <span>${escapeHtml(d.label)}</span>
+                    </button>`
+                  )
+                  .join('')}
+              </div>
+
+              <details class="writing-vocab-drawer">
+                <summary class="disclosure-summary">
+                  <span class="disclosure-title">
+                    <span class="badge-chip badge-emerald">语料库</span>
+                    展开当前已选维度高频防拼错词组（${activeDims.map((d) => d.short).join(' + ')}）
+                  </span>
+                  <span class="disclosure-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="writing-dim-vocab-grid">
+                  ${activeDims
+                    .map(
+                      (d) => `
+                      <div class="writing-dim-box">
+                        <div class="writing-dim-title">${escapeHtml(d.label)}</div>
+                        <ul class="writing-dim-chips">
+                          ${d.vocab.map((v) => `<li><strong lang="en">${escapeHtml(v.en)}</strong><span>${escapeHtml(v.cn)}</span></li>`).join('')}
+                        </ul>
+                      </div>`
+                    )
+                    .join('')}
+                </div>
+              </details>
+            `}
 
             ${sigItems.length ? `
               <details id="writingBigSigDrawer" class="writing-vocab-drawer is-signature" ${state.bigSigDrawerOpen ? 'open' : ''}>
@@ -637,25 +685,27 @@ export function initWritingView(store) {
             </div>
           </section>
 
-          <!-- Step 3: Ending & Stakeholder Measures -->
+          <!-- Step 3: Ending & Stakeholder Measures / Personal Resolution -->
           <section class="card writing-step-card">
             <div class="writing-step-head">
               <span class="writing-step-num">3</span>
               <div>
-                <h3 class="writing-step-title">组合第三段收束与措施（4 选 2 角度，零中式空话）</h3>
-                <p class="writing-step-sub">总结重申 + 双主体措施 + 务实展望，彻底淘汰 <code>Only in this way can we embrace a brighter future</code>。</p>
+                <h3 class="writing-step-title">${state.bigRoute === 'personal' ? '第三段个人收束与展望（平衡 / 精神支柱 ＋ 乐观行动 ＋ 干净倒装）' : '组合第三段收束与措施（4 选 2 角度，零中式空话）'}</h3>
+                <p class="writing-step-sub">${state.bigRoute === 'personal' ? '无多余 But、全复数防冠词错，自然收束在 strike a delicate balance 与 forge ahead。' : '长远远见总结 + 双主体措施 + 务实展望，彻底淘汰撞车尾句。'}</p>
               </div>
             </div>
-            <div class="module-filter-bar" role="group" aria-label="第三段措施主体选择">
-              ${data.big.ending.measures
-                .map(
-                  (m) => `
-                  <button type="button" class="module-pill" data-big-measure="${escapeHtml(m.id)}" aria-pressed="${state.bigMeasureIds.includes(m.id)}">
-                    <span>${escapeHtml(m.label)}</span>
-                  </button>`
-                )
-                .join('')}
-            </div>
+            ${state.bigRoute === 'trend' ? `
+              <div class="module-filter-bar" role="group" aria-label="第三段措施主体选择">
+                ${data.big.ending.measures
+                  .map(
+                    (m) => `
+                    <button type="button" class="module-pill" data-big-measure="${escapeHtml(m.id)}" aria-pressed="${state.bigMeasureIds.includes(m.id)}">
+                      <span>${escapeHtml(m.label)}</span>
+                    </button>`
+                  )
+                  .join('')}
+              </div>
+            ` : ''}
             <div class="writing-sentence-list">
               ${p3.map((x) => renderSentenceCard(x.sentence, x.fills)).join('')}
             </div>
@@ -728,7 +778,7 @@ export function initWritingView(store) {
         <summary class="disclosure-summary">
           <span class="disclosure-title">
             <span class="badge-chip badge-amber">格式红线</span>
-            小作文 4 类称呼 / 表头 / 落款速查决策表（错格式直接掉档！）
+            小作文 ${data.small.salutations.length} 类称呼 / 表头 / 落款速查决策表（错格式直接掉档！）
           </span>
           <span class="disclosure-chevron" aria-hidden="true"></span>
         </summary>
@@ -754,7 +804,7 @@ export function initWritingView(store) {
             <div class="writing-step-head">
               <span class="writing-step-num">1</span>
               <div>
-                <h3 class="writing-step-title">第一步：选定文体与首尾结构（4 类全覆盖）</h3>
+                <h3 class="writing-step-title">第一步：选定文体与首尾结构（${data.small.genres.length} 类全覆盖，含 Memo）</h3>
                 <p class="writing-step-sub">${escapeHtml(genre.examHint)}</p>
               </div>
             </div>
@@ -1317,7 +1367,9 @@ export function initWritingView(store) {
       return;
     }
 
-    const totalTrainable = data.meta?.totalTrainableSentences || 49;
+    const totalTrainable = data.meta?.totalTrainableSentences || 65;
+    const tabCountEl = document.getElementById('tabWritingCount');
+    if (tabCountEl) tabCountEl.textContent = String(totalTrainable);
     const masteredCount = store.writingMastered.size;
     const pct = totalTrainable ? Math.min(100, Math.round((masteredCount / totalTrainable) * 100)) : 0;
     const tData = getTopicData();
@@ -1421,7 +1473,37 @@ export function initWritingView(store) {
 
     const openBtn = e.target.closest('[data-big-opening]');
     if (openBtn) {
-      state.bigOpeningId = openBtn.dataset.bigOpening;
+      const nextOpening = openBtn.dataset.bigOpening;
+      state.bigOpeningId = nextOpening;
+      if (nextOpening === 'picture' && state.bigRoute !== 'personal') {
+        state.bigRoute = 'personal';
+        showToast('已同步切换至「图画哲理·个人思辨线」，二三段可随时互切');
+      } else if (nextOpening.startsWith('chart_') && state.bigRoute !== 'trend') {
+        state.bigRoute = 'trend';
+      }
+      render();
+      return;
+    }
+
+    const routeBtn = e.target.closest('[data-big-route]');
+    if (routeBtn) {
+      state.bigRoute = routeBtn.dataset.bigRoute;
+      render();
+      return;
+    }
+
+    const pFrameBtn = e.target.closest('[data-big-pframe]');
+    if (pFrameBtn) {
+      const id = pFrameBtn.dataset.bigPframe;
+      if (state.bigPersonalFrameIds.includes(id)) {
+        if (state.bigPersonalFrameIds.length > 1) {
+          state.bigPersonalFrameIds = state.bigPersonalFrameIds.filter((x) => x !== id);
+        } else {
+          showToast('第二段至少保留 1 条个人论证块');
+        }
+      } else {
+        state.bigPersonalFrameIds = [...state.bigPersonalFrameIds, id];
+      }
       render();
       return;
     }
