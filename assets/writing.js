@@ -634,12 +634,12 @@ export function initWritingView(store) {
                 <summary class="disclosure-summary">
                   <span class="disclosure-title">
                     <span class="badge-chip badge-violet">防雷同大招</span>
-                    展开专属地道表达（尖塔 17 ＋ 足球 6 ＋ 实况/皇室 12 · 共 ${sigItems.length} 条附批注）
+                    展开专属地道表达（尖塔 17 ＋ 足球 6 ＋ 实况/皇室 12 ＋ 歌词/名著 16 · 共 ${sigItems.length} 条附批注）
                   </span>
                   <span class="disclosure-chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="writing-sig-drawer-body">
-                  <p class="writing-sig-intro">全部为不生僻、拼写稳的原生外刊级跨界词块与微例证：<strong>「全题型通用」</strong>图画与图表题皆可用；<strong>「足球真实案例 / 中场隐喻」</strong>仅用于个人品质、成长逆境或团队题，切忌硬塞宏观图表。</p>
+                  <p class="writing-sig-intro">全部为不生僻、拼写稳的原生外刊级表达与灵感金句：<strong>「全题型通用」</strong>图画与图表题皆可用；<strong>「足球案例 / 歌词与名著金句」</strong>每篇只自然点睛 1 句（不报歌名、不硬塞纯宏观图表），高级感立现。</p>
                   <div class="writing-sig-groups">
                     ${[...sigGroups.entries()]
                       .map(
@@ -1221,7 +1221,7 @@ export function initWritingView(store) {
             </button>
             <button type="button" class="module-pill" data-wt-tier="signature" aria-pressed="${state.topicTier === 'signature'}">
               <span>防雷同大招</span>
-              <span class="count-badge">${m.signatureCount || 35}</span>
+              <span class="count-badge">${m.signatureCount || 51}</span>
             </button>
             <button type="button" class="module-pill" data-wt-tier="life" aria-pressed="${state.topicTier === 'life'}">
               <span>生活化图表补充</span>
@@ -1233,7 +1233,7 @@ export function initWritingView(store) {
             </button>
             <button type="button" class="module-pill" data-wt-tier="all" aria-pressed="${state.topicTier === 'all'}">
               <span>全部词表</span>
-              <span class="count-badge">${m.totalItems || 333}</span>
+              <span class="count-badge">${m.totalItems || 349}</span>
             </button>
           </div>
         </div>
@@ -1285,7 +1285,7 @@ export function initWritingView(store) {
               type="search"
               class="wt-search-input"
               value="${escapeHtml(state.topicSearch)}"
-              placeholder="搜英文、中文、出处或场景（如 pinpoint / catalyst / 曼联 / 皇室 / 续航）…"
+              placeholder="搜英文、中文、出处或场景（如 Avicii / 加州旅馆 / 小王子 / pinpoint / 曼联 / 续航）…"
               autocomplete="off"
             />
             <span class="wt-count-pill">显示 <strong id="wt27ResultCount">${filteredCount}</strong> 词</span>
@@ -1373,7 +1373,7 @@ export function initWritingView(store) {
     const masteredCount = store.writingMastered.size;
     const pct = totalTrainable ? Math.min(100, Math.round((masteredCount / totalTrainable) * 100)) : 0;
     const tData = getTopicData();
-    const topicTotal = tData?.meta?.totalItems || 333;
+    const topicTotal = tData?.meta?.totalItems || 349;
     const topicMastered = store.writingTopicMastered?.size || 0;
 
     panel.innerHTML = `

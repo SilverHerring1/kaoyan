@@ -305,7 +305,7 @@ def validate() -> int:
             tier_counts["core"] != 206
             or tier_counts["life"] != 78
             or tier_counts["deprioritized"] != 14
-            or tier_counts["signature"] != 35
+            or tier_counts["signature"] != 51
         ):
             errors.append(f"writing-topics: unexpected tier counts {tier_counts}")
         if wt_meta.get("totalItems") != len(wt_items):
