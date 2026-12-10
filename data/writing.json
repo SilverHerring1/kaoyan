@@ -1,17 +1,17 @@
 {
   "meta": {
-    "version": "1.2.0",
-    "style": "方案 A · 实战顺手外刊风（防雷同 ＋ 专属跨界词融合）",
+    "version": "1.3.0",
+    "style": "方案 A · 实战顺手外刊风（大作文双路线 ＋ 小作文 10 场景直选）",
     "sources": [
       "1.27考研英语大作文模板（英一英二通用）.pdf（88 页，AI 归来）——保留最大公约数逻辑骨架",
       "2.27考研英语小作文模板（英一英二通用）.pdf（34 页，AI 归来）——保留主被动书信/Notice/Minutes 决策树与 50 句功能体系"
     ],
     "principles": [
-      "大作文提供「社会图表·趋势因果线」与「图画哲理·个人思辨线」双路线一键切换，彻底解决图画题套不进宏观骨架的痛点",
-      "松绑死板多槽位长句，改用「零语法坑发令枪 ＋ 自由顺接」结构，自然融入尖塔/足球/实况/皇室高分跨界词",
-      "小作文补齐建议/道歉/投诉/咨询独立功能块与 Memo 备忘录格式，全部 65 句均支持 L0/L1/L2 默写自测"
+      "大作文保留「社会图表·趋势因果线」与「图画哲理·个人思辨线」双路线一键切换，首段换壳、二三段顺手复用",
+      "小作文按考场高频题材拆为「7 书信场景 ＋ 3 非书信文体」10 套独立微蓝图，点选即成 ~100 词语气自洽真信，告别硬拼断层与套头撞车",
+      "所有骨架句同步焊死高频防错批注（单复数 / rise vs raise / 不可数名词 / 24小时制 / follow-up details），全部支持 L0/L1/L2 默写自测"
     ],
-    "totalTrainableSentences": 65,
+    "totalTrainableSentences": 79,
     "totalModels": 9
   },
   "big": {
@@ -1013,9 +1013,10 @@
     "genres": [
       {
         "id": "letter_passive",
-        "label": "被动回复信（熟人 / 邮件）",
-        "badge": "近两年英一高频",
-        "examHint": "如 2026 英一（回复家书展兴趣）、2025 英一（回复创新手工展与帮忙）",
+        "group": "letter",
+        "label": "回复 / 活动介绍与邀请",
+        "badge": "英一高频",
+        "examHint": "如 2026（回复家书展兴趣）、2025（回复手工展与帮忙）、邀请朋友或嘉宾参加校园活动（切「备选替换版」直接变主动邀请！）",
         "header": "Dear {recipient},",
         "footer": "Best regards,\nLi Ming",
         "defaultClusters": [
@@ -1026,10 +1027,10 @@
         "opening": [
           {
             "id": "sm-o-pas-1",
-            "label": "首段第 1 句 · 自然回信寒暄",
+            "label": "首段第 1 句 · 自然回信寒暄 / 切备选变邀请",
             "primary": "Thank you for reaching out—it is great to hear of your interest in {topic}.",
-            "alt": "Thanks so much for your note; I was delighted to learn that you would like to know more about {topic}.",
-            "cn": "感谢来信——很高兴得知你对某活动/主题感兴趣。",
+            "alt": "I hope everything is going well with you—I am delighted to invite you to {topic}.",
+            "cn": "感谢来信——很高兴得知你对某活动感兴趣。（备选版直接用于主动邀请！）",
             "blanks": [
               "reaching out",
               "hear of your interest in"
@@ -1037,117 +1038,386 @@
             "clicheAvoided": "替换僵硬套话 `Thanks for your email. I am very glad to hear that you are interested in ...`；破折号衔接更像真实英文邮件。",
             "exampleFill": {
               "recipient": "Paul",
-              "topic": "our upcoming craft-making exhibition"
+              "topic": "our upcoming campus craft exhibition"
             },
-            "tip": "如果对方来信提及困难/坏消息，替换为 `I was sorry to hear about {issue}, and I hope things are improving.`。",
+            "tip": "回信题用主推版，主动邀请题点顶部「备选替换版」立刻切换！",
             "sourceRef": "小作文 P4–5 · 被动写信第一段 背景提要",
             "sourceOriginal": "Thanks for your email. I'm so pleased/glad to hear that you are interested in ... / I hope this letter/email finds you well."
           },
           {
             "id": "sm-o-pas-2",
-            "label": "首段第 2 句 · 切入写信意图",
-            "primary": "I am writing to share a few key details about {detail_focus} and {second_purpose}.",
-            "alt": "Below is a brief overview of {detail_focus}, along with how we can {second_purpose}.",
-            "cn": "写信是想与你分享某事的关键细节，并完成题干第二项要求。",
+            "label": "首段第 2 句 · 交代主旨与第二要点",
+            "primary": "Below is a brief overview of {detail_focus}, along with {second_purpose}.",
+            "alt": "I am writing to share a few key details about {detail_focus} and {second_purpose}.",
+            "cn": "以下简要介绍某核心安排，以及题干要求的第二项内容。",
             "blanks": [
-              "share a few key details about"
+              "brief overview of",
+              "along with"
             ],
-            "clicheAvoided": "替换死板的 `I am writing this letter in order to provide further details about the plan.`；`share a few key details` 自然流畅。",
+            "clicheAvoided": "替换冗长的 `I am writing this letter in order to provide further details about...`，干练利落。",
             "exampleFill": {
-              "detail_focus": "the exhibition schedule",
-              "second_purpose": "coordinate your generous offer to help"
+              "detail_focus": "the main schedule",
+              "second_purpose": "how you can take part"
             },
-            "tip": "务必把题干两个要点都在首段或次段显性回应，避免漏点扣分！",
+            "tip": "动笔前先圈出题干 `and` 前后两个要点，塞进 `{detail_focus}` 和 `{second_purpose}` 绝不漏点！",
             "sourceRef": "小作文 P7–8 · 被动写信第一段 来信意图",
             "sourceOriginal": "I am writing this letter in order to provide further details about the plan / tell you more about ..."
           }
         ],
         "closing": {
           "id": "sm-c-pas",
-          "label": "尾段 · 期待回复/相聚",
-          "primary": "Please let me know if any part of the plan needs adjustment—I look forward to seeing you there.",
-          "alt": "Do feel free to write back with any thoughts or questions, and I look forward to catching up soon.",
-          "cn": "若计划有任何需要调整之处请随时告知——期待届时相见。",
+          "label": "尾段 · 期待回复与相聚",
+          "primary": "Please let me know if any part of the plan needs adjustment—I truly look forward to seeing you there.",
+          "alt": "Feel free to reply whenever convenient, and I hope we can enjoy this meaningful event together.",
+          "cn": "如计划中有任何需要调整之处请随时告知——非常期待届时相见。",
           "blanks": [
             "needs adjustment",
-            "look forward to seeing you"
+            "look forward to seeing"
           ],
           "clicheAvoided": "替换千篇一律的 `I would be grateful if you could reply at your earliest convenience. I am looking forward to hearing from you soon.`。",
           "exampleFill": {},
-          "tip": "熟人邮件切忌过度官腔；简短真诚的一句话收尾最加分。",
+          "tip": "【防错焊死】`look forward to` 里的 `to` 是介词，后接动名词 `seeing / hearing`！",
           "sourceRef": "小作文 P25–26 · 书信第三段 表示情感 + 期待回信",
           "sourceOriginal": "For more information about the activity, please do not hesitate to contact me. I am looking forward to hearing from you soon."
         }
       },
       {
-        "id": "letter_active",
-        "label": "主动公务信（邀请/建议/自荐/投诉）",
-        "badge": "正式场景通用",
-        "examHint": "如 2022 英一（致英国教授邀请函）、2018 英一（邀请外教）、建议信/申请信",
+        "id": "letter_apology",
+        "group": "letter",
+        "label": "道歉 + 补救方案",
+        "badge": "Day 2 押题 22",
+        "examHint": "接机计划变更（押题 22）、临时爽约、推迟截止/未能赴约；主推版适配朋友 James，点「备选替换版」秒变对教授/主管正式致歉！",
+        "header": "Dear {recipient},",
+        "footer": "Yours,\nLi Ming",
+        "defaultClusters": [
+          "apology_remedy"
+        ],
+        "exampleOverrides": {
+          "advice_1": "take the direct airport express line to the city center if you prefer traveling solo",
+          "advice_1_ing": "taking the direct airport express line to the city center",
+          "goal_1": "reaching your hotel comfortably without traffic delays",
+          "advice_2": "save my roommate's contact and the hotel address offline before boarding",
+          "goal_2": "ensure a smooth arrival even without local mobile data"
+        },
+        "opening": [
+          {
+            "id": "sm-o-apo-1",
+            "label": "首段 · 直接致歉 ＋ 简明缘由（零尬套）",
+            "primary": "I am truly sorry to tell you that I cannot {missed_plan} as planned, due to {reason}.",
+            "alt": "I am writing to offer my sincere apologies for failing to {missed_plan}, owing to {reason}.",
+            "cn": "很抱歉告诉你，由于某突发客观原因，我无法按原计划完成某约定。（备选版用于正式致歉对象）",
+            "blanks": [
+              "truly sorry to tell you",
+              "as planned",
+              "due to"
+            ],
+            "clicheAvoided": "彻底告别给朋友写 `As your friend, I am writing to...` 的尴尬！首句一气呵成交代「歉意 + 爽约事项 + 原因」。",
+            "exampleFill": {
+              "recipient": "James",
+              "missed_plan": "pick you up at the airport this Saturday",
+              "reason": "an unexpected academic seminar"
+            },
+            "tip": "道歉原因 1 个短语带过即可，切忌长篇大论找借口；把篇幅留给第二段「具体靠谱的补救方案」！",
+            "sourceRef": "实战定制 · 道歉信专属首段（适配押题 22 接机变更）",
+            "sourceOriginal": "I am very sorry that I cannot go to the airport to meet you because I have a meeting."
+          }
+        ],
+        "closing": {
+          "id": "sm-c-apo",
+          "label": "尾段 · 再次致歉 ＋ 征询确认",
+          "primary": "Once again, please accept my sincere apologies for the sudden change—let me know if this arrangement works for you.",
+          "alt": "I apologize once again for any trouble caused and truly appreciate your kind understanding.",
+          "cn": "再次为这一临时变动致以诚挚歉意——请告诉我这个安排对你来说是否合适。",
+          "blanks": [
+            "accept my sincere apologies",
+            "works for you"
+          ],
+          "clicheAvoided": "自然贴合朋友邮件语气，比生硬套用 `Thank you for your time and consideration` 舒服十倍。",
+          "exampleFill": {},
+          "tip": "【防错焊死】`this arrangement` 是单数，动词一定用三单 `works`！",
+          "sourceRef": "实战定制 · 道歉信专属尾段",
+          "sourceOriginal": "Sorry again and thank you for your understanding."
+        }
+      },
+      {
+        "id": "letter_advice",
+        "group": "letter",
+        "label": "建议 / 咨询信",
+        "badge": "高频百搭",
+        "examHint": "生活/学习/求职建议（如 2021 建议信）、校园设施改进，或主动咨询课程/活动信息（纯咨询信只需取消下方建议块、勾选「礼貌主动咨询」！）",
+        "header": "Dear {recipient},",
+        "footer": "Best wishes,\nLi Ming",
+        "defaultClusters": [
+          "advice_pair"
+        ],
+        "opening": [
+          {
+            "id": "sm-o-adv-1",
+            "label": "首段 · 承接背景 ＋ 亮明建议/咨询意图",
+            "primary": "I was glad to hear about {context}, and I am writing to share two practical suggestions that may help.",
+            "alt": "As {identity}, I am writing to offer two constructive suggestions regarding {context}.",
+            "cn": "很高兴得知某情况，写信想分享两条实用建议供参考。（备选版适合给馆长/编辑/校方提正式建议）",
+            "blanks": [
+              "glad to hear about",
+              "two practical suggestions"
+            ],
+            "clicheAvoided": "告别机械的 `I am writing to give you some advice.`；`two practical suggestions` 直接预告下文 `First... Second...` 双条结构。",
+            "exampleFill": {
+              "recipient": "David",
+              "context": "your upcoming study trip to China",
+              "identity": "a frequent user of our campus library"
+            },
+            "tip": "【防错焊死】`suggestion` 可数（`two practical suggestions` 必加 `s`）；`advice` 不可数，绝不写 `advices`！若写纯咨询信，把后半句换为 `inquire about two key details regarding...`。",
+            "sourceRef": "实战定制 · 建议/咨询信专属首段",
+            "sourceOriginal": "I am writing to give you some advice on your trip."
+          }
+        ],
+        "closing": {
+          "id": "sm-c-adv",
+          "label": "尾段 · 祝愿有帮助 ＋ 开放交流",
+          "primary": "I hope these suggestions prove helpful—please feel free to reach out if you have any further questions.",
+          "alt": "Thank you for considering these proposals, and I would greatly appreciate your reply whenever convenient.",
+          "cn": "希望这些建议对你有所帮助——如有任何其他问题，请随时联系我。",
+          "blanks": [
+            "prove helpful",
+            "any further questions"
+          ],
+          "clicheAvoided": "`prove helpful` 比 `are useful` 更地道；固定 `any further questions` 复数彻底杜绝漏 `s`。",
+          "exampleFill": {},
+          "tip": "给校方/编辑提正式建议时，点顶部「备选替换版」自动切换正式收口。",
+          "sourceRef": "实战定制 · 建议/咨询信专属尾段",
+          "sourceOriginal": "I hope my advice will be useful to you."
+        }
+      },
+      {
+        "id": "letter_gratitude",
+        "group": "letter",
+        "label": "感谢 + 邀请信",
+        "badge": "Day 3 押题 23",
+        "examHint": "押题 23（海外学习感谢+回请）、感谢教授指导/朋友款待；主推版偏温暖熟人语气，点「备选替换版」自动切换稳重正式致谢！",
+        "header": "Dear {recipient},",
+        "footer": "Warm regards,\nLi Ming",
+        "defaultClusters": [
+          "gratitude_detail"
+        ],
+        "opening": [
+          {
+            "id": "sm-o-gra-1",
+            "label": "首段 · 诚挚致谢 ＋ 点出难忘收获",
+            "primary": "I am writing to express my heartfelt gratitude for {help_reason}, which made my {experience} truly memorable and rewarding.",
+            "alt": "Please accept my sincere thanks for {help_reason}, which left a lasting impression on my {experience}.",
+            "cn": "写信旨在由衷感谢你给予的某帮助，它让我的某段经历充实而难忘。",
+            "blanks": [
+              "heartfelt gratitude for",
+              "truly memorable"
+            ],
+            "clicheAvoided": "替换平淡的 `Thank you very much for your help.`；一条首句把“感谢 + 整体感受”自然合拢，不废话。",
+            "exampleFill": {
+              "recipient": "Sarah",
+              "help_reason": "all the generous help you offered during my exchange semester",
+              "experience": "time abroad"
+            },
+            "tip": "如果是写给长辈/教授的正式感谢信，把称呼换为 `Dear Professor Smith,` 并切「备选替换版」即可。",
+            "sourceRef": "实战定制 · 感谢信专属首段（适配押题 23）",
+            "sourceOriginal": "I am writing to thank you for helping me when I studied abroad."
+          }
+        ],
+        "closing": {
+          "id": "sm-c-gra",
+          "label": "尾段 · 再次致谢 ＋ 温暖期盼",
+          "primary": "Thank you once again for your warmth and kindness—I would be thrilled to host you here and catch up soon.",
+          "alt": "Thank you again for your generous support, and I sincerely hope to keep in touch and welcome you here soon.",
+          "cn": "再次感谢你的热情与善意——非常期待能在这里款待你并早日重聚。",
+          "blanks": [
+            "warmth and kindness",
+            "thrilled to host you"
+          ],
+          "clicheAvoided": "有画面、有温度，彻底跳出万能套话 `Looking forward to your reply`。",
+          "exampleFill": {},
+          "tip": "若题干不含邀请（纯感谢信），把后半句换为 `I wish you continued health and success in everything ahead`。",
+          "sourceRef": "实战定制 · 感谢信专属尾段",
+          "sourceOriginal": "Thanks again and welcome to China."
+        }
+      },
+      {
+        "id": "letter_recommend",
+        "group": "letter",
+        "label": "推荐信（工具/书/景点）",
+        "badge": "Day 5 押题 21",
+        "examHint": "押题 21（推荐 AI 学习工具）、推荐中文书籍/电影/城市景点/历史人物（整篇主推与备选 100% 专为推荐设计，零跳戏！）",
+        "header": "Dear {recipient},",
+        "footer": "Best regards,\nLi Ming",
+        "defaultClusters": [
+          "recommend"
+        ],
+        "opening": [
+          {
+            "id": "sm-o-rec-1",
+            "label": "首段 · 承接兴趣 ＋ 直接亮出推荐对象",
+            "primary": "Knowing your keen interest in {interest_area}, I am delighted to recommend {target}, which I have found genuinely helpful.",
+            "alt": "Since you asked for ideas on {interest_area}, I am writing to recommend {target}, one of my favorite discoveries this year.",
+            "cn": "得知你对某领域颇感兴趣，我很高兴向你推荐某对象，它让我受益匪浅。",
+            "blanks": [
+              "keen interest in",
+              "delighted to recommend"
+            ],
+            "clicheAvoided": "现在分词 `Knowing...` 丝滑入题，告别生硬的 `You want to know about..., so I recommend...`。",
+            "exampleFill": {
+              "recipient": "Alex",
+              "interest_area": "efficient AI study tools",
+              "target": "an interactive reading assistant called ScholarMate"
+            },
+            "tip": "如果是回复对方来信求推荐，切「备选替换版」`Since you asked for ideas on...` 贴题度满分！",
+            "sourceRef": "实战定制 · 推荐信专属首段（适配押题 21）",
+            "sourceOriginal": "I heard you like AI tools, so I write to recommend one to you."
+          }
+        ],
+        "closing": {
+          "id": "sm-c-rec",
+          "label": "尾段 · 鼓励体验 ＋ 期待交流感受",
+          "primary": "I hope you enjoy giving it a try—please let me know what you think once you have explored it.",
+          "alt": "Do give it a try whenever you have time, and feel free to ask if you would like more recommendations.",
+          "cn": "希望你试用愉快——体验之后别忘了告诉我你的想法。",
+          "blanks": [
+            "giving it a try",
+            "let me know what you think"
+          ],
+          "clicheAvoided": "自然亲切像真实英文朋友对话；注意 `recommendations` 复数防漏 `s`。",
+          "exampleFill": {},
+          "tip": "【防错焊死】`enjoy` 后必接 `doing`（`enjoy giving it a try`）；推荐景点时可把 `giving it a try` 换成 `visiting it`！",
+          "sourceRef": "实战定制 · 推荐信专属尾段",
+          "sourceOriginal": "I hope you will like it and tell me your feelings."
+        }
+      },
+      {
+        "id": "letter_apply",
+        "group": "letter",
+        "label": "申请 / 自荐信",
+        "badge": "Day 4 押题 24",
+        "examHint": "押题 24（文化交流中心志愿者申请）、实习/助教/社团岗位申请；把 versatile & well-rounded 放在最贴合的自荐场景！",
         "header": "Dear {recipient},",
         "footer": "Yours sincerely,\nLi Ming",
         "defaultClusters": [
-          "event_info",
-          "event_theme",
-          "event_audience"
+          "apply_strength"
         ],
         "opening": [
           {
             "id": "sm-o-act-1",
-            "label": "首段 · 身份交代 + 正式意图",
-            "primary": "As {identity}, I am writing to {action_purpose} {topic}.",
-            "alt": "Writing on behalf of {org_name}, I would like to {action_purpose} {topic}.",
-            "cn": "作为某身份（或代表某组织），我致信旨在发出邀请/提出建议/申请某职位。",
+            "label": "首段 · 亮明身份 ＋ 明确申请岗位",
+            "primary": "As {identity}, I am writing to apply for {position}, which aligns closely with my background and passion.",
+            "alt": "Learning from your recent notice that {position} is now open, I am eager to submit my application and explain why I fit the role.",
+            "cn": "作为某身份，写信申请某岗位，该岗位与我的背景和热情高度契合。",
             "blanks": [
-              "As",
-              "I am writing to"
+              "apply for",
+              "aligns closely with"
             ],
-            "clicheAvoided": "合并原讲义两句碎句（`I am a student from... It is my honor to...`），用干净的 `As ..., I am writing to ...` 一句直切主题，省词又得体。",
+            "clicheAvoided": "把原泛用主动信开头精修为申请/自荐专用句，`aligns closely with` 既正式又显诚意，且零拼写门槛。",
             "exampleFill": {
-              "recipient": "Professor",
-              "identity": "a student organizer in the Engineering Department",
-              "org_name": "our university's student organizing committee",
-              "action_purpose": "warmly invite you to lead a student team in",
-              "topic": "our upcoming International Innovation Contest"
+              "recipient": "Sir or Madam",
+              "identity": "a junior majoring in engineering",
+              "position": "the volunteer position at the Cultural Exchange Center"
             },
-            "tip": "意图动词池：`warmly invite you to` / `offer several practical suggestions on` / `apply for` / `draw your attention to`。",
+            "tip": "【防错焊死】`apply for + 岗位/项目`；`which` 指代单数岗位，谓语用三单 `aligns`！",
             "sourceRef": "小作文 P9 · 公务信函第一段 自我介绍 + 来信意图",
             "sourceOriginal": "As a student in the Art Department / a member of the Student Union, I am writing to ..."
           }
         ],
         "closing": {
           "id": "sm-c-act",
-          "label": "尾段 · 礼貌致谢与候复",
-          "primary": "Thank you for your time and consideration, and I would greatly appreciate a brief reply whenever convenient.",
-          "alt": "Should you require any further information, please do not hesitate to get in touch; I look forward to your reply.",
-          "cn": "感谢您的宝贵时间与考虑，方便时烦请惠复。",
+          "label": "尾段 · 致谢审阅 ＋ 附简历求面试",
+          "primary": "Thank you for your time and consideration; I have attached my resume and would greatly appreciate the opportunity for an interview.",
+          "alt": "Thank you for reviewing my application, and I would greatly welcome the chance to discuss how I can contribute to your team.",
+          "cn": "感谢您的时间与审阅；随信附上个人简历，如能获得面试机会我将不胜感激。",
           "blanks": [
             "time and consideration",
-            "greatly appreciate"
+            "attached my resume"
           ],
-          "clicheAvoided": "比生硬的 `Your prompt reply will be highly appreciated.` 更礼貌克制，不会给教授/长辈催促感。",
+          "clicheAvoided": "正式申请信里 `Thank you for your time and consideration` 才是真正名副其实的用法！",
           "exampleFill": {},
-          "tip": "给教授/机构写信切忌用 `reply as soon as possible` 这类催促语气！",
+          "tip": "若题干未提简历，把 `I have attached my resume and` 删掉即可，丝毫不影响结构完整。",
           "sourceRef": "小作文 P25–26 · 公务信函第三段 致谢 + 期待回复",
           "sourceOriginal": "I would like to express my gratitude for your kind consideration of my suggestion/application. I would be grateful if you could reply at your earliest convenience. / Your prompt reply will be highly appreciated."
         }
       },
       {
+        "id": "letter_complaint",
+        "group": "letter",
+        "label": "投诉 + 诉求信",
+        "badge": "补盲必防",
+        "examHint": "网购商品质量问题、校园或社区服务投诉（英文投诉讲究克制礼貌：首段点单号/场景 → 中段摆事实 + 提诉求，绝不撞两个 I am writing to！）",
+        "header": "Dear {recipient},",
+        "footer": "Yours sincerely,\nLi Ming",
+        "defaultClusters": [
+          "complaint_request"
+        ],
+        "exampleOverrides": {
+          "advice_1": "strengthen pre-shipment quality checks",
+          "advice_1_ing": "strengthening pre-shipment quality checks",
+          "goal_1": "preventing defective products from reaching customers",
+          "advice_2": "verify package accessories with a simple checklist before dispatch",
+          "goal_2": "protect your brand reputation and customer trust"
+        },
+        "opening": [
+          {
+            "id": "sm-o-cmp-1",
+            "label": "首段 · 克制点明投诉对象与背景",
+            "primary": "I am writing to express my concern regarding {item}, which I {purchase_context} last week.",
+            "alt": "As {identity}, I am writing to bring an urgent issue with {item} to your prompt attention.",
+            "cn": "写信旨在就上周购买/使用的某商品或服务表达关切。",
+            "blanks": [
+              "express my concern regarding",
+              "which I"
+            ],
+            "clicheAvoided": "英文高分投诉信忌咆哮 `I am very angry`，用 `express my concern regarding` 既克制又有分量，且与中段彻底零重复！",
+            "exampleFill": {
+              "recipient": "Customer Service Manager",
+              "item": "the wireless headphones (Order #4082)",
+              "purchase_context": "purchased from your online store",
+              "identity": "a long-time resident of this community"
+            },
+            "tip": "网购商品用主推版，校园/物业服务投诉点「备选替换版」！",
+            "sourceRef": "实战定制 · 投诉信专属首段（修复双 I am writing to 撞车）",
+            "sourceOriginal": "I am very angry about the bad headphones I bought from your shop."
+          }
+        ],
+        "closing": {
+          "id": "sm-c-cmp",
+          "label": "尾段 · 礼貌催复 ＋ 期待妥善解决",
+          "primary": "I look forward to your prompt reply and a satisfactory resolution—thank you for your timely attention to this matter.",
+          "alt": "Please contact me via email once you have reviewed the case; thank you for your swift assistance.",
+          "cn": "期待您的及时回复与妥善解决——感谢您对此事的迅速关注。",
+          "blanks": [
+            "prompt reply",
+            "satisfactory resolution"
+          ],
+          "clicheAvoided": "比生硬威胁 `If you don't fix it I will complain` 更符合英美商务规范，稳拿第五档语域分。",
+          "exampleFill": {},
+          "tip": "注意 `resolution` 拼写；如果想简短，用 `fair solution` 也完全满分。",
+          "sourceRef": "实战定制 · 投诉信专属尾段",
+          "sourceOriginal": "Please reply to me quickly and solve this problem."
+        }
+      },
+      {
         "id": "notice",
-        "label": "Notice（通知 / 招募告示）",
-        "badge": "2023 / 2020 英一",
-        "examHint": "如 2023（招募助理）、2016（介绍大学图书馆）、押题 25（志愿者招募）｜红线：落款只写署名，绝不写 Recorded by！",
+        "group": "non_letter",
+        "label": "Notice（通知 / 招募）",
+        "badge": "非书信高频",
+        "examHint": "如 2023（招募助理）、2016（介绍大学图书馆）、押题 25（志愿者招募）｜格式红线：落款只写署名，绝不写 Recorded by！",
         "header": "Notice\nDecember 20, 2026",
-        "footer": "The Student Union",
+        "footer": "Student Union",
         "defaultClusters": [
           "event_info",
           "ability_recruit",
           "event_gain"
         ],
+        "exampleOverrides": {
+          "event": "festival",
+          "benefit": "practice cross-cultural communication and teamwork"
+        },
         "opening": [
           {
             "id": "sm-o-not-1",
-            "label": "首段 · 发布通知与目的",
+            "label": "首句 · 公文直切主题（零介词坑）",
             "primary": "This notice is to provide {audience} with key information about {topic}.",
             "alt": "This notice is to inform {audience} of key details regarding {topic}.",
             "cn": "本通知旨在向某群体提供关于某事项的重要信息。",
@@ -1157,39 +1427,40 @@
             ],
             "clicheAvoided": "替换冗长套话 `It is a pleasure to inform everyone that ... This notice serves the purpose of ... The relevant matters are hereby notified as follows.`；一句交代目的、主体与号召。",
             "exampleFill": {
-              "audience": "newly-enrolled international students",
-              "topic": "our university library and its daily services"
+              "audience": "all interested students",
+              "topic": "volunteer recruitment for the upcoming Campus Culture Festival"
             },
-            "tip": "【防错焊死】直接用 `provide sb. with sth.` 零失误；若用 `inform` 必须带 `of`（`inform you of ...`），且告示落款只写 `Li Ming` 或组织名，绝不写 `Recorded by:`！",
+            "tip": "【防错焊死】`provide sb. with sth.` 零失误；若用 `inform` 必加 `of`；告示落款只写 `Li Ming` 或组织名，绝不写 `Recorded by:`！",
             "sourceRef": "小作文 P27 · Notice 通知第一段 概况 + 目的",
             "sourceOriginal": "To enrich students' extracurricular life and improve communication among club members, our club will host a wonderful activity. This notice is intended to introduce some details of this contest."
           }
         ],
         "closing": {
           "id": "sm-c-not",
-          "label": "尾段 · 报名方式与截止时间",
+          "label": "尾句 · 报名方式与截止时间",
           "primary": "Interested applicants should email a brief application to campus@university.edu by {deadline}; we look forward to your active participation.",
-          "alt": "To sign up, please send your name and department to campus@university.edu before {deadline}, and arrive on time once confirmed.",
-          "cn": "有意报名者请于截止日期前发送简短申请至指定邮箱；期待大家积极参与。",
+          "alt": "Those willing to join are invited to sign up at the Student Center before {deadline}.",
+          "cn": "有意申请者请在某截止日期前发送简短申请至邮箱；期待大家的积极参与。",
           "blanks": [
-            "Interested applicants should email",
+            "Interested applicants",
             "active participation"
           ],
           "clicheAvoided": "替换口语化且不正式的 `Put it into practice! Please email us at 123456@qq.com`（考场用 `campus@university.edu` 更规范得体）。",
           "exampleFill": {
-            "deadline": "next Friday"
+            "deadline": "December 25"
           },
-          "tip": "永远不要在考研小作文里写 `123456@qq.com` 或 `scan the QR code`（国外阅卷场景中规范校内邮箱最安全）。",
+          "tip": "若是非招募类纯活动通知（如讲座/图书馆介绍），把 `applicants` 换成 `students` 或改用备选版！",
           "sourceRef": "小作文 P29 · Notice 通知第三段 邀请 + 报名方式",
           "sourceOriginal": "Put it into practice! ... We are looking forward to your enthusiastic participation. Please email us at 123456@qq.com to sign up."
         }
       },
       {
         "id": "minutes",
-        "label": "Minutes（会议纪要 · 新题型）",
-        "badge": "新大纲必防格式",
-        "examHint": "尚未考过但一直在考纲内：记住 5 行固定表头 + 议程讨论决议 4 步，10 分钟拿下！",
-        "header": "Minutes of Meeting\nDate: December 20, 2026  |  Time: 10:00–11:30 a.m.\nLocation: Conference Room A111\nObjective: {objective}\nAttendees: {attendees}",
+        "group": "non_letter",
+        "label": "Minutes（会议纪要）",
+        "badge": "新大纲必防",
+        "examHint": "押题 26（防止食物浪费班会）｜双红线：① 首段直接带出 issues（防漏半个要点且不复述 Topic 表头）；② 24小时制禁加 p.m.，结尾用 follow-up details！",
+        "header": "Minutes of the Meeting\nDate: December 19, 2026 | Time: 2:00–5:00 p.m.\nVenue: {venue}\nTopic: {topic_title}\nAttendees: {attendees}",
         "footer": "Recorded by: Li Ming",
         "defaultClusters": [
           "minutes_open",
@@ -1199,58 +1470,71 @@
         "opening": [
           {
             "id": "sm-o-min-1",
-            "label": "纪要导语 · 会议开场与目标",
-            "primary": "The meeting opened with brief remarks from {chair}, outlining the agenda to {agenda_goal}.",
-            "alt": "Chaired by {chair}, the session was convened to review recent progress and {agenda_goal}.",
-            "cn": "会议在主持人的简短开场白中拉开序幕，明确了本次议程目标。",
+            "label": "首段 · 省字直切议题与现存问题（防漏 issues！）",
+            "primary": "The meeting opened with a brief review of {issue_context}, focusing on {specific_issues}.",
+            "alt": "The meeting opened with remarks from {chair}, who highlighted {specific_issues} and set the agenda.",
+            "cn": "会议以简短梳理某领域的现存问题开场，重点聚焦于具体现象。",
             "blanks": [
-              "opened with brief remarks",
-              "outlining the agenda"
+              "opened with a brief review of",
+              "focusing on"
             ],
-            "clicheAvoided": "替换机械拼接 `The meeting commenced with a warm welcome ... The meeting aimed to ... Many students participated in the discussion.`，紧凑正式符合真实英文纪要规范。",
+            "clicheAvoided": "吸收 Day 1 押题 26 实战复盘：绝不在正文首段把表头 `Topic:` 再抄一遍浪费 25 词，而是直接落到 `issues` 踩满得分点！",
             "exampleFill": {
-              "objective": "Planning the Upcoming Campus Cultural Festival",
-              "attendees": "Student Union Representatives & Faculty Advisors",
-              "chair": "the committee chair",
-              "agenda_goal": "finalize plans for the upcoming campus event"
+              "venue": "Classroom of Class 1",
+              "topic_title": "Preventing Food Waste in Daily Life",
+              "attendees": "All members of Class 1",
+              "chair": "the head teacher of Class 1",
+              "issue_context": "common food-waste issues in daily life",
+              "specific_issues": "over-ordering in canteens and discarding leftovers without hesitation"
             },
-            "tip": "纪要时态统一用**一般过去时**（opened / noted / agreed / resolved）！",
+            "tip": "【防错焊死】① `Venue:` 和 `Location:` 均满分，时间写 `14:00–17:00` 或 `2:00–5:00 p.m.`（二选一，绝不混写 `14:00 p.m.`！）；② 动笔前圈出题干 `issues and solutions` 两个词！",
             "sourceRef": "小作文 P30–31 · Minutes 纪要 第一、二句 导入 + 目的",
             "sourceOriginal": "The meeting commenced with a warm welcome from the XX, followed by an introduction to the purpose of gathering. The meeting aimed to discuss the problem/phenomenon of 主题词 and find some suitable solutions."
           }
         ],
         "closing": {
           "id": "sm-c-min",
-          "label": "纪要收尾 · 致谢与后续跟进",
+          "label": "尾段 · 致谢发言 ＋ 邮件同步后续细节",
           "primary": "The session concluded with appreciation for everyone's input, and follow-up details will be circulated via email.",
-          "alt": "Before adjourning, the chair thanked all attendees for their constructive proposals and confirmed that action items would be shared by email.",
-          "cn": "会议在感谢各方建言中结束，后续细节将通过邮件同步。",
+          "alt": "The meeting closed with thanks for all contributions, and a summary will be sent to attendees shortly.",
+          "cn": "会议在感谢大家建言献策中结束，后续细节将通过邮件发送。",
           "blanks": [
-            "concluded with appreciation",
-            "circulated via email"
+            "concluded with appreciation for",
+            "follow-up details"
           ],
-          "clicheAvoided": "比生硬的 `The date and location of the next meeting will be announced...` 更安全（哪怕是一次性会议，`follow-up details will be circulated` 也完全成立！）。",
+          "clicheAvoided": "【避坑焊死】“后续细节”必须写 `follow-up details` 或 `further details`——绝不能写成 `the following details`（那是“紧接在下文列出的细节”）！",
           "exampleFill": {},
-          "tip": "若题干明确是一次性会议，不要硬写 `next meeting`，改写 `follow-up details` 绝不踩雷。",
+          "tip": "记住 `appreciation for`（不是 `of`）；`Minutes` 落款固定 `Recorded by: Li Ming`。",
           "sourceRef": "小作文 P32 · Minutes 纪要 第五、六句 致谢收尾 + 后续通知",
           "sourceOriginal": "The meeting concluded with a vote of thanks extended to all participants for their active involvement and commitment... The date and location of the next meeting will be announced via email to all participants."
         }
       },
       {
         "id": "memo",
-        "label": "Memo（备忘录 · 1分钟防偷袭）",
+        "group": "non_letter",
+        "label": "Memo（备忘录）",
         "badge": "四行表头无落款",
-        "examHint": "低频防偷袭：记住顶格四行 TO/FROM/DATE/SUBJECT，底部不写落款，正文直接套建议/通知句！",
+        "examHint": "低频防偷袭：记住顶格四行 TO / FROM / DATE / SUBJECT，底部绝不写 Yours sincerely 和重复署名，正文直接复用百搭建议/安排块！",
         "header": "MEMORANDUM\nTO: {to_group}\nFROM: Li Ming\nDATE: December 20, 2026\nSUBJECT: {subject}",
         "footer": "",
         "defaultClusters": [
           "advice_pair",
           "event_info"
         ],
+        "exampleOverrides": {
+          "advice_1": "extend evening opening hours and add quiet study booths",
+          "advice_1_ing": "extending evening opening hours and adding quiet study booths",
+          "goal_1": "meeting students' exam-season study needs",
+          "advice_2": "launch a simple online seat-booking system",
+          "goal_2": "reduce seat-hogging and improve overall efficiency",
+          "event": "planning meeting",
+          "time_date": "next Wednesday at 3:00 p.m.",
+          "venue": "Room 204 of the Library"
+        },
         "opening": [
           {
             "id": "sm-o-mem-1",
-            "label": "备忘录首句 · 直切主题",
+            "label": "备忘录首句 · 公文直切主题",
             "primary": "This memo outlines key arrangements and practical suggestions regarding {topic}.",
             "alt": "I am writing to share a brief update and two practical steps concerning {topic}.",
             "cn": "本备忘录概述了关于某事项的关键安排与务实建议。",
@@ -1271,7 +1555,7 @@
         ],
         "closing": {
           "id": "sm-c-mem",
-          "label": "备忘录尾句 · 反馈与执行",
+          "label": "备忘录尾句 · 截止反馈",
           "primary": "Please share any questions or feedback by {deadline} so we can finalize the plan.",
           "alt": "Your prompt cooperation will help ensure everything runs smoothly.",
           "cn": "请在某截止时间前反馈任何问题或意见，以便敲定方案。",
@@ -1291,520 +1575,292 @@
     ],
     "bodyClusters": [
       {
-        "id": "event_info",
-        "label": "1. 活动时间与地点",
+        "id": "apology_remedy",
+        "label": "道歉核心 · 落地替代方案 ＋ 弥补安排",
         "forGenres": [
-          "letter_passive",
-          "letter_active",
-          "notice",
-          "memo"
+          "letter_apology"
         ],
         "sentences": [
           {
-            "id": "sm-b-info-1",
-            "label": "时间地点（标准紧凑版）",
-            "primary": "The {event} is scheduled for {time_date} in {venue}.",
-            "alt": "We plan to host the {event} in {venue} on {time_date}.",
-            "cn": "该活动定于某时间在某地点举行。",
+            "id": "sm-b-apo-1",
+            "label": "中段第 1 句 · 靠谱替代方案（直解燃眉之急）",
+            "primary": "To ensure you arrive smoothly, I have arranged for {helper} to {helper_action}, and {second_step}.",
+            "alt": "To minimize the inconvenience, I have booked {alt_service} and will send you {helpful_info} in advance.",
+            "cn": "为确保你顺利抵达，我已安排某可靠人选替我接应，并做好下一步衔接。（备选：订车/发送路线图）",
             "blanks": [
-              "is scheduled for"
+              "ensure you arrive smoothly",
+              "arranged for"
             ],
-            "clicheAvoided": "替换略显稚嫩的 `The meeting will be held in ... at ... on ...`；`is scheduled for` 简洁干练。",
+            "clicheAvoided": "与首段致歉无缝衔接、零重复；具体靠谱，比空泛承诺 `I will help you` 得分高两档。",
             "exampleFill": {
-              "event": "exhibition",
-              "time_date": "Sunday afternoon from 2:00 to 5:00 p.m.",
-              "venue": "the Student Activity Center"
+              "helper": "my reliable roommate",
+              "helper_action": "meet you at the arrival gate",
+              "second_step": "he will hold a sign with your name and take you straight to the hotel",
+              "alt_service": "a licensed airport shuttle directly to your hotel",
+              "helpful_info": "the driver's contact and a clear route map"
             },
-            "tip": "",
-            "sourceRef": "小作文 P11 · 第 1–3 句 活动基本信息",
-            "sourceOriginal": "The meeting will be held in 地点 at 8:00 a.m. on Sunday, December 19th. / The English corner is scheduled to take place in the library on Friday from 7:00 to 8:00 p.m."
-          }
-        ]
-      },
-      {
-        "id": "event_theme",
-        "label": "2. 主题与宗旨",
-        "forGenres": [
-          "letter_passive",
-          "letter_active",
-          "notice",
-          "memo"
-        ],
-        "sentences": [
-          {
-            "id": "sm-b-theme-1",
-            "label": "主题 + 目的合写（分词升级）",
-            "primary": "Centered on the theme of \"{theme}\", the {event} seeks to {purpose}.",
-            "alt": "Bringing together participants under the banner of \"{theme}\", the {event} aims to {purpose}.",
-            "cn": "围绕某主题，该活动旨在达成某目标。",
-            "blanks": [
-              "Centered on the theme of",
-              "seeks to"
-            ],
-            "clicheAvoided": "把原讲义 5–8 句合并为最加分的过去分词短语前置结构，一句话同时交代主题与目的。",
-            "exampleFill": {
-              "theme": "Heritage and Everyday Creativity",
-              "event": "event",
-              "purpose": "spark fresh dialogue across disciplines"
-            },
-            "tip": "",
-            "sourceRef": "小作文 P11–12 · 第 5–8 句及升级版 活动主题与目的",
-            "sourceOriginal": "The purpose of the conference is to discuss 某事. / 升级版：Centered on the theme of ..., the event aims to do Sth."
-          }
-        ]
-      },
-      {
-        "id": "event_audience",
-        "label": "3. 参与对象与嘉宾",
-        "forGenres": [
-          "letter_passive",
-          "letter_active",
-          "notice"
-        ],
-        "sentences": [
-          {
-            "id": "sm-b-aud-1",
-            "label": "面向人群 + 受邀嘉宾",
-            "primary": "Open to {audience}, the program will also bring together {guests} to share practical insights.",
-            "alt": "Both {audience} are eligible to join, alongside {guests} invited to lead the discussions.",
-            "cn": "该项目面向某群体开放，并将汇聚某领域嘉宾分享真知灼见。",
-            "blanks": [
-              "Open to",
-              "bring together",
-              "practical insights"
-            ],
-            "clicheAvoided": "精炼原讲义 9–12 句，删掉浮夸堆砌的 `eminent scholars, renowned entrepreneurs, and senior media representatives`。",
-            "exampleFill": {
-              "audience": "students of all majors, both domestic and international",
-              "guests": "faculty advisors and industry mentors"
-            },
-            "tip": "",
-            "sourceRef": "小作文 P12 · 第 10 & 12 句 参与范围与受邀嘉宾",
-            "sourceOriginal": "Students of all grades are eligible to enter the competition, including both domestic and international students. / This event is expected to bring together a host of distinguished guests, including leading experts and scholars in the field..."
-          }
-        ]
-      },
-      {
-        "id": "event_flow",
-        "label": "4. 流程与特色环节",
-        "forGenres": [
-          "letter_passive",
-          "letter_active",
-          "notice",
-          "memo"
-        ],
-        "sentences": [
-          {
-            "id": "sm-b-flow-1",
-            "label": "三段式活动亮点",
-            "primary": "Following a brief opening, the program will feature {highlight_1}, {highlight_2}, and an interactive Q&A session.",
-            "alt": "Highlights include {highlight_1} and {highlight_2}, wrapped up by an open discussion where participants can swap ideas.",
-            "cn": "简短开幕后，活动将包含亮点环节一、亮点环节二及互动问答。",
-            "blanks": [
-              "Following a brief opening",
-              "will feature",
-              "interactive Q&A"
-            ],
-            "clicheAvoided": "替换冗长的 `The event will commence with ... followed by ... and will conclude with ...`；动词 `feature` 极富外刊信息密度。",
-            "exampleFill": {
-              "highlight_1": "hands-on craft demonstrations",
-              "highlight_2": "a curated gallery tour"
-            },
-            "tip": "",
-            "sourceRef": "小作文 P13 · 第 16 句 活动流程环节",
-            "sourceOriginal": "Following the opening ceremony, the event will feature a keynote speech, workshops, and a concluding discussion session for participant interaction."
-          }
-        ]
-      },
-      {
-        "id": "event_gain",
-        "label": "5. 收获、奖励与邀请",
-        "forGenres": [
-          "letter_passive",
-          "letter_active",
-          "notice"
-        ],
-        "sentences": [
-          {
-            "id": "sm-b-gain-1",
-            "label": "体验收获 + 激励机制",
-            "primary": "Beyond offering a chance to {benefit}, the {event} will award certificates and modest prizes to standout contributors.",
-            "alt": "Participants will not only {benefit}, but also connect with like-minded peers across campus.",
-            "cn": "除了提供某收获机会外，活动还将为优秀参与者颁发证书与奖品。",
-            "blanks": [
-              "Beyond offering a chance to",
-              "standout contributors"
-            ],
-            "clicheAvoided": "替换空洞中式的 `This will be a memorable experience and the prizes will be very valuable.`；`Beyond offering ...` 衔接丝滑。",
-            "exampleFill": {
-              "benefit": "explore traditional techniques firsthand",
-              "event": "exhibition"
-            },
-            "tip": "",
-            "sourceRef": "小作文 P13–14 · 第 17–18 句 奖品收获",
-            "sourceOriginal": "This will be a memorable and rewarding experience and the prizes and souvenirs will be very valuable. / To encourage more students to join, the top three winners will receive trophies and certificates, and all shortlisted participants will be awarded bonus points."
-          }
-        ]
-      },
-      {
-        "id": "recommend",
-        "label": "6. 推荐景点/书籍/活动",
-        "forGenres": [
-          "letter_passive",
-          "letter_active"
-        ],
-        "sentences": [
-          {
-            "id": "sm-b-rec-1",
-            "label": "核心推荐理由（特色 + 对比）",
-            "primary": "What makes {target} especially worthwhile is its {feature_1} and {feature_2}, which offer a far richer glimpse into {domain}.",
-            "alt": "While other options have their appeal, I strongly recommend {target} for its {feature_1} and {feature_2}.",
-            "cn": "让某推荐对象尤为值得一去/一读的，是其特色一与特色二，能让你更深入领略某领域。",
-            "blanks": [
-              "especially worthwhile",
-              "richer glimpse into"
-            ],
-            "clicheAvoided": "升级原讲义 `is one of the most popular/famous ... in the world`（过于笼统）；用 `richer glimpse into` 精准写出推荐价值。",
-            "exampleFill": {
-              "target": "the city museum's special exhibit",
-              "feature_1": "vivid historical artifacts",
-              "feature_2": "interactive audio guides",
-              "domain": "local craft traditions"
-            },
-            "tip": "",
-            "sourceRef": "小作文 P14 · 第 26–27 句 推荐理由",
-            "sourceOriginal": "I would highly recommend 推荐对象 for its exceptional 特点1 and remarkable 特点2. / What makes 推荐对象 highly recommendable is the unique experience it offers, which includes 具体环节."
-          }
-        ]
-      },
-      {
-        "id": "ability_recruit",
-        "label": "7. 职责、自荐与招募要求",
-        "forGenres": [
-          "letter_passive",
-          "letter_active",
-          "notice"
-        ],
-        "sentences": [
-          {
-            "id": "sm-b-recr-1",
-            "label": "岗位职责与候选人要求（招募/协作）",
-            "primary": "Selected volunteers will help {duty}; applicants should show strong {skill_1}, reliable {skill_2}, and genuine enthusiasm—no prior experience is required, as full guidance will be provided.",
-            "alt": "As part of the team, you would assist with {duty}; solid {skill_1} and {skill_2} are especially valued.",
-            "cn": "入选者将协助完成某职责；申请者需具备扎实技能与热情（无需经验，提供培训）。",
-            "blanks": [
-              "Selected volunteers will help",
-              "reliable",
-              "full guidance will be provided"
-            ],
-            "clicheAvoided": "合并原讲义 31–33 句 + 万能培训句，直接适配 2023 招募 Notice 和 2025 回复帮忙信。",
-            "exampleFill": {
-              "duty": "welcome visitors and coordinate on-site logistics",
-              "skill_1": "communication skills",
-              "skill_2": "teamwork"
-            },
-            "tip": "",
-            "sourceRef": "小作文 P15–16 · 第 31 & 33 句 岗位职责与候选人要求",
-            "sourceOriginal": "The selected candidates will assist in conducting surveys, collecting and analyzing data on ____. Moreover, the candidates should be enthusiastic about ____ and have sound organization and communication skills."
+            "tip": "非接机类的道歉题（如爽约/推迟会议），把 `arrive smoothly` 换成 `everything goes smoothly` 照样丝滑！",
+            "sourceRef": "实战定制 · 道歉信中段核心句 1（适配押题 22）",
+            "sourceOriginal": "To solve this, my friend will pick you up at the airport."
           },
           {
-            "id": "sm-b-self-1",
-            "label": "个人优势展示（自荐/申请）",
-            "primary": "Over the past few years, I have built solid experience in {field}, combining strong {strength_1} with a collaborative approach to solving practical problems.",
-            "alt": "Having worked closely on similar projects in {field}, I bring dependable {strength_1} and quick adaptability under pressure.",
-            "cn": "过去几年中，我在某领域积累了扎实经验，兼具某核心优势与团队协作解题能力。",
+            "id": "sm-b-apo-2",
+            "label": "中段第 2 句 · 细节同步 ＋ 诚意弥补",
+            "primary": "I will share {followup_info} tonight, and to make up for the inconvenience, I would love to {remedy}.",
+            "alt": "Please feel free to reach me anytime, and to make up for this last-minute change, I would be glad to {remedy}.",
+            "cn": "我今晚就把具体联系信息发给你，并且为了弥补不便，很想请你吃饭/另作补偿。",
             "blanks": [
-              "built solid experience in",
-              "collaborative approach"
+              "make up for the inconvenience",
+              "would love to"
             ],
-            "clicheAvoided": "替换套话堆砌 `I am a highly self-motivated and resilient individual, capable of maintaining focus...`；平实有力，像真实英文求职信。",
+            "clicheAvoided": "兼顾“执行细节”与“人情温度”，与前一句接机安排严丝合缝，读着像真邮件。",
             "exampleFill": {
-              "field": "campus event organization",
-              "strength_1": "planning and bilingual communication"
+              "followup_info": "his phone number and photo with you",
+              "remedy": "treat you to a welcome dinner that evening"
             },
-            "tip": "",
-            "sourceRef": "小作文 P15 · 第 28–30 句 个人能力展示",
-            "sourceOriginal": "Over the past few years, I have consistently excelled in my role, which is evidenced by the awards and recognition I have received. I thrive in collaborative settings and have often been the one to facilitate communication..."
-          }
-        ]
-      },
-      {
-        "id": "gratitude_apology",
-        "label": "8. 感谢、道歉与万能建议询问",
-        "forGenres": [
-          "letter_passive",
-          "letter_active"
-        ],
-        "sentences": [
-          {
-            "id": "sm-b-ga-1",
-            "label": "真挚致谢 / 补救道歉",
-            "primary": "I truly appreciate your generous {help_thing}, without which {would_not_have}.",
-            "alt": "I sincerely apologize for {mistake} and am ready to {remedy} right away to make things right.",
-            "cn": "由衷感谢您的慷慨帮助，若非如此我便难以取得某成果。（备选：真诚致歉并立即采取补救。）",
-            "blanks": [
-              "truly appreciate",
-              "without which"
-            ],
-            "clicheAvoided": "凝练原讲义 34–40 句，`without which` 非限定性定语从句一步拉满语法分。",
-            "exampleFill": {
-              "help_thing": "guidance during my stay",
-              "would_not_have": "I could never have settled in so smoothly",
-              "mistake": "the delay in returning your book",
-              "remedy": "send it back by express mail"
-            },
-            "tip": "",
-            "sourceRef": "小作文 P16–17 · 第 34, 36 & 39 句 感谢与道歉",
-            "sourceOriginal": "I am extremely grateful to you for your unselfish assistance... Without your generous help, I would not have made such great progress in ... / To make up for it, I am ready to immediately correct the mistake..."
-          },
-          {
-            "id": "sm-b-uni-1",
-            "label": "万能建议与询问（原 41–50 句浓缩）",
-            "primary": "Given {situation}, it would be practical to {suggestion}; could you also let me know whether {question}?",
-            "alt": "One small suggestion is to {suggestion}, which would make it much easier to {outcome}.",
-            "cn": "鉴于某情况，采取某建议会颇为实用；另外能否告知我某细节？",
-            "blanks": [
-              "Given",
-              "it would be practical to",
-              "let me know whether"
-            ],
-            "clicheAvoided": "将原讲义高频 41–46 万能句脱模为自然商务英语，建议信、询问信、投诉信皆可信手拈来。",
-            "exampleFill": {
-              "situation": "the tight timeline ahead",
-              "suggestion": "confirm the guest list a week in advance",
-              "question": "any display equipment needs to be reserved",
-              "outcome": "keep the schedule running smoothly"
-            },
-            "tip": "",
-            "sourceRef": "小作文 P17–18 · 第 41–46 句 通用建议与询问",
-            "sourceOriginal": "We are badly in need of ____, which can help us ____. / Given the fact that ____, it would be wise for us to ____. / I wonder if you can ____ so that I can ____."
-          }
-        ]
-      },
-      {
-        "id": "minutes_open",
-        "label": "纪要 · 发言要点",
-        "forGenres": [
-          "minutes"
-        ],
-        "sentences": [
-          {
-            "id": "sm-b-min-1",
-            "label": "核心汇报 / 观点陈述",
-            "primary": "The speaker highlighted {main_point}, noting that {supporting_detail}.",
-            "alt": "Several representatives stressed {main_point} and pointed to {supporting_detail}.",
-            "cn": "发言人重点阐述了某核心议题，并指出相关支撑细节。",
-            "blanks": [
-              "highlighted",
-              "noting that"
-            ],
-            "clicheAvoided": "替换中式僵硬的 `The chairman expressed the opinion that ...`；用 `highlighted ... noting that ...` 契合真实英文纪要语体。",
-            "exampleFill": {
-              "main_point": "the need to make the festival more interactive for freshmen",
-              "supporting_detail": "hands-on booths drew the highest turnout last year"
-            },
-            "tip": "",
-            "sourceRef": "小作文 P31 · Minutes 纪要 第三句 核心发言",
-            "sourceOriginal": "The chairman/speaker expressed the opinion that ... / A detailed presentation was delivered by XX, highlighting the mission, vision, and achievements of ..."
-          }
-        ]
-      },
-      {
-        "id": "minutes_discuss",
-        "label": "纪要 · 讨论与共识",
-        "forGenres": [
-          "minutes"
-        ],
-        "sentences": [
-          {
-            "id": "sm-b-min-2",
-            "label": "互动讨论与多数赞同",
-            "primary": "Attendees then exchanged practical suggestions on {issue}, and the majority backed the proposal to {agreed_direction}.",
-            "alt": "Following an active discussion of {issue}, participants reached broad consensus on {agreed_direction}.",
-            "cn": "参会者随后就某议题交换了务实建议，大多数人支持某方向提案。",
-            "blanks": [
-              "exchanged practical suggestions",
-              "backed the proposal"
-            ],
-            "clicheAvoided": "替换生硬的 `The majority of those attendees were in favour of the statement.`，更流畅紧凑。",
-            "exampleFill": {
-              "issue": "venue layout and publicity",
-              "agreed_direction": "pair student-run workshops with online registration"
-            },
-            "tip": "",
-            "sourceRef": "小作文 P31 · Minutes 纪要 第四句 互动讨论与多数赞同",
-            "sourceOriginal": "Participants engaged in an interactive discussion to address the challenges they faced during the activity. The majority of those attendees were in favour of the statement/plan/decision."
-          }
-        ]
-      },
-      {
-        "id": "minutes_decide",
-        "label": "纪要 · 最终决议",
-        "forGenres": [
-          "minutes"
-        ],
-        "sentences": [
-          {
-            "id": "sm-b-min-3",
-            "label": "落地分工决议",
-            "primary": "As a concrete step, the meeting resolved to {decision} and assigned {owner} to coordinate preparations before {deadline}.",
-            "alt": "It was agreed that {owner} would oversee {decision}, with a progress check set for {deadline}.",
-            "cn": "作为具体落实措施，会议决定执行某事项，并指派责任方在截止日期前统筹推进。",
-            "blanks": [
-              "resolved to",
-              "assigned",
-              "coordinate preparations"
-            ],
-            "clicheAvoided": "正式纪要高频动词 `resolved to` + `assigned ... to ...`，一眼专业！",
-            "exampleFill": {
-              "decision": "launch volunteer recruitment next Monday",
-              "owner": "the outreach team",
-              "deadline": "December 28"
-            },
-            "tip": "",
-            "sourceRef": "小作文 P31–32 · Minutes 纪要 第五句 最终决定",
-            "sourceOriginal": "The meeting agreed to hold the activity of ... / As a concrete measure, the meeting decided that ..."
+            "tip": "【防错焊死】`inconvenience` 是不可数名词，绝不加 `s`！",
+            "sourceRef": "实战定制 · 道歉信中段核心句 2",
+            "sourceOriginal": "I will send you his number and invite you to dinner to make up for it."
           }
         ]
       },
       {
         "id": "advice_pair",
-        "label": "9. 双条实用建议（建议信主力）",
+        "label": "建议核心 · 双条百搭实用建议（校园/生活/学习通用）",
         "forGenres": [
-          "letter_passive",
-          "letter_active",
+          "letter_advice",
+          "letter_apology",
+          "letter_complaint",
           "memo"
         ],
         "sentences": [
           {
             "id": "sm-b-adv-1",
-            "label": "建议一 · 能力与定位（融入 Versatile / Well-rounded）",
-            "primary": "First, it is advisable to {advice_1}, which helps you stand out as a versatile and well-rounded candidate.",
-            "alt": "First, I suggest that you {advice_1}, as this builds a solid foundation for {goal}.",
-            "cn": "首先，建议你做好某事，这能帮你作为多面且全面发展的人才脱颖而出。",
+            "label": "建议一 · 务实打底（去求职绑定，全场景百搭）",
+            "primary": "First, it is advisable to {advice_1}, as this builds a solid foundation for {goal_1}.",
+            "alt": "First, I recommend {advice_1_ing}, which acts as a catalyst for {goal_1} and eases everyday pressure.",
+            "cn": "首先，建议做好某事，这能为实现某目标打下坚实基础。",
             "blanks": [
               "it is advisable to",
-              "versatile and well-rounded"
+              "solid foundation for"
             ],
-            "clicheAvoided": "直接提供清晰并列的 `First, ... Second, ...` 接口，解决建议信两条建议硬用 `So` 衔接断裂的问题，并融入皇室 `versatile` 与实况 `well-rounded`。",
+            "clicheAvoided": "彻底删去旧版硬塞的求职词 `candidate`，不管写旅游、学习、环保还是校园改进建议都 100% 顺口！",
             "exampleFill": {
-              "advice_1": "highlight your cross-cultural skills and adaptability",
-              "goal": "adapting to a fast-paced workplace"
+              "advice_1": "learn a few everyday Chinese phrases and download local transit apps",
+              "advice_1_ing": "setting up a clear weekly schedule",
+              "goal_1": "adapting smoothly to local life"
             },
-            "tip": "【防错焊死】`it is advisable to` 后直接接动词原形，零语法陷阱！",
-            "sourceRef": "实战定制 · 建议信主力句 1（适配 2021 求职建议 / 押题 20）",
+            "tip": "【防错焊死】`it is advisable to` 后接动词原形；备选版 `recommend` 后直接接 `doing`（不写 `recommend to do`）！",
+            "sourceRef": "实战定制 · 建议信主力句 1（百搭版）",
             "sourceOriginal": "First, you should ... because it is very good for you."
           },
           {
             "id": "sm-b-adv-2",
-            "label": "建议二 · 语言 / 行动与递进（零错 Not only）",
-            "primary": "Second, try to {advice_2}; not only is it beneficial in daily life, but it also helps you build a strong network.",
-            "alt": "Moreover, you may {advice_2}, which will make it much easier to connect with local peers.",
-            "cn": "其次，尽量做好某事；这不仅对日常生活大有裨益，也能帮你建立稳固的人脉网。",
+            "label": "建议二 · 行动递进（零错 Not only 倒装）",
+            "primary": "Second, it would help to {advice_2}; not only is it beneficial in practice, but it also helps {goal_2}.",
+            "alt": "Equally important, it is worthwhile to {advice_2}, which will make it far easier to {goal_2}.",
+            "cn": "其次，采取某做法会很有帮助；这不仅在实践中大有裨益，也能助力实现另一重好处。",
             "blanks": [
               "beneficial",
-              "build a strong network"
+              "not only is it"
             ],
-            "clicheAvoided": "直接焊死 `beneficial`（c 不是 t！）和地道短语 `build a strong network`，取代中式直译 `weave a net`。",
+            "clicheAvoided": "保留高分倒装 `not only is it beneficial` 且彻底解绑人称死词，对朋友、对校方、写 Memo 全都零违和。",
             "exampleFill": {
-              "advice_2": "improve both your spoken and written Chinese"
+              "advice_2": "join campus clubs and chat with local peers",
+              "goal_2": "build a warm social network and experience the culture firsthand"
             },
-            "tip": "【防错焊死】“口语和书面语”是 `spoken and written`（绝不是 `literal`）；`beneficial` 盯住字母 `c`！",
-            "sourceRef": "实战定制 · 建议信主力句 2",
-            "sourceOriginal": "Second, it is very useful to learn Chinese and make friends."
+            "tip": "【防错焊死】`beneficial` 盯住字母 `c`（不是 `t`）；`not only is it` 固定词序永不出错！",
+            "sourceRef": "实战定制 · 建议信主力句 2（百搭版）",
+            "sourceOriginal": "Second, it is very useful to join clubs and make friends."
           }
         ]
       },
       {
-        "id": "apology_remedy",
-        "label": "10. 诚恳道歉与补救（道歉信主力）",
+        "id": "gratitude_detail",
+        "label": "感谢与邀请核心 · 具体致谢 ＋ 真诚回请",
         "forGenres": [
-          "letter_passive",
-          "letter_active"
+          "letter_gratitude"
         ],
         "sentences": [
           {
-            "id": "sm-b-apo-1",
-            "label": "诚恳致歉 + 简明缘由",
-            "primary": "I sincerely apologize for {issue}, which was caused by {reason}.",
-            "alt": "Please accept my sincere apologies for {issue} due to {reason}.",
-            "cn": "我为某失误/变动致以诚挚歉意，这是由于某客观原因所致。",
+            "id": "sm-b-ga-1",
+            "label": "中段第 1 句 · 细数帮助（虚拟倒装高分句）",
+            "primary": "I truly appreciate your {help_thing}, without which I could hardly have {achievement}.",
+            "alt": "Your {help_thing} meant a great deal to me, helping me {achievement_base} with far greater confidence.",
+            "cn": "我由衷感激你的某具体帮助，若没有它我很难取得某进步/适应环境。",
             "blanks": [
-              "sincerely apologize for",
-              "caused by"
+              "truly appreciate",
+              "without which"
             ],
-            "clicheAvoided": "告别幼稚的 `I am very sorry that...`，干净正式且零拼写难度。",
+            "clicheAvoided": "用 `without which + could hardly have done` 轻巧秀出介词提前定从 + 虚拟语气，却短小好背。",
             "exampleFill": {
-              "issue": "the sudden change to our airport pickup plan",
-              "reason": "an unexpected department meeting scheduled at the same time"
+              "help_thing": "patient guidance with my coursework and daily life",
+              "achievement": "adapted so smoothly to a brand-new environment",
+              "achievement_base": "adapt smoothly to a brand-new environment"
             },
-            "tip": "道歉信铁结构：诚恳致歉（1句）＋ 具体补救方案（1句），绝不找太多借口推责！",
-            "sourceRef": "实战定制 · 道歉信主力句 1（适配押题 22 接机变更）",
-            "sourceOriginal": "I am very sorry that I cannot pick you up because I have a meeting."
+            "tip": "【防错焊死】`could hardly have + 过去分词`（如 `adapted / finished / succeeded`），别漏掉 `have` 或写成原形！",
+            "sourceRef": "小作文 P16–17 · 第 34, 36 & 39 句 感谢与道歉",
+            "sourceOriginal": "I am extremely grateful to you for your unselfish assistance... Without your generous help, I would not have made such great progress in ... / To make up for it, I am ready to immediately correct the mistake..."
           },
           {
-            "id": "sm-b-apo-2",
-            "label": "落地补救 + 替代安排",
-            "primary": "To make up for the inconvenience, I have arranged {alternative} and would be glad to {remedy}.",
-            "alt": "To ensure everything goes smoothly, I can {remedy} or arrange {alternative} at your convenience.",
-            "cn": "为弥补由此带来的不便，我已安排某替代方案，并乐意为你提供进一步协助。",
+            "id": "sm-b-inv-1",
+            "label": "中段第 2 句 · 顺势回请 / 延续情谊",
+            "primary": "Now that I am back home, I would love to invite you to {invite_plan}, where we can {invite_activity}.",
+            "alt": "To return your kindness, I would be delighted to welcome you to {invite_plan} and {invite_activity}.",
+            "cn": "如今我已回国，很想邀请你来某地做客，届时我们可以一起体验某活动。",
             "blanks": [
-              "make up for the inconvenience",
-              "arranged"
+              "Now that",
+              "invite you to"
             ],
-            "clicheAvoided": "具体、靠谱、有温度，比空喊 `I will make it up to you` 得分高两档。",
+            "clicheAvoided": "自然把“感谢”过渡到“邀请”（完美对口押题 23《海外学习帮助》），毫无生硬转折感。",
             "exampleFill": {
-              "alternative": "for my reliable classmate to meet you at the arrival gate",
-              "remedy": "treat you to a welcome dinner that evening"
+              "invite_plan": "visit my hometown during your next vacation",
+              "invite_activity": "explore local landmarks and enjoy authentic cuisine together"
             },
-            "tip": "注意 `inconvenience` 不可数，不加 `s`。",
-            "sourceRef": "实战定制 · 道歉信主力句 2",
-            "sourceOriginal": "To make up for it, I will ask my friend to help you."
+            "tip": "如果考题是纯感谢信（没有邀请要点），把本句换成描述对方帮助带来的另一项收获即可。",
+            "sourceRef": "实战定制 · 感谢+邀请衔接句（适配押题 23）",
+            "sourceOriginal": "I want to invite you to come to China next holiday."
+          }
+        ]
+      },
+      {
+        "id": "recommend",
+        "label": "推荐核心 · 两大亮点 ＋ 亲身体验（推荐信主力）",
+        "forGenres": [
+          "letter_recommend",
+          "letter_passive",
+          "letter_advice"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-rec-1",
+            "label": "推荐理由 1 · 核心亮点与独特价值",
+            "primary": "What makes {target} especially worthwhile is its {feature_1} and {feature_2}, which bring real value to {domain}.",
+            "alt": "First, {target} stands out for its {feature_1} and {feature_2}, making it a true game-changer for {domain}.",
+            "cn": "让某推荐对象尤为值得一看/一用的是它的特色一与特色二，能为某领域带来实实在在的价值。",
+            "blanks": [
+              "What makes",
+              "especially worthwhile"
+            ],
+            "clicheAvoided": "升级原讲义 `is one of the most popular/famous ... in the world`（过于笼统）；用 `richer glimpse into` 精准写出推荐价值。",
+            "exampleFill": {
+              "target": "this tool",
+              "feature_1": "clear article summaries",
+              "feature_2": "instant grammar feedback",
+              "domain": "academic reading and writing"
+            },
+            "tip": "写景点/书籍/电影用主推版；写 AI 学习工具（押题 21）点备选版直接自然融入 `game-changer`！",
+            "sourceRef": "小作文 P14 · 第 26–27 句 推荐理由",
+            "sourceOriginal": "I would highly recommend 推荐对象 for its exceptional 特点1 and remarkable 特点2. / What makes 推荐对象 highly recommendable is the unique experience it offers, which includes 具体环节."
+          },
+          {
+            "id": "sm-b-rec-2",
+            "label": "推荐理由 2 · 亲身体验与实用收获",
+            "primary": "Better yet, it is easy to get started with and has personally helped me {rec_benefit} without wasting time.",
+            "alt": "From my own experience, it not only saves effort but also helps you {rec_benefit} step by step.",
+            "cn": "更棒的是，它极易上手，而且亲身帮我在不浪费时间的前提下获得了某收益。",
+            "blanks": [
+              "Better yet",
+              "personally helped me"
+            ],
+            "clicheAvoided": "`Better yet` 是地道外刊递进词，比千篇一律的 `Besides / What's more` 鲜活自然。",
+            "exampleFill": {
+              "rec_benefit": "organize study notes and review weak points efficiently"
+            },
+            "tip": "写 AI 工具（押题 21）、书籍、电影或城市景点都能直接替换 `{rec_benefit}`，两句中段自然凑满 ~100 词！",
+            "sourceRef": "实战定制 · 推荐信主力句 2（适配押题 21 AI 工具）",
+            "sourceOriginal": "Also, it is easy to use and helped me study better."
+          }
+        ]
+      },
+      {
+        "id": "apply_strength",
+        "label": "申请核心 · 过往经历 ＋ 个人胜任力（自荐信主力）",
+        "forGenres": [
+          "letter_apply"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-self-1",
+            "label": "优势一 · 经验积淀（融入 Versatile / Well-rounded）",
+            "primary": "Over the past few years, I have built solid experience in {field}, which has shaped me into a versatile and well-rounded team player.",
+            "alt": "Over the past two years, participating in {field} has helped me develop strong organizational skills and a collaborative mindset.",
+            "cn": "过去几年里，我在某领域积累了扎实经验，这让我成长为一名多面且全面的团队成员。",
+            "blanks": [
+              "built solid experience in",
+              "versatile and well-rounded"
+            ],
+            "clicheAvoided": "把皇室 `versatile` 与实况 `well-rounded` 放回最名正言顺的申请自荐场景，自然不生硬！",
+            "exampleFill": {
+              "field": "campus cultural events and student volunteer programs"
+            },
+            "tip": "【防错焊死】`experience` 表“经验”时不可数，绝不写 `an experience` 或 `experiences`！",
+            "sourceRef": "小作文 P15 · 第 28–30 句 个人能力展示",
+            "sourceOriginal": "Over the past few years, I have consistently excelled in my role, which is evidenced by the awards and recognition I have received. I thrive in collaborative settings and have often been the one to facilitate communication..."
+          },
+          {
+            "id": "sm-b-self-2",
+            "label": "优势二 · 专项技能 ＋ 岗位契合度",
+            "primary": "In particular, my {strength_1} and {strength_2} equip me to handle daily tasks calmly and communicate smoothly with visitors from diverse backgrounds.",
+            "alt": "Moreover, my {strength_1} enables me to tackle unexpected challenges and support the team reliably.",
+            "cn": "尤其是我的优势一与优势二，使我能从容处理日常事务并与多元背景的来访者顺畅沟通。",
+            "blanks": [
+              "equip me to",
+              "diverse backgrounds"
+            ],
+            "clicheAvoided": "`equip sb. to do` 是英美求职信高频地道动词，比 `make me able to` 精炼高级。",
+            "exampleFill": {
+              "strength_1": "fluent spoken English",
+              "strength_2": "cross-cultural awareness"
+            },
+            "tip": "注意主语是 `A and B` 复数，所以用 `equip`（不加 `s`）；若是单数优势（如备选版），则用三单 `enables`！",
+            "sourceRef": "实战定制 · 申请信优势衔接句（适配押题 24 文化交流志愿者）",
+            "sourceOriginal": "I am good at English and can talk with foreign people well."
           }
         ]
       },
       {
         "id": "complaint_request",
-        "label": "11. 礼貌投诉与诉求（投诉信主力）",
+        "label": "投诉核心 · 克制摆事实 ＋ 明确诉求",
         "forGenres": [
-          "letter_active"
+          "letter_complaint"
         ],
         "sentences": [
           {
             "id": "sm-b-cmp-1",
-            "label": "克制点明两大问题（零情绪化）",
-            "primary": "I am writing to draw your attention to two issues with {item}: first, {problem_1}; second, {problem_2}.",
-            "alt": "Unfortunately, {item} fell short of expectations in two respects: {problem_1}, and {problem_2}.",
-            "cn": "写信旨在提请您注意某商品/服务的两处问题：其一为……；其二为……。",
+            "label": "中段第 1 句 · 客观列举两大问题（零情绪化）",
+            "primary": "Unfortunately, {item_short} fell short of expectations in two respects: first, {problem_1}; second, {problem_2}.",
+            "alt": "To be specific, two defects have caused considerable inconvenience: {problem_1}, and {problem_2}.",
+            "cn": "遗憾的是，该商品/服务在两方面未达预期：其一为……；其二为……。",
             "blanks": [
-              "draw your attention to",
-              "two issues with"
+              "fell short of expectations",
+              "in two respects"
             ],
-            "clicheAvoided": "英文投诉信讲究克制礼貌（不骂人、只摆事实），`draw your attention to` / `fell short of expectations` 极其专业。",
+            "clicheAvoided": "彻底删除旧版里重复的 `I am writing to`，与首段衔接丝滑；`fell short of expectations` 极其专业克制。",
             "exampleFill": {
-              "item": "the headphones I ordered last week",
+              "item_short": "the product",
               "problem_1": "the left earcup stopped working within two days",
               "problem_2": "the charging cable was missing from the package"
             },
-            "tip": "摆完 2 个具体问题立刻接下一句诉求，全文 100 词刚好收住。",
-            "sourceRef": "实战定制 · 投诉信主力句 1（补齐押题精选盲区）",
+            "tip": "冒号后用 `first, ...; second, ...` 摆清两条事实，阅卷老师 1 秒看清要点。",
+            "sourceRef": "实战定制 · 投诉信主力句 1（修复重复开头）",
             "sourceOriginal": "I am very angry about the bad quality of your product."
           },
           {
             "id": "sm-b-cmp-2",
-            "label": "明确诉求（融入实况 Tackle）",
-            "primary": "I would appreciate it if you could tackle this issue promptly and {request_action}.",
+            "label": "中段第 2 句 · 明确诉求（融入实况 Tackle）",
+            "primary": "Therefore, I would appreciate it if you could tackle this issue promptly and {request_action}.",
             "alt": "Could you please look into this matter as soon as possible and {request_action}?",
-            "cn": "如您能及时妥善处理此问题并采取某补救措施，我将不胜感激。",
+            "cn": "因此，如您能及时妥善处理此问题并采取某补救措施，我将不胜感激。",
             "blanks": [
               "appreciate it if you could",
               "tackle this issue promptly"
             ],
-            "clicheAvoided": "融入高分动词 `tackle` 与经典虚拟礼貌句 `I would appreciate it if you could...`（注意中间的 `it` 不可省！）。",
+            "clicheAvoided": "融入高分动词 `tackle` 与经典虚拟礼貌句 `I would appreciate it if you could...`。",
             "exampleFill": {
-              "request_action": "arrange a replacement or a full refund"
+              "request_action": "arrange a free replacement or a full refund"
             },
-            "tip": "【防错焊死】`appreciate` 后必加形式宾语 `it`（`I would appreciate it if...`）！",
+            "tip": "【防错焊死】`appreciate` 后必加形式宾语 `it`（`I would appreciate it if...`），漏 `it` 直接算语法硬伤！",
             "sourceRef": "实战定制 · 投诉信主力句 2",
             "sourceOriginal": "Please give me my money back quickly."
           }
@@ -1812,15 +1868,20 @@
       },
       {
         "id": "inquiry_ask",
-        "label": "12. 礼貌主动咨询（咨询信主力）",
+        "label": "咨询核心 · 两点礼貌发问 ＋ 实用跟进",
         "forGenres": [
+          "letter_advice",
           "letter_passive",
-          "letter_active"
+          "letter_apology",
+          "letter_apply",
+          "letter_gratitude",
+          "letter_recommend",
+          "letter_complaint"
         ],
         "sentences": [
           {
             "id": "sm-b-inq-1",
-            "label": "两点礼貌发问（零语序错误）",
+            "label": "咨询句 1 · 优雅打包两个核心问题",
             "primary": "Could you please let me know {question_1}, as well as {question_2}?",
             "alt": "I would be grateful if you could share more details regarding {question_1} and {question_2}.",
             "cn": "能否请您告知我某事项一以及事项二的具体情况？",
@@ -1834,8 +1895,327 @@
               "question_2": "whether any scholarships are available for international applicants"
             },
             "tip": "【防错焊死】`let me know` 后接名词短语或 `whether + 陈述语序`（如 `whether scholarships are available`，绝不倒装成 `are scholarships`！）。",
-            "sourceRef": "实战定制 · 咨询信主力句（补齐押题精选盲区）",
+            "sourceRef": "实战定制 · 咨询信主力句 1",
             "sourceOriginal": "I want to know the time and the fee of the course."
+          },
+          {
+            "id": "sm-b-inq-2",
+            "label": "咨询句 2 · 补充确认准备事项（纯咨询凑够百词）",
+            "primary": "In addition, it would be very helpful if you could tell me whether {extra_question} before {milestone}.",
+            "alt": "Also, could you kindly clarify whether {extra_question} prior to {milestone}?",
+            "cn": "此外，如能告知我在某时间节点前是否需要完成某准备事项，将非常有帮助。",
+            "blanks": [
+              "helpful if you could",
+              "whether"
+            ],
+            "clicheAvoided": "纯咨询信勾上本模块即可稳稳站上 95–105 词，不再像单句那样单薄。",
+            "exampleFill": {
+              "extra_question": "any pre-course reading or orientation session is required",
+              "milestone": "the program begins"
+            },
+            "tip": "若只是复合题里顺带问一句（比如“道歉+询问”），只用咨询句 1 即可，无需两句全写。",
+            "sourceRef": "实战定制 · 咨询信主力句 2",
+            "sourceOriginal": "Also I want to ask if I need to prepare anything."
+          }
+        ]
+      },
+      {
+        "id": "event_info",
+        "label": "活动安排 · 时间与地点",
+        "forGenres": [
+          "letter_passive",
+          "letter_gratitude",
+          "letter_advice",
+          "notice",
+          "memo"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-info-1",
+            "label": "时间与地点（零介词错误）",
+            "primary": "The {event} is scheduled for {time_date} in {venue}.",
+            "alt": "The {event} will take place on {time_date} at {venue}.",
+            "cn": "某活动定于某时间在某地点举行。",
+            "blanks": [
+              "is scheduled for"
+            ],
+            "clicheAvoided": "替换略显稚嫩的 `The meeting will be held in ... at ... on ...`；`is scheduled for` 简洁干练。",
+            "exampleFill": {
+              "event": "exhibition",
+              "time_date": "next Saturday afternoon",
+              "venue": "the Student Activity Center"
+            },
+            "tip": "记住 `is scheduled for + 任意日期/时段` 全能通吃（不纠结 `on/at`）！",
+            "sourceRef": "小作文 P11 · 第 1–3 句 活动基本信息",
+            "sourceOriginal": "The meeting will be held in 地点 at 8:00 a.m. on Sunday, December 19th. / The English corner is scheduled to take place in the library on Friday from 7:00 to 8:00 p.m."
+          }
+        ]
+      },
+      {
+        "id": "event_theme",
+        "label": "活动安排 · 主题与宗旨",
+        "forGenres": [
+          "letter_passive",
+          "notice",
+          "memo"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-theme-1",
+            "label": "主题与目的（过去分词开场）",
+            "primary": "Centered on the theme of \"{theme}\", the {event} seeks to {purpose}.",
+            "alt": "Under the theme of \"{theme}\", this {event} aims to {purpose}.",
+            "cn": "围绕某主题，该活动旨在达成某目标。",
+            "blanks": [
+              "Centered on the theme of",
+              "seeks to"
+            ],
+            "clicheAvoided": "把原讲义 5–8 句合并为最加分的过去分词短语前置结构，一句话同时交代主题与目的。",
+            "exampleFill": {
+              "theme": "Tradition Meets Innovation",
+              "event": "exhibition",
+              "purpose": "spark campus interest in traditional crafts and creative design"
+            },
+            "tip": "注意 `Centered` 过去分词表被动（活动被围绕某主题展开），绝不写 `Centering`！",
+            "sourceRef": "小作文 P11–12 · 第 5–8 句及升级版 活动主题与目的",
+            "sourceOriginal": "The purpose of the conference is to discuss 某事. / 升级版：Centered on the theme of ..., the event aims to do Sth."
+          }
+        ]
+      },
+      {
+        "id": "event_audience",
+        "label": "活动安排 · 参与对象与嘉宾",
+        "forGenres": [
+          "letter_passive",
+          "notice"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-aud-1",
+            "label": "受众与嘉宾亮点",
+            "primary": "Open to {audience}, the program will also bring together {guests} to share practical insights.",
+            "alt": "Welcoming {audience}, the event will invite {guests} to share firsthand experience.",
+            "cn": "该项目面向某群体开放，还将汇聚某嘉宾分享实用洞见。",
+            "blanks": [
+              "Open to",
+              "bring together"
+            ],
+            "clicheAvoided": "精炼原讲义 9–12 句，删掉浮夸堆砌的 `eminent scholars, renowned entrepreneurs, and senior media representatives`。",
+            "exampleFill": {
+              "audience": "all students and faculty members",
+              "guests": "local artisans and design professors"
+            },
+            "tip": "写给普通朋友的道歉/感谢信不要勾本块，仅限活动介绍、邀请或 Notice！",
+            "sourceRef": "小作文 P12 · 第 10 & 12 句 参与范围与受邀嘉宾",
+            "sourceOriginal": "Students of all grades are eligible to enter the competition, including both domestic and international students. / This event is expected to bring together a host of distinguished guests, including leading experts and scholars in the field..."
+          }
+        ]
+      },
+      {
+        "id": "event_flow",
+        "label": "活动安排 · 流程与特色环节",
+        "forGenres": [
+          "letter_passive",
+          "letter_gratitude",
+          "notice",
+          "memo"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-flow-1",
+            "label": "三段式流程亮点",
+            "primary": "Following a brief opening, the program will feature {highlight_1}, {highlight_2}, and an interactive Q&A session.",
+            "alt": "The schedule includes {highlight_1}, followed by {highlight_2} and open group discussions.",
+            "cn": "简短开场之后，活动将呈现亮点一、亮点二以及互动问答环节。",
+            "blanks": [
+              "Following a brief opening",
+              "will feature"
+            ],
+            "clicheAvoided": "替换冗长的 `The event will commence with ... followed by ... and will conclude with ...`；动词 `feature` 极富外刊信息密度。",
+            "exampleFill": {
+              "highlight_1": "student handcraft displays",
+              "highlight_2": "hands-on workshops"
+            },
+            "tip": "任何展览、讲座、文化节、比赛都可把 `{highlight_1}` `{highlight_2}` 直接替换成题干关键词！",
+            "sourceRef": "小作文 P13 · 第 16 句 活动流程环节",
+            "sourceOriginal": "Following the opening ceremony, the event will feature a keynote speech, workshops, and a concluding discussion session for participant interaction."
+          }
+        ]
+      },
+      {
+        "id": "event_gain",
+        "label": "活动安排 · 收获与激励",
+        "forGenres": [
+          "letter_passive",
+          "notice"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-gain-1",
+            "label": "收获体验 ＋ 证书激励",
+            "primary": "Beyond offering a chance to {benefit}, the {event} will award certificates and modest prizes to standout contributors.",
+            "alt": "Not only will participants get a chance to {benefit}, but standout contributors will also receive official certificates.",
+            "cn": "除了提供某体验机会外，该活动还将为表现突出者颁发证书与小奖品。",
+            "blanks": [
+              "Beyond offering a chance to",
+              "standout contributors"
+            ],
+            "clicheAvoided": "替换空洞中式的 `This will be a memorable experience and the prizes will be very valuable.`；`Beyond offering ...` 衔接丝滑。",
+            "exampleFill": {
+              "benefit": "experience traditional folk art firsthand",
+              "event": "event"
+            },
+            "tip": "如果是纯公益讲座没有奖品，后半句可简写为 `it also provides a great platform to make like-minded friends`。",
+            "sourceRef": "小作文 P13–14 · 第 17–18 句 奖品收获",
+            "sourceOriginal": "This will be a memorable and rewarding experience and the prizes and souvenirs will be very valuable. / To encourage more students to join, the top three winners will receive trophies and certificates, and all shortlisted participants will be awarded bonus points."
+          }
+        ]
+      },
+      {
+        "id": "ability_recruit",
+        "label": "招募核心 · 岗位职责与要求（Notice 专用）",
+        "forGenres": [
+          "notice"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-recr-1",
+            "label": "职责 ＋ 要求 ＋ 新手友好说明",
+            "primary": "Selected volunteers will help {duty}; applicants should show strong {skill_1}, reliable {skill_2}, and genuine enthusiasm—full guidance will be provided.",
+            "alt": "Volunteers are expected to {duty}, and candidates with strong {skill_1} and {skill_2} are especially welcome.",
+            "cn": "入选志愿者将协助某职责；申请者应具备某两项能力与热情——现场将提供完整指导。",
+            "blanks": [
+              "Selected volunteers will help",
+              "genuine enthusiasm"
+            ],
+            "clicheAvoided": "已彻底拆走旧版误混入本块的第一人称自荐句 `sm-b-self-1`，现在 Notice 招募语态 100% 统一！",
+            "exampleFill": {
+              "duty": "guide international visitors and coordinate exhibition booths",
+              "skill_1": "communication skills",
+              "skill_2": "teamwork"
+            },
+            "tip": "【防错焊死】Notice 全文用客观第三人称（`Selected volunteers / applicants`），切勿突然冒出第一人称 `I`！",
+            "sourceRef": "小作文 P15–16 · 第 31 & 33 句 岗位职责与候选人要求",
+            "sourceOriginal": "The selected candidates will assist in conducting surveys, collecting and analyzing data on ____. Moreover, the candidates should be enthusiastic about ____ and have sound organization and communication skills."
+          }
+        ]
+      },
+      {
+        "id": "composite_bridge",
+        "label": "复合题微调 · 顺带提建议并确认（一箭双雕）",
+        "forGenres": [
+          "letter_apology",
+          "letter_advice",
+          "letter_gratitude",
+          "letter_recommend",
+          "letter_passive"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-uni-1",
+            "label": "复合题万能衔接句（建议 ＋ 询问）",
+            "primary": "Given {situation}, it would be practical to {suggestion}; could you also let me know whether {question}?",
+            "alt": "Considering {situation}, I suggest that we {suggestion}, and please tell me if {question}.",
+            "cn": "鉴于某情况，采取某做法会比较务实；也请告知我某事项是否可行？",
+            "blanks": [
+              "Given",
+              "it would be practical to"
+            ],
+            "clicheAvoided": "专治“道歉+顺带建议”“感谢+顺带询问”等双任务复合题，一句顺滑衔接不突兀。",
+            "exampleFill": {
+              "situation": "your tight flight schedule",
+              "suggestion": "rest at the hotel first and meet up around 6:30 p.m.",
+              "question": "you have any dietary preferences for dinner"
+            },
+            "tip": "【防错焊死】`whether` 后永远接陈述语序（`whether you have...`，绝不倒装！）",
+            "sourceRef": "小作文 P17–18 · 第 41–46 句 通用建议与询问",
+            "sourceOriginal": "We are badly in need of ____, which can help us ____. / Given the fact that ____, it would be wise for us to ____. / I wonder if you can ____ so that I can ____."
+          }
+        ]
+      },
+      {
+        "id": "minutes_open",
+        "label": "纪要 · 核心发言要点",
+        "forGenres": [
+          "minutes"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-min-1",
+            "label": "记录主讲人观点",
+            "primary": "The speaker highlighted {main_point}, noting that {supporting_detail}.",
+            "alt": "During the discussion, participants stressed {main_point}, pointing out that {supporting_detail}.",
+            "cn": "发言者强调了某核心观点，并指出某支撑细节。",
+            "blanks": [
+              "highlighted",
+              "noting that"
+            ],
+            "clicheAvoided": "替换中式僵硬的 `The chairman expressed the opinion that ...`；用 `highlighted ... noting that ...` 契合真实英文纪要语体。",
+            "exampleFill": {
+              "main_point": "the value of food conservation",
+              "supporting_detail": "every single grain is hard-earned"
+            },
+            "tip": "【防错焊死】泛指“食物”不可数，写 `food` 绝不加 `the`！",
+            "sourceRef": "小作文 P31 · Minutes 纪要 第三句 核心发言",
+            "sourceOriginal": "The chairman/speaker expressed the opinion that ... / A detailed presentation was delivered by XX, highlighting the mission, vision, and achievements of ..."
+          }
+        ]
+      },
+      {
+        "id": "minutes_discuss",
+        "label": "纪要 · 讨论方案与共识",
+        "forGenres": [
+          "minutes"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-min-2",
+            "label": "交换建议 ＋ 多数通过方案",
+            "primary": "Attendees then exchanged practical suggestions on {issue}, and the majority backed the proposal to {agreed_direction}.",
+            "alt": "After lively exchanges on {issue}, members reached a consensus to {agreed_direction}.",
+            "cn": "随后参会者就某议题交换了务实建议，多数人支持某具体方案。",
+            "blanks": [
+              "exchanged practical suggestions on",
+              "backed the proposal to"
+            ],
+            "clicheAvoided": "替换生硬的 `The majority of those attendees were in favour of the statement.`，更流畅紧凑。",
+            "exampleFill": {
+              "issue": "penalties for waste and campus publicity",
+              "agreed_direction": "promote a \"Clean Plate\" campaign through short videos and agricultural labor"
+            },
+            "tip": "【防错焊死】`practical` 别漏 `c`！`suggestions` 用复数！“对……的处罚”用 `penalties for`（不用 `on`）！",
+            "sourceRef": "小作文 P31 · Minutes 纪要 第四句 互动讨论与多数赞同",
+            "sourceOriginal": "Participants engaged in an interactive discussion to address the challenges they faced during the activity. The majority of those attendees were in favour of the statement/plan/decision."
+          }
+        ]
+      },
+      {
+        "id": "minutes_decide",
+        "label": "纪要 · 落地决议与分工",
+        "forGenres": [
+          "minutes"
+        ],
+        "sentences": [
+          {
+            "id": "sm-b-min-3",
+            "label": "具体举措 ＋ 分工与时间节点",
+            "primary": "As a concrete step, the meeting resolved to {decision} and assigned {owner} to coordinate preparations before {deadline}.",
+            "alt": "To put the plan into action, the class decided to {decision}, with {owner} overseeing the schedule before {deadline}.",
+            "cn": "作为具体举措，会议决定落实某行动，并指派某负责人于截止日前统筹准备。",
+            "blanks": [
+              "As a concrete step",
+              "resolved to",
+              "coordinate preparations"
+            ],
+            "clicheAvoided": "正式纪要高频动词 `resolved to` + `assigned ... to ...`，一眼专业！",
+            "exampleFill": {
+              "decision": "launch the campaign next Monday",
+              "owner": "class monitors",
+              "deadline": "December 25"
+            },
+            "tip": "【防错焊死】句中 `next Monday` 的 `next` 小写；按场景替换负责人（班会用 `class monitors`，社团再用 `outreach team`）！",
+            "sourceRef": "小作文 P31–32 · Minutes 纪要 第五句 最终决定",
+            "sourceOriginal": "The meeting agreed to hold the activity of ... / As a concrete measure, the meeting decided that ..."
           }
         ]
       }

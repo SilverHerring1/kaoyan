@@ -369,21 +369,31 @@ export function initWritingView(store) {
 
   function getActiveSmallParts(data) {
     const genre = data.small.genres.find((g) => g.id === state.smallGenreId) || data.small.genres[0];
+    const overrides = genre.exampleOverrides || {};
     const allowedClusters = data.small.bodyClusters.filter((c) => c.forGenres.includes(genre.id));
     let selectedClusters = allowedClusters.filter((c) => state.smallClusterIds.includes(c.id));
     if (!selectedClusters.length && allowedClusters.length) {
       selectedClusters = allowedClusters.slice(0, 2);
       state.smallClusterIds = selectedClusters.map((c) => c.id);
     }
+    const openingItems = genre.opening.map((o) => ({
+      sentence: o,
+      fills: { ...(o.exampleFill || {}), ...overrides },
+    }));
     const bodySentences = [];
     for (const c of selectedClusters) {
       for (const s of c.sentences) {
-        bodySentences.push({ sentence: s, clusterLabel: c.label, fills: s.exampleFill });
+        bodySentences.push({
+          sentence: s,
+          clusterLabel: c.label,
+          fills: { ...(s.exampleFill || {}), ...overrides },
+        });
       }
     }
-    const openFills = Object.assign({}, ...genre.opening.map((o) => o.exampleFill));
+    const closingFills = { ...(genre.closing.exampleFill || {}), ...overrides };
+    const openFills = Object.assign({}, ...openingItems.map((x) => x.fills), overrides);
     const headerResolved = resolveTemplateText(genre.header, openFills, state.useExample);
-    return { genre, allowedClusters, selectedClusters, bodySentences, headerResolved };
+    return { genre, allowedClusters, selectedClusters, openingItems, bodySentences, closingFills, headerResolved };
   }
 
   function getSentenceText(sentence, fills) {
@@ -761,16 +771,18 @@ export function initWritingView(store) {
   }
 
   function renderSmallWorkspace(data) {
-    const { genre, allowedClusters, bodySentences, headerResolved } = getActiveSmallParts(data);
-    const p1Text = genre.opening.map((s) => getSentenceText(s, s.exampleFill)).join(' ');
+    const { genre, allowedClusters, openingItems, bodySentences, closingFills, headerResolved } = getActiveSmallParts(data);
+    const p1Text = openingItems.map((x) => getSentenceText(x.sentence, x.fills)).join(' ');
     const p2Text = bodySentences.map((x) => getSentenceText(x.sentence, x.fills)).join(' ');
-    const p3Text = getSentenceText(genre.closing, genre.closing.exampleFill);
+    const p3Text = getSentenceText(genre.closing, closingFills);
     const bodyOnlyText = [p1Text, p2Text, p3Text].filter(Boolean).join('\n\n');
     const fullText = [headerResolved, p1Text, p2Text, p3Text, genre.footer].filter(Boolean).join('\n\n');
     const words = countEnglishWords(bodyOnlyText);
     const [minW, maxW] = data.small.targetRange || [90, 125];
     const wordStatus = words >= minW && words <= maxW ? 'ok' : words < minW ? 'low' : 'high';
-    const wordHint = wordStatus === 'ok' ? '正文约 100 词达标' : wordStatus === 'low' ? `可再选 1 句功能块` : `略偏长，建议精简为 2–3 句`;
+    const wordHint = wordStatus === 'ok' ? '正文约 100 词达标' : wordStatus === 'low' ? `可再选 1 句功能块` : `略偏长，建议精简为 1–2 块`;
+    const letterGenres = data.small.genres.filter((g) => g.group !== 'non_letter');
+    const nonLetterGenres = data.small.genres.filter((g) => g.group === 'non_letter');
 
     return `
       <!-- Salutation & Format Decision Quick Guide -->
@@ -799,17 +811,18 @@ export function initWritingView(store) {
 
       <div class="writing-grid">
         <div class="writing-builder-col">
-          <!-- Step 1: Genre Decision Tree -->
+          <!-- Step 1: Scene-Native Blueprint Picker -->
           <section class="card writing-step-card">
             <div class="writing-step-head">
               <span class="writing-step-num">1</span>
               <div>
-                <h3 class="writing-step-title">第一步：选定文体与首尾结构（${data.small.genres.length} 类全覆盖，含 Memo）</h3>
+                <h3 class="writing-step-title">第一步：按考题场景直选蓝图（${letterGenres.length} 类书信 ＋ ${nonLetterGenres.length} 类非书信）</h3>
                 <p class="writing-step-sub">${escapeHtml(genre.examHint)}</p>
               </div>
             </div>
-            <div class="module-filter-bar" role="group" aria-label="小作文体裁切换">
-              ${data.small.genres
+            <div class="writing-sublabel">书信 ${letterGenres.length} 大高频场景（点选即联动首尾与语域，不再尴尬套头）：</div>
+            <div class="module-filter-bar" role="group" aria-label="小作文书信场景切换">
+              ${letterGenres
                 .map(
                   (g) => `
                   <button type="button" class="module-pill" data-small-genre="${escapeHtml(g.id)}" aria-pressed="${state.smallGenreId === g.id}">
@@ -819,19 +832,33 @@ export function initWritingView(store) {
                 )
                 .join('')}
             </div>
+            ${nonLetterGenres.length ? `
+              <div class="writing-sublabel">非书信 ${nonLetterGenres.length} 件套（表头与落款格式红线）：</div>
+              <div class="module-filter-bar" role="group" aria-label="小作文非书信体裁切换">
+                ${nonLetterGenres
+                  .map(
+                    (g) => `
+                    <button type="button" class="module-pill" data-small-genre="${escapeHtml(g.id)}" aria-pressed="${state.smallGenreId === g.id}">
+                      <span>${escapeHtml(g.label)}</span>
+                      <span class="count-badge">${escapeHtml(g.badge)}</span>
+                    </button>`
+                  )
+                  .join('')}
+              </div>
+            ` : ''}
 
             <div class="writing-sentence-list">
-              ${genre.opening.map((s) => renderSentenceCard(s, s.exampleFill, '首段')).join('')}
+              ${openingItems.map((x) => renderSentenceCard(x.sentence, x.fills, '首段')).join('')}
             </div>
           </section>
 
-          <!-- Step 2: Functional Body Clusters -->
+          <!-- Step 2: Tone-Compatible Body Clusters -->
           <section class="card writing-step-card">
             <div class="writing-step-head">
               <span class="writing-step-num">2</span>
               <div>
-                <h3 class="writing-step-title">第二步：弱化题型、按功能勾选正文模块（任选 2–3 块）</h3>
-                <p class="writing-step-sub">覆盖原讲义 50 个高频核心功能句，脱模浓缩为拼写友好的外刊商务句，书信与 Notice 跨体裁通用！</p>
+                <h3 class="writing-step-title">第二步：中段自然推进（默认已配齐本场景通顺正文，复合题按需增删）</h3>
+                <p class="writing-step-sub">下方仅列出与当前场景语气兼容的功能模块——默认勾选即成一篇 ~100 词自然真信；遇到“道歉+建议 / 建议+咨询”等复合题再多勾 1 块即可。</p>
               </div>
             </div>
             <div class="module-filter-bar" role="group" aria-label="小作文第二段功能句选择">
@@ -847,7 +874,7 @@ export function initWritingView(store) {
 
             <div class="writing-sentence-list">
               ${bodySentences.map((x) => renderSentenceCard(x.sentence, x.fills, x.clusterLabel)).join('')}
-              ${renderSentenceCard(genre.closing, genre.closing.exampleFill, '尾段收束')}
+              ${renderSentenceCard(genre.closing, closingFills, '尾段收束')}
             </div>
           </section>
         </div>
@@ -886,10 +913,10 @@ export function initWritingView(store) {
 
             <div id="writingSmallPreviewBody" class="writing-preview-prose is-letter" lang="en">
               <div class="writing-letter-header">${escapeHtml(headerResolved).replace(/\n/g, '<br>')}</div>
-              <p>${genre.opening.map((s) => renderTemplateHtml(state.useAlt && s.alt ? s.alt : s.primary, s.exampleFill, state.useExample, true)).join(' ')}</p>
+              <p>${openingItems.map((x) => renderTemplateHtml(state.useAlt && x.sentence.alt ? x.sentence.alt : x.sentence.primary, x.fills, state.useExample, true)).join(' ')}</p>
               <p>${bodySentences.map((x) => renderTemplateHtml(state.useAlt && x.sentence.alt ? x.sentence.alt : x.sentence.primary, x.fills, state.useExample, true)).join(' ')}</p>
-              <p>${renderTemplateHtml(state.useAlt && genre.closing.alt ? genre.closing.alt : genre.closing.primary, genre.closing.exampleFill, state.useExample, true)}</p>
-              <div class="writing-letter-footer">${escapeHtml(genre.footer).replace(/\n/g, '<br>')}</div>
+              <p>${renderTemplateHtml(state.useAlt && genre.closing.alt ? genre.closing.alt : genre.closing.primary, closingFills, state.useExample, true)}</p>
+              ${genre.footer ? `<div class="writing-letter-footer">${escapeHtml(genre.footer).replace(/\n/g, '<br>')}</div>` : ''}
             </div>
           </section>
         </aside>
@@ -1367,7 +1394,7 @@ export function initWritingView(store) {
       return;
     }
 
-    const totalTrainable = data.meta?.totalTrainableSentences || 65;
+    const totalTrainable = data.meta?.totalTrainableSentences || 79;
     const tabCountEl = document.getElementById('tabWritingCount');
     if (tabCountEl) tabCountEl.textContent = String(totalTrainable);
     const masteredCount = store.writingMastered.size;

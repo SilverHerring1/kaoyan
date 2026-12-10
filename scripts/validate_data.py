@@ -245,12 +245,54 @@ def validate() -> int:
                     check_sentence(pr_end[ek], f"big.personalRoute.ending.{ek}")
 
         small = wdata.get("small", {})
-        for g in small.get("genres", []):
+        small_genres = small.get("genres", [])
+        small_clusters = small.get("bodyClusters", [])
+        cluster_by_id = {c.get("id"): c for c in small_clusters}
+        if len(small_genres) < 10:
+            errors.append(f"writing.small.genres: expected >=10 scene blueprints, got {len(small_genres)}")
+
+        def resolve_tpl(tpl: str, fills: dict) -> str:
+            return re.sub(
+                r"\{([a-zA-Z0-9_]+)\}",
+                lambda m: str(fills[m.group(1)]) if m.group(1) in fills and fills[m.group(1)] else m.group(0),
+                tpl,
+            )
+
+        for g in small_genres:
+            gid = g.get("id", "unknown")
+            ov = g.get("exampleOverrides") or {}
+            open_fills: dict = {}
             for s in g.get("opening", []):
-                check_sentence(s, f"small.genre.{g.get('id')}.opening")
+                check_sentence(s, f"small.genre.{gid}.opening")
+                open_fills.update(s.get("exampleFill") or {})
+            open_fills.update(ov)
+            hdr = resolve_tpl(str(g.get("header", "")), open_fills)
+            if "{" in hdr:
+                errors.append(f"writing.small[{gid}]: unresolved slot in header: {hdr}")
             if g.get("closing"):
-                check_sentence(g["closing"], f"small.genre.{g.get('id')}.closing")
-        for c in small.get("bodyClusters", []):
+                check_sentence(g["closing"], f"small.genre.{gid}.closing")
+            for mode in ("primary", "alt"):
+                p1 = " ".join(resolve_tpl(str(s.get(mode, "")), {**(s.get("exampleFill") or {}), **ov}) for s in g.get("opening", []))
+                p2_parts: list[str] = []
+                for cid in g.get("defaultClusters", []):
+                    cl = cluster_by_id.get(cid)
+                    if not cl:
+                        errors.append(f"writing.small[{gid}]: unknown defaultCluster '{cid}'")
+                        continue
+                    if gid not in (cl.get("forGenres") or []):
+                        errors.append(f"writing.small[{gid}]: defaultCluster '{cid}' missing '{gid}' in forGenres")
+                    for s in cl.get("sentences", []):
+                        p2_parts.append(resolve_tpl(str(s.get(mode, "")), {**(s.get("exampleFill") or {}), **ov}))
+                p3 = resolve_tpl(str((g.get("closing") or {}).get(mode, "")), {**((g.get("closing") or {}).get("exampleFill") or {}), **ov})
+                body = f"{p1}\n\n{' '.join(p2_parts)}\n\n{p3}"
+                if "{" in body:
+                    errors.append(f"writing.small[{gid}][{mode}]: unresolved slot in default preview")
+                if body.lower().count("i am writing to") > 1:
+                    errors.append(f"writing.small[{gid}][{mode}]: duplicate 'I am writing to' in default preview")
+                wc = len(re.findall(r"[A-Za-z0-9]+(?:[-'][A-Za-z0-9]+)*", body))
+                if not (85 <= wc <= 130):
+                    errors.append(f"writing.small[{gid}][{mode}]: default body wordCount {wc} out of [85, 130]")
+        for c in small_clusters:
             for s in c.get("sentences", []):
                 check_sentence(s, f"small.cluster.{c.get('id')}")
 
