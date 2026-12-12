@@ -1,6 +1,6 @@
 /* Kaoyan Studio Service Worker — Network-First (always fresh when online, offline fallback) */
 
-const CACHE_NAME = 'kaoyan-studio-v10';
+const CACHE_NAME = 'kaoyan-studio-v11';
 const APP_SHELL = [
   './',
   './index.html',

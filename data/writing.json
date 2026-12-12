@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "1.3.0",
+    "version": "1.3.1",
     "style": "方案 A · 实战顺手外刊风（大作文双路线 ＋ 小作文 10 场景直选）",
     "sources": [
       "1.27考研英语大作文模板（英一英二通用）.pdf（88 页，AI 归来）——保留最大公约数逻辑骨架",
@@ -179,7 +179,7 @@
             "label": "首句 · 左右双图合写",
             "primary": "The two charts capture a nuanced picture of {topic}: the {left_chart} gauges {left_focus}, while the {right_chart} pinpoints {right_focus}.",
             "alt": "Taken side by side, the {left_chart} outlines {left_focus}, whereas the {right_chart} details {right_focus}.",
-            "cn": "两幅图表勾勒出某主题的立体图景：左图衡量了甲维度，右图则指明了乙维度。",
+            "cn": "这两幅图表勾勒出关于某主题的多面复杂图景（双面拉锯用 nuanced；单向向好换 heartening / vivid）：左图衡量甲，右图精准指出乙。",
             "blanks": [
               "capture a nuanced picture of",
               "gauges",
@@ -193,7 +193,7 @@
               "right_chart": "bar chart",
               "right_focus": "their leading reservations"
             },
-            "tip": "遇到 2024 英一「左漫画+右图表」时，直接将 `left_chart` 换为 `cartoon`、`gauges` 换为 `depicts` 即可无缝复用！",
+            "tip": "【开头 4 大形容词适用场景（4 词通吃全考场！）】① revealing（发人深省/揭示深意）：单/双图画漫画、讽刺反思、社会现象哲理首选；② nuanced（多面复杂/正反拉锯）：双图表或正反并存争议题（如养老机器人接受与担忧并存、冰激凌线上飙升但线下仍占 80%、油车电车拉锯）；③ heartening（令人欣慰/温暖正向）：单向积极向好、民生公益与文化焕新（如无障碍通道、环保改善、志愿服务）；④ vivid（生动鲜明）：零风险万能兜底王，拿不准单双面或正负面时写 a vivid picture / scene 永不出错！ 【图画+图表防雷】左图画+右图表必须写 The picture and the chart（绝不写 two charts！），将 left_chart 换为 picture、gauges 换为 depicts 即可无缝复用。",
             "sourceRef": "大作文 P14 · 双图表总体描述（待选 3 / 待选 1）",
             "sourceOriginal": "The two charts present 总主题: the pie chart shows 图1内容, while the bar chart on the right lists 图2内容."
           },
@@ -265,7 +265,7 @@
               "action": "are climbing a mountain",
               "detail": "one sitting down in fatigue while the other offers him water"
             },
-            "tip": "【防错焊死】with 后接人做动作必须用 -ing（如 complaining / handing），绝不写动词原形！遇到《途中》这类两字短标题，直接切备选版 titled \"On the Way\" 镶进第一句，省字又高级。",
+            "tip": "【防错焊死】with 后接人做动作必须用 -ing（如 complaining / handing），绝不写动词原形！遇到短标题切备选版 titled \"...\" 镶进第一句，双图画用 The two cartoons。 【开头 4 大形容词适用场景（4 词通吃全考场！）】① revealing（发人深省/揭示深意）：单/双图画漫画、讽刺反思、社会现象哲理首选；② nuanced（多面复杂/正反拉锯）：双图表或正反并存争议题（如养老机器人接受与担忧并存、冰激凌线上飙升但线下仍占 80%、油车电车拉锯）；③ heartening（令人欣慰/温暖正向）：单向积极向好、民生公益与文化焕新（如无障碍通道、环保改善、志愿服务）；④ vivid（生动鲜明）：零风险万能兜底王，拿不准单双面或正负面时写 a vivid picture / scene 永不出错！",
             "sourceRef": "大作文 P69–72 · 图画描述引入 + 一幅图非对话公式",
             "sourceOriginal": "As is symbolically depicted in the picture above, 环境 + 基本动作(do) + 主体, 形容词1 as well as 形容词2, 主要动作(doing), with 细节 (e.g. a sweet smile on his face)."
           },
@@ -716,20 +716,22 @@
     "ending": {
       "summary": {
         "id": "big-e-sum",
-        "label": "第三段首句 · 总结重申",
-        "primary": "Overall, these trends show that {topic_short} requires long-term foresight rather than short-term fixes.",
-        "alt": "In short, we must strike a delicate balance between {balance_a} and {balance_b}.",
-        "cn": "总体而言，这些趋势表明某议题需要长远远见，而非权宜之计。（备选版直接套“微妙平衡”！）",
+        "label": "第三段首句 · 定稿双面平衡 / 单边长远开关",
+        "primary": "Overall, this fast-changing era is both the best of times and a testing time, in which it is pivotal to strike a delicate balance between {balance_a} and {balance_b}.",
+        "alt": "Overall, this fast-changing era is both the best of times and a testing time, in which {topic_short} requires long-term foresight rather than short-term fixes.",
+        "cn": "总体而言，这个飞速变化的时代既是最好的时代，也是充满考验的时代；在其中，在甲与乙之间拿捏微妙的平衡至关重要。（备选单边正向题开关：某议题需要长远远见，而非权宜之计。）",
         "blanks": [
-          "requires long-term foresight"
+          "this fast-changing era",
+          "both the best of times and a testing time",
+          "strike a delicate balance between"
         ],
-        "clicheAvoided": "去掉生硬的 `not a passing fad, but a lasting priority`，改用尖塔观者 `requires long-term foresight`（需要长远眼光），更贴近真实英文社论。",
+        "clicheAvoided": "用单个利落词 Overall, +《双城记》正向化用彻底甩开烂大街的 From what has been discussed above...；双面权衡题直接套主推平衡版，单边正向题一键切备选长远版，0 模板撞车！",
         "exampleFill": {
-          "topic_short": "safe and accessible eldercare technology",
           "balance_a": "rapid innovation",
-          "balance_b": "practical safeguards"
+          "balance_b": "practical safeguards",
+          "topic_short": "safe and accessible eldercare technology"
         },
-        "tip": "双面/争议题（如 AI、新能源、老龄化）用主推版或备选版都极稳。",
+        "tip": "【10 组 A/B 黄金对子速查（绝不同义反复！）】① 文化传承：tradition and innovation（或 preservation and innovation）；② 线上线下/消费：online convenience and offline experience；③ AI/科技伦理：efficiency and safety（或 innovation and ethics）；④ 经济环保：economic growth and environmental protection（或 development and sustainability）；⑤ 速度质量/效率深度：speed and quality（或 efficiency and depth）；⑥ 梦想与现实/心态：ambition and patience（或 ideals and reality）；⑦ 团队与竞争：competition and cooperation；⑧ 自由与自律：freedom and self-discipline；⑨ 传统与数字工具：traditional reading and digital tools；⑩ 个人与社会：personal passion and social responsibility。【防错】固定写 this fast-changing era（别写 the age of a rapidly developing society）；单边正向题（无障碍/公益/坚持/阅读）别硬凑平衡，直接切备选版 requires long-term foresight rather than short-term fixes！",
         "sourceRef": "大作文 P58–59 · 第八句 总结全文（方案一 公式 1 & 公式 3）",
         "sourceOriginal": "It is not difficult to draw the conclusion that enough attention must be paid to 主题词 by ourselves and our community. / The discussion leads us to the realization that 主题词 is not an option, but a necessity."
       },
@@ -825,21 +827,21 @@
       ],
       "outlook": {
         "id": "big-e-out",
-        "label": "全篇尾句 · 务实展望",
-        "primary": "With joint efforts across society, we can turn these trends into lasting progress and forge a healthier future.",
-        "alt": "If such steps take hold, a healthier balance between {balance_a} and {balance_b} will be firmly within reach.",
-        "cn": "在全社会共同努力下，我们能够将这些趋势转化为持久进步，锻造更健康的未来。",
+        "label": "全篇尾句 · 定稿 Only by 倒装展望",
+        "primary": "Only by {closing_action} in an effective way can we forge ahead and embrace a more {future_adj} future.",
+        "alt": "With joint efforts across society, we can turn these trends into lasting progress and forge a more {future_adj} future.",
+        "cn": "唯有以有效方式做好某事，我们才能砥砺前行、拥抱更加（贴题形容词）的未来。（备选：在全社会共同努力下，将趋势转化为持久进步。）",
         "blanks": [
-          "joint efforts",
-          "forge a healthier future"
+          "Only by",
+          "in an effective way can we",
+          "forge ahead"
         ],
-        "clicheAvoided": "精简冗长前缀，融入塔 2 储君核心动词 `forge`（锻造/开创），既有力又零撞车风险。",
+        "clicheAvoided": "锁死你写得最稳的 Only by + 动名词倒装收尾，用贴题形容词替换万金油 bright future，零模板味。",
         "exampleFill": {
-          "topic_short": "these advances",
-          "balance_a": "technological convenience",
-          "balance_b": "human warmth"
+          "closing_action": "integrating technological progress with human care",
+          "future_adj": "inclusive"
         },
-        "tip": "简洁陈述收尾，无需画蛇添足加 `But`。",
+        "tip": "【贴题形容词开关（告别万金油 bright）】① 环保/经济/商业：sustainable / prosperous；② 文化/公益/无障碍：inclusive / vibrant；③ 科技/AI/养老：smarter / safer；④ 个人成长/心态：fulfilling。【防错焊死】① Only by 前绝不加 But；② by 后必接动名词且带宾语（如 integrating them / keeping traditions alive）；③ can we 前绝不打逗号；④ effective 别漏 e！",
         "sourceRef": "大作文 P65 · 第十一句 畅想未来（待选 2 & 待选 3）",
         "sourceOriginal": "Only through the joint efforts of all people can we effectively solve the problem / advance social progress. / In this way, hopefully, we may embrace a brighter and more promising future."
       }
@@ -920,11 +922,13 @@
       "ending": {
         "summary": {
           "id": "big-p-e-sum",
-          "label": "三段首句 · 平衡收束 / 精神支柱（实况 Anchor）",
-          "primary": "Overall, it is crucial to strike a delicate balance between {side_a} and {side_b}.",
+          "label": "三段首句 · 定稿时代平衡 / 精神支柱（实况 Anchor）",
+          "primary": "Overall, this fast-changing era is both the best of times and a testing time, in which it is crucial to strike a delicate balance between {side_a} and {side_b}.",
           "alt": "Overall, {quality} serves as a spiritual anchor that keeps us steady in a noisy world.",
-          "cn": "总体而言，在甲与乙之间拿捏好微妙的平衡至关重要。（备选：某品质是我们喧嚣世界中的精神支柱！）",
+          "cn": "总体而言，这个飞速变化的时代既是最好的时代，也是充满考验的时代；在其中，在甲与乙之间拿捏微妙的平衡至关重要。（备选：某品质是我们喧嚣世界中的精神支柱！）",
           "blanks": [
+            "this fast-changing era",
+            "both the best of times and a testing time",
             "strike a delicate balance between"
           ],
           "clicheAvoided": "替换生硬的 `subtle balance` 与空泛总结；备选版融入 eFootball 靠山后腰 `spiritual anchor`，写文化/热爱/阅读惊艳无比。",
@@ -933,7 +937,7 @@
             "side_b": "proper adjustment",
             "quality": "genuine passion"
           },
-          "tip": "【防错焊死】首次出现用 `a delicate balance`（不用 `the`），`delicate` = 需小心拿捏的微妙平衡。",
+          "tip": "【个人思辨高频对子】persistence and proper adjustment（坚持与适时调整）、ambition and patience（野心与耐心）、tradition and innovation（守正与创新）、ideals and reality（理想与现实）、competition and cooperation（竞争与合作）、freedom and self-discipline（自由与自律）。【防错】首次用 a delicate balance（不用 the）；纯热爱/读书/文化自信可直接切备选 spiritual anchor！",
           "sourceRef": "实战定制 · 个人思辨收束句",
           "sourceOriginal": "All in all, it is very important to keep a balance between A and B."
         },
