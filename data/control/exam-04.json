@@ -706,7 +706,7 @@
       "id": "ctrl-exam04-ex-13",
       "kind": "example",
       "examWeight": "core",
-      "section": "三、Tier 3 考前暗雷补丁精配例题（防雷例 13–15）",
+      "section": "三、Tier 3 考前暗雷补丁精配例题（防雷例 13–16）",
       "title": "【防雷例 13】【防雷补丁 13】动态误差系数法求非典型组合输入稳态误差 $e_{ss}(t)$",
       "problem": "已知单位负反馈系统开环传函 $G(s)=\\dfrac{10}{s(s+2)}$，闭环稳定。当输入信号为组合多项式 $r(t)=2+3t+t^2\\;(t\\ge 0)$ 时，用**动态误差系数法**求稳态误差随时间变化的解析表达式 $e_{ss}(t)$。",
       "steps": [
@@ -737,7 +737,7 @@
       "id": "ctrl-exam04-ex-14",
       "kind": "example",
       "examWeight": "core",
-      "section": "三、Tier 3 考前暗雷补丁精配例题（防雷例 13–15）",
+      "section": "三、Tier 3 考前暗雷补丁精配例题（防雷例 13–16）",
       "title": "【防雷例 14】【防雷补丁 14】状态反馈消阶跃静差双方案：前馈增益标定 $N$ vs 误差积分器增广",
       "problem": "已知二阶系统 $\\dot{\\boldsymbol{x}}=\\begin{pmatrix}0 & 1\\\\ -2 & -3\\end{pmatrix}\\boldsymbol{x}+\\begin{pmatrix}0\\\\ 1\\end{pmatrix}u$，$y=\\begin{pmatrix}1 & 0\\end{pmatrix}\\boldsymbol{x}$。（1）**方案 A（前馈标定）**：设计 $u=Nr-\\boldsymbol{K}\\boldsymbol{x}$ 使闭环极点位于 $s_{1,2}=-2,-4$ 且单位阶跃无静差，求 $\\boldsymbol{K}$ 与 $N$；（2）**方案 B（误差积分增广）**：引入积分器状态 $\\dot{x}_I=r-y$，设计 $u=-\\boldsymbol{K}_x\\boldsymbol{x}+K_I x_I$ 使 3 阶增广闭环极点位于 $-2,-4,-5$，比较两方案鲁棒性差异。",
       "steps": [
@@ -772,7 +772,7 @@
       "id": "ctrl-exam04-ex-15",
       "kind": "example",
       "examWeight": "core",
-      "section": "三、Tier 3 考前暗雷补丁精配例题（防雷例 13–15）",
+      "section": "三、Tier 3 考前暗雷补丁精配例题（防雷例 13–16）",
       "title": "【防雷例 15】【防雷补丁 15】频域谐振峰值 $M_r,\\omega_r$ 反求系统参数并与相角裕度 $\\gamma$ 互算",
       "problem": "已知单位负反馈典型二阶系统开环传函 $G(s)=\\dfrac{K}{s(s+a)}\\;(K,a>0)$，测得其闭环谐振峰值 $M_r=\\dfrac{2\\sqrt{3}}{3}$、谐振频率 $\\omega_r=2\\sqrt{2}\\,\\text{rad/s}$。（1）反求系统阻尼比 $\\zeta$、自然频率 $\\omega_n$ 及参数 $a,\\;K$；（2）求开环剪切频率 $\\omega_c$ 与精确相角裕度 $\\gamma$，并与工程近似式 $\\gamma(^\\circ)\\approx 100\\zeta$ 比较。",
       "steps": [
@@ -796,6 +796,45 @@
       "verification": {
         "method": "sympy",
         "testId": "ctrl_exam04_tier2_12_15",
+        "verified": true
+      }
+    },
+    {
+      "id": "ctrl-exam04-ex-16",
+      "kind": "example",
+      "examWeight": "core",
+      "section": "三、Tier 3 考前暗雷补丁精配例题（防雷例 13–16）",
+      "title": "【防雷例 16】【防雷补丁 16】第 7 章四大考前盲区全打包：定义法 Z 变换、$k=0$ 特判坑、等幅振荡/波形与还原 $y(t)$",
+      "problem": "（1）**定义法求 Z 变换**：用定义（等比级数 + 欧拉公式）求 $f(t)=\\sin(\\omega t)$ 的 $Z$ 变换（并写出 $\\cos(\\omega t)$、$t$ 与 $\\mathrm{e}^{-at}\\sin(\\omega t)$ 速推规则）；（2）**反变换 $k=0$ 特判坑**：求 $F(z)=\\dfrac{1}{(z-1)(z-0.5)}$ 的 $Z$ 反变换 $f(k)$；（3）**$z$ 域等幅振荡与动态波形**：已知二阶离散闭环特征方程 $D(z)=z^2-z+K=0\\;(T=1\\,\\text{s})$，求系统处于**等幅振荡**临界状态时的 $K$ 与振荡角频率 $\\omega$（同时用二阶韦达法与 $w$ 变换验证），并按 $K$ 划出动态响应波形区间；（4）**还原连续输出 $y(t)$**：已知对象 $G(s)=\\dfrac{1}{s}$ 串 ZOH（$T=1\\,\\text{s}$），控制器输出序列 $U(z)=1-0.5z^{-1}$，还原连续输出 $y(t)$ 表达式（并附无 ZOH 脉冲叠加通式）。",
+      "steps": [
+        {
+          "stepTitle": "第一步：定义法求 $\\mathcal{Z}[\\sin(\\omega t)]$（核心仅一条等比级数 $\\sum a^k z^{-k}=\\frac{z}{z-a}$）",
+          "detail": "由欧拉公式 $\\sin(\\omega kT)=\\dfrac{\\mathrm{e}^{\\mathrm{j}\\omega kT}-\\mathrm{e}^{-\\mathrm{j}\\omega kT}}{2\\mathrm{j}}$ 代入定义：$$F(z)=\\frac{1}{2\\mathrm{j}}\\left[\\sum_{k=0}^{\\infty}\\big(\\mathrm{e}^{\\mathrm{j}\\omega T}z^{-1}\\big)^k-\\sum_{k=0}^{\\infty}\\big(\\mathrm{e}^{-\\mathrm{j}\\omega T}z^{-1}\\big)^k\\right]=\\frac{1}{2\\mathrm{j}}\\left(\\frac{z}{z-\\mathrm{e}^{\\mathrm{j}\\omega T}}-\\frac{z}{z-\\mathrm{e}^{-\\mathrm{j}\\omega T}}\\right)$$通分并逆用欧拉公式立得：$$\\mathcal{Z}[\\sin(\\omega t)]=\\frac{z\\sin(\\omega T)}{z^2-2z\\cos(\\omega T)+1},\\qquad \\mathcal{Z}[\\cos(\\omega t)]=\\frac{z(z-\\cos\\omega T)}{z^2-2z\\cos(\\omega T)+1}$$（防忘分子 1 秒自检：$\\sin 0=0\\Rightarrow$ 分子最高 $z^1$；$\\cos 0=1\\Rightarrow$ 分子最高 $z^2$！另记两条速推：① 乘 $k\\iff -z\\frac{\\mathrm{d}}{\\mathrm{d}z}$，故 $t=kT\\leftrightarrow\\frac{Tz}{(z-1)^2}$；② 乘 $\\mathrm{e}^{-at}\\iff$ 把 $z$ 换为 $z\\mathrm{e}^{aT}$。）"
+        },
+        {
+          "stepTitle": "第二步：$Z$ 反变换防漏 $k=0$ 极点（部分分式提 $z^{-1}$ 右移 vs 留数法初值自检）",
+          "detail": "优先用**部分分式展开**：因 $F(z)$ 分子缺 $z$，先提一个 $z^{-1}$ 对 $zF(z)$ 展开：$$zF(z)=\\frac{z}{(z-1)(z-0.5)}=\\frac{2z}{z-1}-\\frac{2z}{z-0.5}\\longleftrightarrow g(k)=2-2(0.5)^k\\;(k\\ge 0)$$乘回 $z^{-1}$ 即右移 1 拍得 **$f(0)=0$，$f(k)=2-2(0.5)^{k-1}\\;(k\\ge 1)$**（等价写作 $[2-2(0.5)^{k-1}]\\cdot 1(k-1)$）。**避坑警告**：若直接用留数法算 $z=1,0.5$ 两极点留数和得 $2-2(0.5)^{k-1}$，代 $k=0$ 会错得 $-2\\ne 0$（因为 $k=0$ 时 $z^{k-1}=z^{-1}$ 在 $z=0$ 多出一个极点、漏算其留数 $+2$！）。考场算完务必用初值定理 $f(0)=\\lim_{z\\to\\infty}F(z)=0$ 核对 $k=0$！"
+        },
+        {
+          "stepTitle": "第三步：$z$ 域等幅振荡双法互验 + $z$ 平面闭环极点波形速查",
+          "detail": "**法 1（二阶韦达秒杀）**：对 $a_2 z^2+a_1 z+a_0=0\\;(a_2>0)$，共轭圆上极点等幅振荡充要条件为 **$a_0=a_2$ 且 $|a_1|<2a_2$**（而 $D(-1)=0$ 为 $z=-1$ 交替等幅振荡 $\\omega=\\frac{\\pi}{T}$）。本题 $a_2=1,a_1=-1,a_0=K\\implies$ **$K=1$**，且 $\\cos(\\omega T)=-\\dfrac{a_1}{2a_2}=\\dfrac{1}{2}\\implies \\omega=\\dfrac{\\pi}{3}\\,\\text{rad/s}$！\n**法 2（三阶以上通法：$w$ 变换劳斯全零行）**：代 $z=\\dfrac{1+w}{1-w}$ 得 $(2+K)w^2+2(1-K)w+K=0$，令一次项为 $0$ 得 $K=1$，辅助方程 $3w^2+1=0\\implies w=\\pm\\mathrm{j}\\frac{1}{\\sqrt{3}}\\;\\big(v_0=\\frac{1}{\\sqrt{3}}\\big)$，套换算式：$$z=\\frac{1+\\mathrm{j}v_0}{1-\\mathrm{j}v_0}=\\mathrm{e}^{\\mathrm{j}\\,2\\arctan v_0}\\implies \\omega=\\frac{2}{T}\\arctan v_0=2\\arctan\\frac{1}{\\sqrt{3}}=\\frac{\\pi}{3}\\,\\text{rad/s}$$**动态响应波形区间（$z_i=r\\mathrm{e}^{\\pm\\mathrm{j}\\theta}$）**：① $0<K<0.25$：$(0,1)$ 正实轴两根 $\\to$ **单调衰减**；② $0.25<K<1$：圆内共轭复根 $\\to$ **衰减正弦振荡**；③ $K=1$：圆上共轭根 $\\to$ **等幅振荡**；④ $K>1$：圆外复根 $\\to$ **发散振荡**。（补充：极点落负实轴 $(-1,0)$ 必为**一正一负交替衰减振荡**；越靠近原点衰减越快。）"
+        },
+        {
+          "stepTitle": "第四步：由离散序列还原连续输出 $y(t)$（含 ZOH 阶跃跳变叠加 & 无 ZOH 脉冲叠加）",
+          "detail": "**含 ZOH（本题）**：ZOH 输出阶梯波即每拍阶跃跳变，$Y(s)=\\dfrac{G(s)}{s}(1-\\mathrm{e}^{-Ts})\\sum u_k\\mathrm{e}^{-kTs}$。先算跳变系数：$$(1-z^{-1})U(z)=(1-z^{-1})(1-0.5z^{-1})=1-1.5z^{-1}+0.5z^{-2}$$记对象单位阶跃响应 $h(t)=\\mathcal{L}^{-1}\\!\\left[\\dfrac{G(s)}{s}\\right]=\\mathcal{L}^{-1}\\!\\left[\\dfrac{1}{s^2}\\right]=t$，把 $z^{-k}\\to\\mathrm{e}^{-kTs}$ 直接拉氏反变换得：$$y(t)=t\\cdot 1(t)-1.5(t-1)\\cdot 1(t-1)+0.5(t-2)\\cdot 1(t-2)=\\begin{cases}t, & 0\\le t<1\\\\ 1.5-0.5t, & 1\\le t<2\\\\ 0.5, & t\\ge 2\\end{cases}$$（可见 $t\\ge 2$ 后精确恒定 $0.5$，无采样间波纹！注：连续状态方程用 $\\boldsymbol{G}=\\mathrm{e}^{\\boldsymbol{A}T},\\;\\boldsymbol{H}=\\int_0^T\\mathrm{e}^{\\boldsymbol{A}\\tau}\\boldsymbol{B}\\,\\mathrm{d}\\tau$ 离散化**天然自带 ZOH**！）。\n**无 ZOH（脉冲直进 $G(s)$）**：展开 $E(z)=\\sum e_k z^{-k}$，记脉冲响应 $g(t)=\\mathcal{L}^{-1}[G(s)]$，直接叠加：$y(t)=\\sum_{k=0}^{\\infty}e_k\\,g(t-kT)\\cdot 1(t-kT)$。"
+        }
+      ],
+      "finalAnswer": "(1) $\\mathcal{Z}[\\sin(\\omega t)]=\\dfrac{z\\sin(\\omega T)}{z^2-2z\\cos(\\omega T)+1}$；(2) $f(0)=0,\\;f(k)=2-2(0.5)^{k-1}\\;(k\\ge 1)$；(3) 等幅振荡 $K=1,\\;\\omega=\\dfrac{\\pi}{3}\\,\\text{rad/s}$；(4) $y(t)=t\\cdot 1(t)-1.5(t-1)\\cdot 1(t-1)+0.5(t-2)\\cdot 1(t-2)$。",
+      "comment": "考前最后 5 分钟把这 4 小问扫一遍，第 7 章所有边角易错点（欧拉定义法、$k=0$ 留数漏极点、二阶 $a_0=a_2$ 与 $w$ 变换 $\\frac{2}{T}\\arctan v_0$、极点波形、有/无 ZOH 还原 $y(t)$）全部一键封口！",
+      "source": {
+        "book": "浙大 845 冷门防雷专项（2027 考纲 × 孙优贤教材）",
+        "printedPage": "第 7 章考前防漏补丁",
+        "pdfPage": 1,
+        "itemRef": "防雷例 16（第 7 章专项补盲）"
+      },
+      "verification": {
+        "method": "sympy",
+        "testId": "ctrl_exam04_tier3_16",
         "verified": true
       }
     },
